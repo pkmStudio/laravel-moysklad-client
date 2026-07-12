@@ -11,7 +11,9 @@ endpoints for the MoySklad JSON API:
 - endpoints for products, bundles, product folders, counterparties and customer orders — all plain
   array in/out, no Eloquent, no app-specific DTOs;
 - a queue job middleware that releases a job (instead of failing it) while the circuit is open;
-- a `NullMoySkladClient` no-op implementation for dev/test environments without a real token.
+- a `NullMoySkladClient` no-op implementation for dev/test environments without a real token;
+- `MoySkladRequestSucceeded`/`MoySkladRequestFailed` events after every request, with no listeners
+  bound by default — a ready-made extension point for the consuming app.
 
 The package never imports anything from a consuming application's `App\...` namespace. Business logic
 — mapping your own models to MoySklad payloads, deciding what to sync and when — belongs in your app,
@@ -218,6 +220,31 @@ raised inside the job is only logged by this middleware, not re-thrown — the j
 (no retry, no `failed_jobs` entry). Decide whether to keep this behavior or make it rethrow
 before relying on it for production observability.
 
+## Events
+
+Every request dispatches exactly one of two events, regardless of which attempt/status decided the
+outcome:
+
+- `PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded` — `method`, `uri`, `response` (decoded
+  body of the successful request).
+- `PkmStudio\MoySkladClient\Events\MoySkladRequestFailed` — `method`, `uri`, `exception` (the
+  `MoySkladException`/`MoySkladApiDisabledException` that was ultimately thrown, after retries and
+  circuit-breaker logic were already applied).
+
+**The package binds no listeners to either event.** They exist purely as an extension point —
+register your own listener if you need metrics, alerting, audit logging, or a manual fallback:
+
+```php
+use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
+
+Event::listen(MoySkladRequestFailed::class, function (MoySkladRequestFailed $event): void {
+    Log::warning("MoySklad {$event->method} {$event->uri} failed: {$event->exception->getMessage()}");
+});
+```
+
+`NullMoySkladClient` never dispatches these — there's no real outcome to report when calls are
+suppressed.
+
 ## Testing
 
 ```bash
@@ -230,7 +257,8 @@ HTTP calls are faked via `Http::fake()`, and `Redis::throttle()` is faked to alw
 immediately (or, in one test, to always deny one) so the retry/circuit-breaker logic under test is
 exercised deterministically. Coverage includes: successful requests, auth headers, 401 → circuit
 open, 429 → retry, 5xx → circuit trips at threshold, non-retryable 4xx → immediate throw, local
-throttle denial → retried, plus every endpoint's cache behavior and the job middleware.
+throttle denial → retried, the `MoySkladRequestSucceeded`/`MoySkladRequestFailed` dispatch contract,
+plus every endpoint's cache behavior and the job middleware.
 
 ## License
 

@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
+use PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladApiDisabledException;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
 use PkmStudio\MoySkladClient\Traits\HidesTokensInLogs;
@@ -21,7 +24,9 @@ use PkmStudio\MoySkladClient\Traits\HidesTokensInLogs;
  *  - retry при 429 / 1073 / 5xx с паузами через usleep;
  *  - превентивное торможение по X-RateLimit-Remaining;
  *  - защита от параллельных запросов нескольких воркеров через Redis::throttle;
- *  - безопасное логирование (токен маскируется).
+ *  - безопасное логирование (токен маскируется);
+ *  - оповещение об исходе через {@see MoySkladRequestSucceeded}/{@see MoySkladRequestFailed}
+ *    (без слушателей по умолчанию — точка расширения для потребителя пакета).
  *
  * ВАЖНО: usleep используется для ретраев — не вызывать этот клиент напрямую из web-запросов.
  * Rate-limit защита требует настроенное Redis-соединение (см. `config/moysklad-client.php`).
@@ -107,6 +112,33 @@ class MoySkladHttpClient implements MoySkladClientInterface
      * @throws MoySkladException
      */
     private function request(string $method, string $uri, array $options = []): array
+    {
+        try {
+            $response = $this->attemptRequest($method, $uri, $options);
+        } catch (MoySkladException $e) {
+            Event::dispatch(new MoySkladRequestFailed($method, $uri, $e));
+
+            throw $e;
+        }
+
+        Event::dispatch(new MoySkladRequestSucceeded($method, $uri, $response));
+
+        return $response;
+    }
+
+    /**
+     * Выполняет цикл retry/circuit-breaker/rate-limit для одного логического запроса.
+     *
+     * Вынесено из request() отдельным методом, чтобы там остался единственный вход/выход из
+     * цикла — это даёт ровно одну точку диспатча {@see MoySkladRequestSucceeded}/
+     * {@see MoySkladRequestFailed} независимо от того, на какой попытке/статусе решился исход.
+     *
+     * @param  array<string, mixed>  $options
+     * @return array<string, mixed>
+     *
+     * @throws MoySkladException
+     */
+    private function attemptRequest(string $method, string $uri, array $options = []): array
     {
         $maxAttempts = (int) config('moysklad-client.retry.max_attempts', 3);
         $sleepMs = (int) config('moysklad-client.retry.sleep_ms', 1000);
