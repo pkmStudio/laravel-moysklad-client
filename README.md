@@ -1,0 +1,237 @@
+# pkmstudio/moysklad-client
+
+> Generic Laravel client for the MoySklad (МойСклад) JSON API v1.2 — transport only, no business logic.
+
+`pkmstudio/moysklad-client` gives Laravel apps a hardened HTTP client and a set of array-in/array-out
+endpoints for the MoySklad JSON API:
+
+- Bearer auth, retry (429 / internal rate-limit code 1073 / 5xx), proactive rate-limit backoff via
+  `X-RateLimit-Remaining`, and a local Redis-based concurrency guard (`Redis::throttle`);
+- a two-state circuit breaker (auth / server) that stops hammering a dead or misconfigured account;
+- endpoints for products, bundles, product folders, counterparties and customer orders — all plain
+  array in/out, no Eloquent, no app-specific DTOs;
+- a queue job middleware that releases a job (instead of failing it) while the circuit is open;
+- a `NullMoySkladClient` no-op implementation for dev/test environments without a real token.
+
+The package never imports anything from a consuming application's `App\...` namespace. Business logic
+— mapping your own models to MoySklad payloads, deciding what to sync and when — belongs in your app,
+built on top of this client. See `plan-moysklad.md` in the `dan-vehicles` repo for the design rationale
+and the `Warehouse/MoySklad` feature that consumes this package.
+
+## Why this package
+
+This client was extracted from a larger, single-app MoySklad integration where transport code
+(HTTP client, circuit breaker, endpoints) and business code (mapping a specific `Nomenclature` model
+to a product payload, deciding delete vs. archive) were tangled together in the same namespace. This
+package keeps only the transport/endpoint layer, which has zero knowledge of any specific application's
+domain models.
+
+**Not included on purpose:**
+
+- Business-specific "Resource" orchestration (e.g. "sync this Eloquent model to MoySklad and record
+  the result") — write this in your app against the endpoints below.
+- Order-status (`state`) as a fixed enum — MoySklad account workflow states are configured per
+  account, so `CustomerOrderEndpoint::findStateByName()` takes a plain string.
+- A notification implementation (Telegram/Slack/...) — bind your own `MoySkladNotifierInterface`
+  implementation; the package ships a no-op default.
+
+## Requirements
+
+- PHP `^8.3 || ^8.4`
+- Laravel components `^12.0 || ^13.0`
+- A Redis connection usable by `Illuminate\Support\Facades\Redis::throttle()` (used for the local
+  concurrency guard — see [Rate limiting](#rate-limiting)).
+
+## Installation
+
+Before Packagist or a first stable tag, add the repository as a Composer VCS or path repository in
+the consuming Laravel app:
+
+```json
+{
+  "repositories": [
+    { "type": "vcs", "url": "https://github.com/pkmStudio/moysklad-client" }
+  ],
+  "require": {
+    "pkmstudio/moysklad-client": "dev-master"
+  }
+}
+```
+
+For local development with a sibling package:
+
+```json
+{
+  "repositories": [
+    { "type": "path", "url": "../packages/moysklad-client", "options": { "symlink": true } }
+  ],
+  "require": {
+    "pkmstudio/moysklad-client": "@dev"
+  }
+}
+```
+
+Publish the config:
+
+```bash
+php artisan vendor:publish --tag=moysklad-client-config
+```
+
+## Configuration
+
+```php
+// config/moysklad-client.php
+return [
+    'enabled' => env('MOYSKLAD_ENABLED', true),   // false -> NullMoySkladClient, no network calls
+
+    'token' => env('MOYSKLAD_TOKEN'),
+    'base_url' => env('MOYSKLAD_BASE_URL', 'https://api.moysklad.ru/api/remap/1.2'),
+
+    'connect_timeout' => (int) env('MOYSKLAD_CONNECT_TIMEOUT', 10),
+    'timeout' => (int) env('MOYSKLAD_TIMEOUT', 30),
+
+    'retry' => [
+        'max_attempts' => (int) env('MOYSKLAD_RETRY_MAX', 3),
+        'sleep_ms' => (int) env('MOYSKLAD_RETRY_SLEEP_MS', 1000),
+    ],
+
+    'circuit' => [
+        'auth_ttl' => (int) env('MOYSKLAD_CIRCUIT_AUTH_TTL', 3600),
+        'server_ttl' => (int) env('MOYSKLAD_CIRCUIT_SERVER_TTL', 600),
+        'server_threshold' => (int) env('MOYSKLAD_CIRCUIT_SERVER_THRESHOLD', 5),
+    ],
+
+    'rate_limit' => [
+        'remaining_threshold' => (int) env('MOYSKLAD_RATE_LIMIT_THRESHOLD', 5),
+        'redis_requests' => (int) env('MOYSKLAD_REDIS_REQUESTS', 45),
+        'redis_window' => (int) env('MOYSKLAD_REDIS_WINDOW', 3),
+    ],
+
+    // Account-level defaults some consumers need for Organization/Store meta (e.g. when creating
+    // customer orders). Not used by the client/endpoints themselves. No hardcoded default —
+    // each application must set its own account's UUIDs.
+    'organization_id' => env('MOYSKLAD_ORGANIZATION_ID'),
+    'store_id' => env('MOYSKLAD_STORE_ID'),
+];
+```
+
+## Usage
+
+```php
+use PkmStudio\MoySkladClient\Facade\MoySkladClient;
+
+$product = MoySkladClient::products()->findByArticle('ABC-123');
+
+MoySkladClient::products()->create([
+    'name' => 'Brake pad set ABC-123',
+    'article' => 'ABC-123',
+    'externalCode' => 'nomenclature:42',
+]);
+```
+
+Or inject `MoySkladClientSdk` directly instead of the facade:
+
+```php
+use PkmStudio\MoySkladClient\MoySkladClientSdk;
+
+final readonly class NomenclatureSyncService
+{
+    public function __construct(
+        private MoySkladClientSdk $moySklad,
+    ) {}
+
+    public function sync(Nomenclature $nomenclature): void
+    {
+        $existing = $this->moySklad->products()->findByExternalCode("nomenclature:{$nomenclature->id}");
+        // ... map $nomenclature to a payload yourself, then create()/updateById() ...
+    }
+}
+```
+
+### Available endpoints
+
+| Endpoint | Entity | Notable methods |
+|---|---|---|
+| `products()` | `product` | `findByArticle`, `findByExternalCode`, `create`, `updateById`, `archiveById`, `deleteById`, `productMeta` |
+| `bundles()` | `bundle` | `findById`, `findByArticle`, `create`, `updateById`, `archiveById`, `deleteById` |
+| `productFolders()` | `productfolder` | `findByName`, `findByNameAndParent`, `create`, `ensureByName`, `ensurePath`, `findById`, `containsProduct` |
+| `counterparties()` | `counterparty` | `findByName` |
+| `customerOrders()` | `customerorder` | `iterateByPeriod`, `getPositions`, `findByExternalCode`, `create`, `findStateByName`, `updateState` |
+
+All endpoints return plain arrays (the decoded MoySklad JSON response) and accept plain arrays as
+payloads — map your own domain models to/from these arrays in your application.
+
+## Circuit breaker
+
+Two independent breakers protect the account and your queue workers from hammering a dead API:
+
+- **auth**: opens on a 401 response (bad/revoked token), blocks for `circuit.auth_ttl` seconds.
+- **server**: opens after `circuit.server_threshold` consecutive 5xx responses, blocks for
+  `circuit.server_ttl` seconds.
+
+While either breaker is open, every call throws `MoySkladApiDisabledException` immediately (`guard()`
+runs before every attempt) — no further HTTP calls are made until the TTL expires.
+
+### Notifications
+
+`MoySkladCircuitBreaker` calls `MoySkladNotifierInterface::notify()` when a breaker opens. The package
+binds a no-op `NullMoySkladNotifier` by default; override the binding in your own service provider to
+wire up Telegram/Slack/email:
+
+```php
+$this->app->bind(MoySkladNotifierInterface::class, TelegramMoySkladNotifier::class);
+```
+
+## Rate limiting
+
+Two layers, both automatic:
+
+1. **Proactive**: if the response's `X-RateLimit-Remaining` header drops to
+   `rate_limit.remaining_threshold` or below, the client sleeps for `X-Lognex-Retry-After`
+   milliseconds before continuing — avoiding a 429 rather than reacting to one.
+2. **Local concurrency guard**: every request is wrapped in
+   `Redis::throttle('moysklad-client.rate_limit')->allow(rate_limit.redis_requests)->every(rate_limit.redis_window)`,
+   which limits how many requests this process (and any others sharing the same Redis) can fire
+   concurrently. **This requires a working Redis connection** usable by `Illuminate\Support\Facades\
+   Redis` — if your app doesn't run Redis, either add it or fork the client to swap this for a
+   different concurrency primitive before using this package in production.
+
+## Queue job middleware
+
+```php
+use PkmStudio\MoySkladClient\Jobs\Middleware\MoySkladJobMiddleware;
+
+class SyncProductJob implements ShouldQueue
+{
+    public function middleware(): array
+    {
+        return [new MoySkladJobMiddleware()];
+    }
+
+    public function handle(MoySkladClientSdk $moySklad): void { /* ... */ }
+}
+```
+
+When the circuit breaker is open, the job is released with the breaker's recommended delay instead of
+failing. **Caveat, carried over intentionally from the original integration**: any other exception
+raised inside the job is only logged by this middleware, not re-thrown — the job is considered handled
+(no retry, no `failed_jobs` entry). Decide whether to keep this behavior or make it rethrow
+before relying on it for production observability.
+
+## Testing
+
+```bash
+composer install
+vendor/bin/pest
+```
+
+Tests use `orchestra/testbench` and don't require a real MoySklad account or a real Redis server —
+HTTP calls are faked via `Http::fake()`, and `Redis::throttle()` is faked to always grant a slot
+immediately (or, in one test, to always deny one) so the retry/circuit-breaker logic under test is
+exercised deterministically. Coverage includes: successful requests, auth headers, 401 → circuit
+open, 429 → retry, 5xx → circuit trips at threshold, non-retryable 4xx → immediate throw, local
+throttle denial → retried, plus every endpoint's cache behavior and the job middleware.
+
+## License
+
+This package is open source software licensed under the [MIT license](LICENSE).

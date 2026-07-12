@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PkmStudio\MoySkladClient\Enums;
+
+/**
+ * Типы сущностей МойСклад JSON API.
+ *
+ * Используются при формировании endpoint и meta-ссылок.
+ */
+enum EntityType: string
+{
+    case Product = 'product';
+    case Bundle = 'bundle';
+    case ProductFolder = 'productfolder';
+    case Variant = 'variant';
+    case CustomerOrder = 'customerorder';
+    case Counterparty = 'counterparty';
+    case Organization = 'organization';
+    case Store = 'store';
+    case Currency = 'currency';
+    case Uom = 'uom';
+
+    /**
+     * Возвращает относительный endpoint сущности (`entity/{type}`).
+     */
+    public function endpoint(): string
+    {
+        return 'entity/'.$this->value;
+    }
+}

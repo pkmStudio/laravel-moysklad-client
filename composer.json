@@ -1,0 +1,42 @@
+{
+    "name": "pkmstudio/moysklad-client",
+    "description": "Generic HTTP client for the MoySklad (МойСклад) JSON API v1.2: retry, circuit breaker, proactive + Redis rate-limit, and array-in/array-out endpoints for products, bundles, product folders, counterparties and customer orders.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3 || ^8.4",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/redis": "^12.0 || ^13.0",
+        "nesbot/carbon": "^2.72 || ^3.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PkmStudio\\MoySkladClient\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PkmStudio\\MoySkladClient\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PkmStudio\\MoySkladClient\\MoySkladClientServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
