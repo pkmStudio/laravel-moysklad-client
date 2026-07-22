@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Tests\Fixtures;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Dto\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 use PkmStudio\MoySkladClient\Http\MoySkladResponse;
 
@@ -32,7 +33,8 @@ final class FakeMoySkladClient implements MoySkladClientInterface
 
     public function send(MoySkladRequest $request): MoySkladResponse
     {
-        $payload = $request->json !== [] ? $request->json : $request->query;
+        $jsonPayload = $request->jsonPayload();
+        $payload = $jsonPayload !== [] ? $jsonPayload : $request->query;
 
         $this->calls[] = ['method' => $request->method, 'uri' => $request->uri, 'payload' => $payload];
 
@@ -50,17 +52,17 @@ final class FakeMoySkladClient implements MoySkladClientInterface
 
     public function post(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::post($uri, $data))->array();
+        return $this->send(MoySkladRequest::post($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     public function put(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::put($uri, $data))->array();
+        return $this->send(MoySkladRequest::put($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     public function patch(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::patch($uri, $data))->array();
+        return $this->send(MoySkladRequest::patch($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     public function delete(string $uri, array $query = []): void

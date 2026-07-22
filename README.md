@@ -2,21 +2,21 @@
 
 > Generic Laravel client for the MoySklad (МойСклад) JSON API v1.2 — transport only, no business logic.
 
-`pkmstudio/moysklad-client` gives Laravel apps a hardened HTTP client and a set of array-in/array-out
-endpoints for the MoySklad JSON API:
+`pkmstudio/moysklad-client` gives Laravel apps a hardened HTTP client and a DTO-ready endpoint layer
+for the MoySklad JSON API:
 
 - Bearer auth, retry (429 / internal rate-limit code 1073 / 5xx), proactive rate-limit backoff via
   `X-RateLimit-Remaining`, local Redis-based rate/concurrency guards, and outgoing payload checks;
 - a two-state circuit breaker (auth / server) that stops hammering a dead or misconfigured account;
-- endpoints for products, bundles, product folders, counterparties and customer orders — all plain
-  array in/out, no Eloquent, no app-specific DTOs;
+- endpoints for products, bundles, product folders, counterparties and customer orders, with legacy
+  array compatibility while the public API moves to package DTOs;
 - a queue job middleware that releases a job (instead of failing it) while the circuit is open;
 - a `NullMoySkladClient` no-op implementation for dev/test environments without a real token;
 - `MoySkladRequestSucceeded`/`MoySkladRequestFailed` events after every request, with no listeners
   bound by default — a ready-made extension point for the consuming app.
 
 The package never imports anything from a consuming application's `App\...` namespace. Business logic
-— mapping your own models to MoySklad payloads, deciding what to sync and when — belongs in your app,
+— mapping your own models to MoySklad DTOs, deciding what to sync and when — belongs in your app,
 built on top of this client. See `plan-moysklad.md` in the `dan-vehicles` repo for the design rationale
 and the `Warehouse/MoySklad` feature that consumes this package.
 
@@ -170,8 +170,9 @@ final readonly class NomenclatureSyncService
 | `counterparties()` | `counterparty` | `findByName` |
 | `customerOrders()` | `customerorder` | `iterateByPeriod`, `getPositions`, `findByExternalCode`, `create`, `findStateByName`, `updateState` |
 
-All endpoints return plain arrays (the decoded MoySklad JSON response) and accept plain arrays as
-payloads — map your own domain models to/from these arrays in your application.
+The current hand-written endpoints still expose legacy array-compatible methods. New full-coverage
+endpoints should be DTO-first: package DTOs for request/response shapes, with arrays kept only as the
+wire format inside the transport.
 
 ## Circuit breaker
 

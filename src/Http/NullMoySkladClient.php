@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Support\Facades\Log;
-use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Dto\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 
 /**
  * No-op клиент МойСклад для dev/test окружений.
@@ -35,17 +36,17 @@ class NullMoySkladClient implements MoySkladClientInterface
 
     public function post(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::post($uri, $data))->array();
+        return $this->send(MoySkladRequest::post($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     public function put(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::put($uri, $data))->array();
+        return $this->send(MoySkladRequest::put($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     public function patch(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::patch($uri, $data))->array();
+        return $this->send(MoySkladRequest::patch($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     public function delete(string $uri, array $query = []): void

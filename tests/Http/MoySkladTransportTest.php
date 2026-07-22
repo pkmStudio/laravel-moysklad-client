@@ -8,9 +8,11 @@ use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
+use PkmStudio\MoySkladClient\Dto\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
+use PkmStudio\MoySkladClient\Tests\Fixtures\SimpleMoySkladDto;
 
 beforeEach(function () {
     Cache::flush();
@@ -129,4 +131,54 @@ it('wraps requests in account and user concurrency funnels', function () {
     Http::fake(['*' => Http::response(['id' => 'p-1'], 200)]);
 
     expect($this->client->get('entity/product'))->toBe(['id' => 'p-1']);
+});
+
+it('serializes dto payloads before sending json', function () {
+    fakeRedisThrottle();
+    Http::fake(['*' => Http::response(['id' => 'p-1'], 200)]);
+
+    $this->client->send(MoySkladRequest::post(
+        'entity/product',
+        new SimpleMoySkladDto(name: 'Brake pad', article: 'ABC-123'),
+    ));
+
+    Http::assertSent(function ($request) {
+        return $request->data() === [
+            'name' => 'Brake pad',
+            'article' => 'ABC-123',
+        ];
+    });
+});
+
+it('serializes dto collections for batch payloads', function () {
+    fakeRedisThrottle();
+    Http::fake(['*' => Http::response([['id' => 'p-1'], ['id' => 'p-2']], 200)]);
+
+    $this->client->send(MoySkladRequest::post(
+        'entity/product/batch',
+        new MoySkladDtoCollection([
+            new SimpleMoySkladDto(name: 'One'),
+            new SimpleMoySkladDto(name: 'Two', article: 'TWO'),
+        ]),
+    ));
+
+    Http::assertSent(function ($request) {
+        return $request->data() === [
+            ['name' => 'One'],
+            ['name' => 'Two', 'article' => 'TWO'],
+        ];
+    });
+});
+
+it('hydrates dto collections from response rows', function () {
+    $collection = MoySkladDtoCollection::fromRows(SimpleMoySkladDto::class, [
+        ['name' => 'One'],
+        ['name' => 'Two', 'article' => 'TWO'],
+    ]);
+
+    expect($collection)->toHaveCount(2);
+    expect($collection->toArray())->toBe([
+        ['name' => 'One'],
+        ['name' => 'Two', 'article' => 'TWO'],
+    ]);
 });

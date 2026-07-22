@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Dto\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded;
@@ -91,7 +92,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function post(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::post($uri, $data))->array();
+        return $this->send(MoySkladRequest::post($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     /**
@@ -102,7 +103,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function put(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::put($uri, $data))->array();
+        return $this->send(MoySkladRequest::put($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     /**
@@ -113,7 +114,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function patch(string $uri, array $data = []): array
     {
-        return $this->send(MoySkladRequest::patch($uri, $data))->array();
+        return $this->send(MoySkladRequest::patch($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
     /**
@@ -142,7 +143,9 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     private function attemptRequest(MoySkladRequest $request): MoySkladResponse
     {
-        $this->payloadGuard->guard($request->json);
+        $jsonPayload = $request->jsonPayload();
+
+        $this->payloadGuard->guard($jsonPayload);
 
         $maxAttempts = (int) config('moysklad-client.retry.max_attempts', 3);
         $sleepMs = (int) config('moysklad-client.retry.sleep_ms', 1000);
@@ -246,9 +249,9 @@ class MoySkladHttpClient implements MoySkladClientInterface
 
         return match ($request->method) {
             'GET' => $pending->get($url, $request->query),
-            'POST' => $pending->send('POST', $url, ['query' => $request->query, 'json' => $request->json]),
-            'PUT' => $pending->send('PUT', $url, ['query' => $request->query, 'json' => $request->json]),
-            'PATCH' => $pending->send('PATCH', $url, ['query' => $request->query, 'json' => $request->json]),
+            'POST' => $pending->send('POST', $url, ['query' => $request->query, 'json' => $request->jsonPayload()]),
+            'PUT' => $pending->send('PUT', $url, ['query' => $request->query, 'json' => $request->jsonPayload()]),
+            'PATCH' => $pending->send('PATCH', $url, ['query' => $request->query, 'json' => $request->jsonPayload()]),
             'DELETE' => $pending->send('DELETE', $url, ['query' => $request->query]),
         };
     }
@@ -342,7 +345,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
             'status' => $response->status(),
             'ms_code' => $msCode,
             'ms_error' => $message,
-            'payload' => $request->json !== [] ? $request->json : $request->query,
+            'payload' => $request->jsonPayload() !== [] ? $request->jsonPayload() : $request->query,
         ]));
 
         throw new MoySkladException(
