@@ -60,10 +60,13 @@ for ($i = 0; $i < $count; $i++) {
         $routes[$operationId] = [
             'operationId' => $operationId,
             'method' => strtoupper($method),
+            'tag' => $operation['tag'],
             'path' => trim($path, '/'),
             'pathParameters' => pathParameters($path),
             'queryParameters' => $operation['queryParameters'],
             'hasBody' => $operation['hasBody'],
+            'requestSchema' => $operation['requestSchema'],
+            'responseSchema' => $operation['responseSchema'],
             'summary' => $operation['summary'],
             'source' => relativePath(dirname($openapi), $pathFile),
         ];
@@ -97,15 +100,18 @@ final class OpenApiRouteCatalog
 {
     /**
      * @return array<string, array{
-     *     operationId: string,
-     *     method: string,
-     *     path: string,
-     *     pathParameters: array<int, string>,
-     *     queryParameters: array<int, string>,
-     *     hasBody: bool,
-     *     summary: string|null,
-     *     source: string
-     * }>
+ *     operationId: string,
+ *     method: string,
+ *     tag: string|null,
+ *     path: string,
+ *     pathParameters: array<int, string>,
+ *     queryParameters: array<int, string>,
+ *     hasBody: bool,
+ *     requestSchema: string|null,
+ *     responseSchema: string|null,
+ *     summary: string|null,
+ *     source: string
+ * }>
      */
     public static function operations(): array
     {
@@ -140,7 +146,7 @@ printf("Generated %d operations into %s\n", count($routes), $target);
 
 /**
  * @param  array<string, array{name: string, in: string}>  $parameters
- * @return array<string, array{operationId?: string, queryParameters: array<int, string>, hasBody: bool, summary: string|null}>
+ * @return array<string, array{operationId?: string, tag: string|null, queryParameters: array<int, string>, hasBody: bool, requestSchema: string|null, responseSchema: string|null, summary: string|null}>
  */
 function parsePathFile(string $pathFile, array $parameters): array
 {
@@ -148,13 +154,18 @@ function parsePathFile(string $pathFile, array $parameters): array
     $lines = file($pathFile, FILE_IGNORE_NEW_LINES);
     $method = null;
     $methods = ['get', 'post', 'put', 'patch', 'delete'];
+    $section = null;
 
     foreach ($lines as $line) {
         if (preg_match('/^('.implode('|', $methods).'):\s*$/', $line, $match)) {
             $method = $match[1];
+            $section = null;
             $operations[$method] = [
+                'tag' => null,
                 'queryParameters' => [],
                 'hasBody' => false,
+                'requestSchema' => null,
+                'responseSchema' => null,
                 'summary' => null,
             ];
             continue;
@@ -166,6 +177,21 @@ function parsePathFile(string $pathFile, array $parameters): array
 
         if (preg_match('/^  operationId:\s*(.+?)\s*$/', $line, $match)) {
             $operations[$method]['operationId'] = trim($match[1], '"\'');
+            continue;
+        }
+
+        if (preg_match('/^  tags:\s*$/', $line)) {
+            $section = 'tags';
+            continue;
+        }
+
+        if (preg_match('/^  parameters:\s*$/', $line)) {
+            $section = 'parameters';
+            continue;
+        }
+
+        if ($section === 'tags' && preg_match('/^\s+-\s*(.+?)\s*$/', $line, $match)) {
+            $operations[$method]['tag'] = trim($match[1], '"\'');
             continue;
         }
 
@@ -185,6 +211,23 @@ function parsePathFile(string $pathFile, array $parameters): array
 
         if (preg_match('/^  requestBody:\s*$/', $line)) {
             $operations[$method]['hasBody'] = true;
+            $section = 'request';
+            continue;
+        }
+
+        if (preg_match('/^  responses:\s*$/', $line)) {
+            $section = 'response';
+            continue;
+        }
+
+        if (preg_match('/^\s+\$ref:\s*[\'"]?.*#\/components\/schemas\/([^\'"]+)[\'"]?\s*$/', $line, $match)) {
+            if ($section === 'request' && $operations[$method]['requestSchema'] === null) {
+                $operations[$method]['requestSchema'] = $match[1];
+            }
+
+            if ($section === 'response' && $operations[$method]['responseSchema'] === null) {
+                $operations[$method]['responseSchema'] = $match[1];
+            }
         }
     }
 

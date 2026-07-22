@@ -14,15 +14,18 @@ final class OpenApiRouteCatalog
 {
     /**
      * @return array<string, array{
-     *     operationId: string,
-     *     method: string,
-     *     path: string,
-     *     pathParameters: array<int, string>,
-     *     queryParameters: array<int, string>,
-     *     hasBody: bool,
-     *     summary: string|null,
-     *     source: string
-     * }>
+ *     operationId: string,
+ *     method: string,
+ *     tag: string|null,
+ *     path: string,
+ *     pathParameters: array<int, string>,
+ *     queryParameters: array<int, string>,
+ *     hasBody: bool,
+ *     requestSchema: string|null,
+ *     responseSchema: string|null,
+ *     summary: string|null,
+ *     source: string
+ * }>
      */
     public static function operations(): array
     {
@@ -31,6 +34,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'activateEmployee',
     'method' => 'PUT',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}/access/activate',
     'pathParameters' => 
     array (
@@ -40,6 +44,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Meta',
+    'responseSchema' => NULL,
     'summary' => 'Активировать сотрудника',
     'source' => 'paths/dictionaries/employees/employee-access-activate.yaml',
   ),
@@ -47,6 +53,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addCommissionReportOutFiles',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/files',
     'pathParameters' => 
     array (
@@ -56,6 +63,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Выданному отчету комиссионера',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-files.yaml',
   ),
@@ -63,6 +72,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addCounterpartyFiles',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/files',
     'pathParameters' => 
     array (
@@ -72,6 +82,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к контрагенту',
     'source' => 'paths/dictionaries/counterparties/counterparty-files.yaml',
   ),
@@ -79,6 +91,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addEnterFiles',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/files',
     'pathParameters' => 
     array (
@@ -88,6 +101,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Оприходованию',
     'source' => 'paths/documents/enters/enter-files.yaml',
   ),
@@ -95,6 +110,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addInventoryFiles',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/files',
     'pathParameters' => 
     array (
@@ -104,6 +120,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-files.yaml',
   ),
@@ -111,6 +129,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addInvoiceInFiles',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/files',
     'pathParameters' => 
     array (
@@ -120,6 +139,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Счету поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-files.yaml',
   ),
@@ -127,6 +148,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addInvoiceOutFiles',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/files',
     'pathParameters' => 
     array (
@@ -136,6 +158,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Счету покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-files.yaml',
   ),
@@ -143,6 +167,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addMasterRetailStore',
     'method' => 'POST',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/{retailStoreId}/masterRetailStores',
     'pathParameters' => 
     array (
@@ -153,6 +178,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailStore',
+    'responseSchema' => 'RetailStore',
     'summary' => 'Добавить мастер точку продаж',
     'source' => 'paths/dictionaries/retailstores/retailstore-master.yaml',
   ),
@@ -160,6 +187,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addMoveFiles',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/files',
     'pathParameters' => 
     array (
@@ -169,6 +197,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к перемещению',
     'source' => 'paths/documents/moves/move-files.yaml',
   ),
@@ -176,6 +206,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addPaymentInFiles',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}/files',
     'pathParameters' => 
     array (
@@ -185,6 +216,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к входящему платежу',
     'source' => 'paths/documents/paymentins/paymentin-files.yaml',
   ),
@@ -192,6 +225,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addPaymentOutFiles',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}/files',
     'pathParameters' => 
     array (
@@ -201,6 +235,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы',
     'source' => 'paths/documents/paymentouts/paymentout-files.yaml',
   ),
@@ -208,6 +244,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addProcessingFiles',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/files',
     'pathParameters' => 
     array (
@@ -217,6 +254,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к техоперации',
     'source' => 'paths/documents/processings/processing-files.yaml',
   ),
@@ -224,6 +263,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addProcessingOrderFiles',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/files',
     'pathParameters' => 
     array (
@@ -233,6 +273,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Заказу на производство',
     'source' => 'paths/documents/processingorders/processingorder-files.yaml',
   ),
@@ -240,6 +282,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addProductFiles',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/files',
     'pathParameters' => 
     array (
@@ -249,6 +292,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к товару',
     'source' => 'paths/dictionaries/products/product-files.yaml',
   ),
@@ -256,6 +301,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addProductImages',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/images',
     'pathParameters' => 
     array (
@@ -265,6 +311,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'Image',
     'summary' => 'Добавить изображения к товару',
     'source' => 'paths/dictionaries/products/product-images.yaml',
   ),
@@ -272,6 +320,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addPurchaseReturnFiles',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/files',
     'pathParameters' => 
     array (
@@ -281,6 +330,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к возврату поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-files.yaml',
   ),
@@ -288,6 +339,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addRetailDrawerCashInFiles',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/{id}/files',
     'pathParameters' => 
     array (
@@ -297,6 +349,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к внесению денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-files.yaml',
   ),
@@ -304,6 +358,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addRetailDrawerCashOutFiles',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}/files',
     'pathParameters' => 
     array (
@@ -313,6 +368,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к выплате денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-files.yaml',
   ),
@@ -320,6 +377,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addServiceFiles',
     'method' => 'POST',
+    'tag' => 'Services',
     'path' => 'entity/service/{id}/files',
     'pathParameters' => 
     array (
@@ -329,6 +387,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к услуге',
     'source' => 'paths/dictionaries/services/service-files.yaml',
   ),
@@ -336,6 +396,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'addSupplyFiles',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/files',
     'pathParameters' => 
     array (
@@ -345,6 +406,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FileUpload',
+    'responseSchema' => 'File',
     'summary' => 'Добавить файлы к Приемке',
     'source' => 'paths/documents/supplies/supply-files.yaml',
   ),
@@ -352,6 +415,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createAccumulationDiscount',
     'method' => 'POST',
+    'tag' => 'Discounts',
     'path' => 'entity/accumulationdiscount',
     'pathParameters' => 
     array (
@@ -360,6 +424,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AccumulationDiscount',
+    'responseSchema' => 'AccumulationDiscount',
     'summary' => 'Создать накопительную скидку',
     'source' => 'paths/dictionaries/discounts/accumulationdiscounts.yaml',
   ),
@@ -367,6 +433,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createBonusProgram',
     'method' => 'POST',
+    'tag' => 'BonusPrograms',
     'path' => 'entity/bonusprogram',
     'pathParameters' => 
     array (
@@ -376,6 +443,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'BonusProgram',
+    'responseSchema' => 'BonusProgram',
     'summary' => 'Создать бонусную программу',
     'source' => 'paths/dictionaries/bonusprograms/bonusprograms.yaml',
   ),
@@ -383,6 +452,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createBonusTransaction',
     'method' => 'POST',
+    'tag' => 'BonusTransactions',
     'path' => 'entity/bonustransaction',
     'pathParameters' => 
     array (
@@ -392,6 +462,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'BonusTransaction',
+    'responseSchema' => 'BonusTransaction',
     'summary' => 'Создать бонусную операцию',
     'source' => 'paths/dictionaries/bonustransactions/bonustransactions.yaml',
   ),
@@ -399,6 +471,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createBundle',
     'method' => 'POST',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle',
     'pathParameters' => 
     array (
@@ -408,6 +481,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Bundle',
+    'responseSchema' => 'Bundle',
     'summary' => 'Создать Комплект',
     'source' => 'paths/dictionaries/bundles/bundles.yaml',
   ),
@@ -415,6 +490,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createBundleComponents',
     'method' => 'POST',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}/components',
     'pathParameters' => 
     array (
@@ -425,6 +501,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'BundleComponent',
+    'responseSchema' => 'BundleComponent',
     'summary' => 'Добавить компонент Комплекта',
     'source' => 'paths/dictionaries/bundles/bundle-components.yaml',
   ),
@@ -432,6 +510,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createBundlesBatch',
     'method' => 'POST',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/batch',
     'pathParameters' => 
     array (
@@ -441,6 +520,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Bundle',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Комплектов',
     'source' => 'paths/dictionaries/bundles/bundles-batch.yaml',
   ),
@@ -448,6 +529,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashIn',
     'method' => 'POST',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin',
     'pathParameters' => 
     array (
@@ -457,6 +539,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashIn',
+    'responseSchema' => 'CashIn',
     'summary' => 'Создать CashIn',
     'source' => 'paths/documents/cashins/cashins.yaml',
   ),
@@ -464,6 +548,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashInBatch',
     'method' => 'POST',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/batch',
     'pathParameters' => 
     array (
@@ -473,6 +558,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashIn',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление CashIn',
     'source' => 'paths/documents/cashins/cashins-batch.yaml',
   ),
@@ -480,6 +567,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashInMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -488,6 +576,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-attribute.yaml',
   ),
@@ -495,6 +585,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashInMetadataState',
     'method' => 'POST',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/states',
     'pathParameters' => 
     array (
@@ -503,6 +594,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-states.yaml',
   ),
@@ -510,6 +603,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashInMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -518,6 +612,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-states-batch.yaml',
   ),
@@ -525,6 +621,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashOut',
     'method' => 'POST',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout',
     'pathParameters' => 
     array (
@@ -534,6 +631,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashOut',
+    'responseSchema' => 'CashOut',
     'summary' => 'Создать CashOut',
     'source' => 'paths/documents/cashouts/cashouts.yaml',
   ),
@@ -541,6 +640,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashOutBatch',
     'method' => 'POST',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/batch',
     'pathParameters' => 
     array (
@@ -550,6 +650,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashOut',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление CashOut',
     'source' => 'paths/documents/cashouts/cashouts-batch.yaml',
   ),
@@ -557,6 +659,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashOutMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -565,6 +668,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-attribute.yaml',
   ),
@@ -572,6 +677,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashOutMetadataState',
     'method' => 'POST',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/states',
     'pathParameters' => 
     array (
@@ -580,6 +686,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-states.yaml',
   ),
@@ -587,6 +695,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCashOutMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -595,6 +704,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-states-batch.yaml',
   ),
@@ -602,6 +713,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportIn',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin',
     'pathParameters' => 
     array (
@@ -611,6 +723,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportIn',
+    'responseSchema' => 'CommissionReportIn',
     'summary' => 'Создать CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportins.yaml',
   ),
@@ -618,6 +732,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/batch',
     'pathParameters' => 
     array (
@@ -627,6 +742,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportIn',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportins-batch.yaml',
   ),
@@ -634,6 +751,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -642,6 +760,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-attribute.yaml',
   ),
@@ -649,6 +769,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInMetadataState',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/states',
     'pathParameters' => 
     array (
@@ -657,6 +778,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-states.yaml',
   ),
@@ -664,6 +787,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -672,6 +796,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-states-batch.yaml',
   ),
@@ -679,6 +805,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInPosition',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions',
     'pathParameters' => 
     array (
@@ -689,6 +816,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInPosition',
+    'responseSchema' => 'CommissionReportInPosition',
     'summary' => 'Создать и обновить позицию Полученного отчета комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-positions.yaml',
   ),
@@ -696,6 +825,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInPositions',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -706,6 +836,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Полученного отчета комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-positions-batch.yaml',
   ),
@@ -713,6 +845,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportInReturnedPositions',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/returntocommissionerpositions',
     'pathParameters' => 
     array (
@@ -723,6 +856,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInReturnedPosition',
+    'responseSchema' => NULL,
     'summary' => 'Создать позиции возврата на склад комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-returntocommissionerpositions.yaml',
   ),
@@ -730,6 +865,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOut',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout',
     'pathParameters' => 
     array (
@@ -739,6 +875,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOut',
+    'responseSchema' => 'CommissionReportOut',
     'summary' => 'Создать CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportouts.yaml',
   ),
@@ -746,6 +884,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOutBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/batch',
     'pathParameters' => 
     array (
@@ -755,6 +894,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOut',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportouts-batch.yaml',
   ),
@@ -762,6 +903,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOutMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -770,6 +912,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-attribute.yaml',
   ),
@@ -777,6 +921,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOutMetadataState',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/states',
     'pathParameters' => 
     array (
@@ -785,6 +930,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-states.yaml',
   ),
@@ -792,6 +939,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOutMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -800,6 +948,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-states-batch.yaml',
   ),
@@ -807,6 +957,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOutPosition',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions',
     'pathParameters' => 
     array (
@@ -817,6 +968,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOutPosition',
+    'responseSchema' => 'CommissionReportOutPosition',
     'summary' => 'Создать и обновить позицию Выданного отчета комиссионера',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-positions.yaml',
   ),
@@ -824,6 +977,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCommissionReportOutPositions',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -834,6 +988,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOutPosition',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление позиций Выданного отчета комиссионера',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-positions-batch.yaml',
   ),
@@ -841,6 +997,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createConsignment',
     'method' => 'POST',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment',
     'pathParameters' => 
     array (
@@ -850,6 +1007,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Consignment',
+    'responseSchema' => 'Consignment',
     'summary' => 'Создать партию',
     'source' => 'paths/dictionaries/consignments/consignments.yaml',
   ),
@@ -857,6 +1016,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createConsignmentMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/metadata/attributes',
     'pathParameters' => 
     array (
@@ -865,6 +1025,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле партии',
     'source' => 'paths/dictionaries/consignments/consignment-metadata-attribute.yaml',
   ),
@@ -872,6 +1034,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createConsignmentsBatch',
     'method' => 'POST',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/batch',
     'pathParameters' => 
     array (
@@ -881,6 +1044,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Consignment',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить партии',
     'source' => 'paths/dictionaries/consignments/consignments-batch.yaml',
   ),
@@ -888,6 +1053,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createContract',
     'method' => 'POST',
+    'tag' => 'Contracts',
     'path' => 'entity/contract',
     'pathParameters' => 
     array (
@@ -897,6 +1063,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Contract',
+    'responseSchema' => 'Contract',
     'summary' => 'Создать договор',
     'source' => 'paths/dictionaries/contracts/contracts.yaml',
   ),
@@ -904,6 +1072,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createContractMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/attributes',
     'pathParameters' => 
     array (
@@ -912,6 +1081,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле договора',
     'source' => 'paths/dictionaries/contracts/contract-metadata-attribute.yaml',
   ),
@@ -919,6 +1090,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createContractsBatch',
     'method' => 'POST',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/batch',
     'pathParameters' => 
     array (
@@ -928,6 +1100,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Contract',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить договоры',
     'source' => 'paths/dictionaries/contracts/contracts-batch.yaml',
   ),
@@ -935,6 +1109,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCounterpartiesBatch',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/batch',
     'pathParameters' => 
     array (
@@ -944,6 +1119,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Counterparty',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить контрагентов',
     'source' => 'paths/dictionaries/counterparties/counterparties-batch.yaml',
   ),
@@ -951,6 +1128,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCounterparty',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty',
     'pathParameters' => 
     array (
@@ -960,6 +1138,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Counterparty',
+    'responseSchema' => 'Counterparty',
     'summary' => 'Создать контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparties.yaml',
   ),
@@ -967,6 +1147,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCounterpartyAccount',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/accounts',
     'pathParameters' => 
     array (
@@ -976,6 +1157,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Account',
+    'responseSchema' => 'Account',
     'summary' => 'Создать счёт контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-accounts.yaml',
   ),
@@ -983,6 +1166,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCounterpartyContactPerson',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/contactpersons',
     'pathParameters' => 
     array (
@@ -992,6 +1176,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ContactPerson',
+    'responseSchema' => 'ContactPerson',
     'summary' => 'Создать контактное лицо контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-contactpersons.yaml',
   ),
@@ -999,6 +1185,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCounterpartyNote',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/notes',
     'pathParameters' => 
     array (
@@ -1008,6 +1195,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Note',
+    'responseSchema' => 'Note',
     'summary' => 'Создать событие контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-notes.yaml',
   ),
@@ -1015,6 +1204,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCountriesBatch',
     'method' => 'POST',
+    'tag' => 'Countries',
     'path' => 'entity/country/batch',
     'pathParameters' => 
     array (
@@ -1024,6 +1214,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Country',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить страны',
     'source' => 'paths/dictionaries/countries/countries-batch.yaml',
   ),
@@ -1031,6 +1223,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCountry',
     'method' => 'POST',
+    'tag' => 'Countries',
     'path' => 'entity/country',
     'pathParameters' => 
     array (
@@ -1040,6 +1233,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Country',
+    'responseSchema' => 'Country',
     'summary' => 'Создать страну',
     'source' => 'paths/dictionaries/countries/countries.yaml',
   ),
@@ -1047,6 +1242,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCurrenciesBatch',
     'method' => 'POST',
+    'tag' => 'Currencies',
     'path' => 'entity/currency/batch',
     'pathParameters' => 
     array (
@@ -1056,6 +1252,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Currency',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить валюту',
     'source' => 'paths/dictionaries/currencies/currencies-batch.yaml',
   ),
@@ -1063,6 +1261,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCurrency',
     'method' => 'POST',
+    'tag' => 'Currencies',
     'path' => 'entity/currency',
     'pathParameters' => 
     array (
@@ -1072,6 +1271,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Currency',
+    'responseSchema' => 'Currency',
     'summary' => 'Создать валюту',
     'source' => 'paths/dictionaries/currencies/currencies.yaml',
   ),
@@ -1079,6 +1280,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomEntity',
     'method' => 'POST',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity',
     'pathParameters' => 
     array (
@@ -1087,6 +1289,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomEntity',
+    'responseSchema' => 'CustomEntity',
     'summary' => 'Создать пользовательский справочник',
     'source' => 'paths/dictionaries/customentities/customentity.yaml',
   ),
@@ -1094,6 +1298,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomEntityElement',
     'method' => 'POST',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{id}',
     'pathParameters' => 
     array (
@@ -1104,6 +1309,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomEntityElement',
+    'responseSchema' => 'CustomEntityElement',
     'summary' => 'Создать элемент пользовательского справочника',
     'source' => 'paths/dictionaries/customentities/customentity-by-id.yaml',
   ),
@@ -1111,6 +1318,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrder',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder',
     'pathParameters' => 
     array (
@@ -1120,6 +1328,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrder',
+    'responseSchema' => 'CustomerOrder',
     'summary' => 'Создать CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorders.yaml',
   ),
@@ -1127,6 +1337,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderBatch',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/batch',
     'pathParameters' => 
     array (
@@ -1136,6 +1347,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorders-batch.yaml',
   ),
@@ -1143,6 +1356,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1151,6 +1365,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-attribute.yaml',
   ),
@@ -1158,6 +1374,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderMetadataState',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/states',
     'pathParameters' => 
     array (
@@ -1166,6 +1383,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-states.yaml',
   ),
@@ -1173,6 +1392,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -1181,6 +1401,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-states-batch.yaml',
   ),
@@ -1188,6 +1410,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderNote',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/notes',
     'pathParameters' => 
     array (
@@ -1197,6 +1420,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'EventNote',
+    'responseSchema' => 'EventNote',
     'summary' => 'Добавить Событие Заказа покупателя',
     'source' => 'paths/documents/customerorders/customerorder-notes.yaml',
   ),
@@ -1204,6 +1429,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderPosition',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -1214,6 +1440,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrderPosition',
+    'responseSchema' => 'CustomerOrderPosition',
     'summary' => 'Создать и обновить позицию Заказа покупателя',
     'source' => 'paths/documents/customerorders/customerorder-positions.yaml',
   ),
@@ -1221,6 +1449,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createCustomerOrderPositions',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -1231,6 +1460,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrderPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Заказа покупателя',
     'source' => 'paths/documents/customerorders/customerorder-positions-batch.yaml',
   ),
@@ -1238,6 +1469,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createDemand',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand',
     'pathParameters' => 
     array (
@@ -1247,6 +1479,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Demand',
+    'responseSchema' => 'Demand',
     'summary' => 'Создать Отгрузку',
     'source' => 'paths/documents/demands/demands.yaml',
   ),
@@ -1254,6 +1488,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createDemandBatch',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand/batch',
     'pathParameters' => 
     array (
@@ -1263,6 +1498,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Demand',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Отгрузок',
     'source' => 'paths/documents/demands/demands-batch.yaml',
   ),
@@ -1270,6 +1507,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createDemandMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1278,6 +1516,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-attribute.yaml',
   ),
@@ -1285,6 +1525,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createDemandPosition',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions',
     'pathParameters' => 
     array (
@@ -1295,6 +1536,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'DemandPosition',
+    'responseSchema' => 'DemandPosition',
     'summary' => 'Создать и обновить позицию Отгрузки',
     'source' => 'paths/documents/demands/demand-positions.yaml',
   ),
@@ -1302,6 +1545,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createDemandPositions',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -1312,6 +1556,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'DemandPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Отгрузки',
     'source' => 'paths/documents/demands/demand-positions-batch.yaml',
   ),
@@ -1319,6 +1565,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEmissionOrder',
     'method' => 'POST',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder',
     'pathParameters' => 
     array (
@@ -1328,6 +1575,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmissionOrder',
+    'responseSchema' => 'EmissionOrder',
     'summary' => 'Создать Заказ кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorders.yaml',
   ),
@@ -1335,6 +1584,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEmissionOrderBatch',
     'method' => 'POST',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/batch',
     'pathParameters' => 
     array (
@@ -1344,6 +1594,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmissionOrder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Заказов кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorders-batch.yaml',
   ),
@@ -1351,6 +1603,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEmissionOrderPosition',
     'method' => 'POST',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -1361,6 +1614,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmissionOrderPosition',
+    'responseSchema' => 'EmissionOrderPosition',
     'summary' => 'Создать и обновить позицию Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-positions.yaml',
   ),
@@ -1368,6 +1623,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEmissionOrderPositions',
     'method' => 'POST',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -1378,6 +1634,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmissionOrderPosition',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление позиций Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-positions-batch.yaml',
   ),
@@ -1385,6 +1643,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEmployee',
     'method' => 'POST',
+    'tag' => 'Employees',
     'path' => 'entity/employee',
     'pathParameters' => 
     array (
@@ -1394,6 +1653,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Employee',
+    'responseSchema' => 'Employee',
     'summary' => 'Создать сотрудника',
     'source' => 'paths/dictionaries/employees/employees.yaml',
   ),
@@ -1401,6 +1662,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEmployeesBatch',
     'method' => 'POST',
+    'tag' => 'Employees',
     'path' => 'entity/employee/batch',
     'pathParameters' => 
     array (
@@ -1410,6 +1672,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Employee',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить сотрудников',
     'source' => 'paths/dictionaries/employees/employees-batch.yaml',
   ),
@@ -1417,6 +1681,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnter',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter',
     'pathParameters' => 
     array (
@@ -1426,6 +1691,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Enter',
+    'responseSchema' => 'Enter',
     'summary' => 'Создать Оприходование',
     'source' => 'paths/documents/enters/enters.yaml',
   ),
@@ -1433,6 +1700,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnterBatch',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/batch',
     'pathParameters' => 
     array (
@@ -1442,6 +1710,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Enter',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Оприходований',
     'source' => 'paths/documents/enters/enters-batch.yaml',
   ),
@@ -1449,6 +1719,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnterMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1457,6 +1728,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Оприходований',
     'source' => 'paths/documents/enters/enter-metadata-attribute.yaml',
   ),
@@ -1464,6 +1737,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnterMetadataState',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/states',
     'pathParameters' => 
     array (
@@ -1472,6 +1746,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Оприходования',
     'source' => 'paths/documents/enters/enter-metadata-states.yaml',
   ),
@@ -1479,6 +1755,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnterMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -1487,6 +1764,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Оприходования',
     'source' => 'paths/documents/enters/enter-metadata-states-batch.yaml',
   ),
@@ -1494,6 +1773,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnterPosition',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions',
     'pathParameters' => 
     array (
@@ -1504,6 +1784,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EnterPosition',
+    'responseSchema' => 'EnterPosition',
     'summary' => 'Создать и обновить позицию Оприходования',
     'source' => 'paths/documents/enters/enter-positions.yaml',
   ),
@@ -1511,6 +1793,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createEnterPositions',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -1521,6 +1804,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EnterPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Оприходования',
     'source' => 'paths/documents/enters/enter-positions-batch.yaml',
   ),
@@ -1528,6 +1813,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createExpenseItem',
     'method' => 'POST',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem',
     'pathParameters' => 
     array (
@@ -1537,6 +1823,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ExpenseItem',
+    'responseSchema' => 'ExpenseItem',
     'summary' => 'Создать статью расходов',
     'source' => 'paths/dictionaries/expenseitems/expenseitems.yaml',
   ),
@@ -1544,6 +1832,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createExpenseItemsBatch',
     'method' => 'POST',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem/batch',
     'pathParameters' => 
     array (
@@ -1553,6 +1842,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ExpenseItem',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить статьи расходов',
     'source' => 'paths/dictionaries/expenseitems/expenseitems-batch.yaml',
   ),
@@ -1560,6 +1851,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureIn',
     'method' => 'POST',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein',
     'pathParameters' => 
     array (
@@ -1569,6 +1861,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureIn',
+    'responseSchema' => 'FactureIn',
     'summary' => 'Создать Счет-фактуру полученный',
     'source' => 'paths/documents/factureins/factureins.yaml',
   ),
@@ -1576,6 +1870,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureInMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1584,6 +1879,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-attribute.yaml',
   ),
@@ -1591,6 +1888,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureInMetadataState',
     'method' => 'POST',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/states',
     'pathParameters' => 
     array (
@@ -1599,6 +1897,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-states.yaml',
   ),
@@ -1606,6 +1906,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureInMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -1614,6 +1915,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-states-batch.yaml',
   ),
@@ -1621,6 +1924,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureInsBatch',
     'method' => 'POST',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/batch',
     'pathParameters' => 
     array (
@@ -1630,6 +1934,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureIn',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление Счетов-фактур полученных',
     'source' => 'paths/documents/factureins/factureins-batch.yaml',
   ),
@@ -1637,6 +1943,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureOut',
     'method' => 'POST',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout',
     'pathParameters' => 
     array (
@@ -1646,6 +1953,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureOut',
+    'responseSchema' => 'FactureOut',
     'summary' => 'Создать Счет-фактуру выданный',
     'source' => 'paths/documents/factureouts/factureouts.yaml',
   ),
@@ -1653,6 +1962,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureOutMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1661,6 +1971,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-attribute.yaml',
   ),
@@ -1668,6 +1980,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureOutMetadataState',
     'method' => 'POST',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/states',
     'pathParameters' => 
     array (
@@ -1676,6 +1989,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-states.yaml',
   ),
@@ -1683,6 +1998,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureOutMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -1691,6 +2007,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-states-batch.yaml',
   ),
@@ -1698,6 +2016,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createFactureOutsBatch',
     'method' => 'POST',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/batch',
     'pathParameters' => 
     array (
@@ -1707,6 +2026,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureOut',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление Счетов-фактур выданных',
     'source' => 'paths/documents/factureouts/factureouts-batch.yaml',
   ),
@@ -1714,6 +2035,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createGroup',
     'method' => 'POST',
+    'tag' => 'Groups',
     'path' => 'entity/group',
     'pathParameters' => 
     array (
@@ -1723,6 +2045,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Group',
+    'responseSchema' => 'Group',
     'summary' => 'Создать группу',
     'source' => 'paths/dictionaries/groups/groups.yaml',
   ),
@@ -1730,6 +2054,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrder',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder',
     'pathParameters' => 
     array (
@@ -1739,6 +2064,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrder',
+    'responseSchema' => 'InternalOrder',
     'summary' => 'Создать InternalOrder',
     'source' => 'paths/documents/internalorders/internalorders.yaml',
   ),
@@ -1746,6 +2073,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrderBatch',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/batch',
     'pathParameters' => 
     array (
@@ -1755,6 +2083,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление InternalOrder',
     'source' => 'paths/documents/internalorders/internalorders-batch.yaml',
   ),
@@ -1762,6 +2092,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrderMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1770,6 +2101,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-attribute.yaml',
   ),
@@ -1777,6 +2110,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrderMetadataState',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/states',
     'pathParameters' => 
     array (
@@ -1785,6 +2119,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-states.yaml',
   ),
@@ -1792,6 +2128,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrderMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -1800,6 +2137,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-states-batch.yaml',
   ),
@@ -1807,6 +2146,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrderPosition',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -1817,6 +2157,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrderPosition',
+    'responseSchema' => 'InternalOrderPosition',
     'summary' => 'Создать и обновить позицию Внутреннего заказа',
     'source' => 'paths/documents/internalorders/internalorder-positions.yaml',
   ),
@@ -1824,6 +2166,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInternalOrderPositions',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -1834,6 +2177,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrderPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Внутреннего заказа',
     'source' => 'paths/documents/internalorders/internalorder-positions-batch.yaml',
   ),
@@ -1841,6 +2186,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventoriesBatch',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/batch',
     'pathParameters' => 
     array (
@@ -1850,6 +2196,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Inventory',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Инвентаризации',
     'source' => 'paths/documents/inventories/inventories-batch.yaml',
   ),
@@ -1857,6 +2205,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventory',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory',
     'pathParameters' => 
     array (
@@ -1866,6 +2215,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Inventory',
+    'responseSchema' => 'Inventory',
     'summary' => 'Создать Инвентаризацию',
     'source' => 'paths/documents/inventories/inventories.yaml',
   ),
@@ -1873,6 +2224,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventoryMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1881,6 +2233,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Инвентаризаций',
     'source' => 'paths/documents/inventories/inventory-metadata-attribute.yaml',
   ),
@@ -1888,6 +2242,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventoryMetadataState',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/states',
     'pathParameters' => 
     array (
@@ -1896,6 +2251,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-metadata-states.yaml',
   ),
@@ -1903,6 +2260,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventoryMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -1911,6 +2269,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-metadata-states-batch.yaml',
   ),
@@ -1918,6 +2278,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventoryPosition',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions',
     'pathParameters' => 
     array (
@@ -1928,6 +2289,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InventoryPosition',
+    'responseSchema' => 'InventoryPosition',
     'summary' => 'Создать и обновить позицию Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-positions.yaml',
   ),
@@ -1935,6 +2298,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInventoryPositions',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -1945,6 +2309,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InventoryPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-positions-batch.yaml',
   ),
@@ -1952,6 +2318,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceIn',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein',
     'pathParameters' => 
     array (
@@ -1961,6 +2328,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceIn',
+    'responseSchema' => 'InvoiceIn',
     'summary' => 'Создать Счет поставщику',
     'source' => 'paths/documents/invoiceins/invoiceins.yaml',
   ),
@@ -1968,6 +2337,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceInBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/batch',
     'pathParameters' => 
     array (
@@ -1977,6 +2347,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceIn',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление Счетов поставщикам',
     'source' => 'paths/documents/invoiceins/invoiceins-batch.yaml',
   ),
@@ -1984,6 +2356,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceInMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/attributes',
     'pathParameters' => 
     array (
@@ -1992,6 +2365,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-attribute.yaml',
   ),
@@ -1999,6 +2374,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceInPositions',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions',
     'pathParameters' => 
     array (
@@ -2009,6 +2385,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceInPosition',
+    'responseSchema' => 'InvoiceInPosition',
     'summary' => 'Создать позицию Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-positions.yaml',
   ),
@@ -2016,6 +2394,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceInPositionsBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -2026,6 +2405,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceInPosition',
+    'responseSchema' => NULL,
     'summary' => 'Создать позиции Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-positions-batch.yaml',
   ),
@@ -2033,6 +2414,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceOut',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout',
     'pathParameters' => 
     array (
@@ -2042,6 +2424,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOut',
+    'responseSchema' => 'InvoiceOut',
     'summary' => 'Создать Счет покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceouts.yaml',
   ),
@@ -2049,6 +2433,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceOutBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/batch',
     'pathParameters' => 
     array (
@@ -2058,6 +2443,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOut',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление Счетов покупателям',
     'source' => 'paths/documents/invoiceouts/invoiceouts-batch.yaml',
   ),
@@ -2065,6 +2452,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceOutMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2073,6 +2461,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-attribute.yaml',
   ),
@@ -2080,6 +2470,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceOutPositions',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions',
     'pathParameters' => 
     array (
@@ -2090,6 +2481,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOutPosition',
+    'responseSchema' => 'InvoiceOutPosition',
     'summary' => 'Создать позицию Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-positions.yaml',
   ),
@@ -2097,6 +2490,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createInvoiceOutPositionsBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -2107,6 +2501,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOutPosition',
+    'responseSchema' => NULL,
     'summary' => 'Создать позиции Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-positions-batch.yaml',
   ),
@@ -2114,6 +2510,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createLoss',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss',
     'pathParameters' => 
     array (
@@ -2123,6 +2520,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Loss',
+    'responseSchema' => 'Loss',
     'summary' => 'Создать Списание',
     'source' => 'paths/documents/losses/losses.yaml',
   ),
@@ -2130,6 +2529,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createLossBatch',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss/batch',
     'pathParameters' => 
     array (
@@ -2139,6 +2539,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Loss',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Списаний',
     'source' => 'paths/documents/losses/losses-batch.yaml',
   ),
@@ -2146,6 +2548,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createLossMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2154,6 +2557,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Списания',
     'source' => 'paths/documents/losses/loss-metadata-attribute.yaml',
   ),
@@ -2161,6 +2566,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createLossPosition',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions',
     'pathParameters' => 
     array (
@@ -2171,6 +2577,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'LossPosition',
+    'responseSchema' => 'LossPosition',
     'summary' => 'Создать и обновить позицию Списания',
     'source' => 'paths/documents/losses/loss-positions.yaml',
   ),
@@ -2178,6 +2586,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createLossPositions',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -2188,6 +2597,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'LossPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Списания',
     'source' => 'paths/documents/losses/loss-positions-batch.yaml',
   ),
@@ -2195,6 +2606,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createMove',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move',
     'pathParameters' => 
     array (
@@ -2204,6 +2616,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Move',
+    'responseSchema' => 'Move',
     'summary' => 'Создать Перемещение',
     'source' => 'paths/documents/moves/moves.yaml',
   ),
@@ -2211,6 +2625,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createMoveBatch',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/batch',
     'pathParameters' => 
     array (
@@ -2220,6 +2635,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Move',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Перемещений',
     'source' => 'paths/documents/moves/moves-batch.yaml',
   ),
@@ -2227,6 +2644,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createMoveMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2235,6 +2653,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Перемещения',
     'source' => 'paths/documents/moves/move-metadata-attribute.yaml',
   ),
@@ -2242,6 +2662,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createMovePosition',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions',
     'pathParameters' => 
     array (
@@ -2252,6 +2673,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'MovePosition',
+    'responseSchema' => 'MovePosition',
     'summary' => 'Создать и обновить позицию Перемещения',
     'source' => 'paths/documents/moves/move-positions.yaml',
   ),
@@ -2259,6 +2682,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createMovePositions',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -2269,6 +2693,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'MovePosition',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление позиций Перемещения',
     'source' => 'paths/documents/moves/move-positions-batch.yaml',
   ),
@@ -2276,6 +2702,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createOrUpdateWebhookStocksBatch',
     'method' => 'POST',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock/batch',
     'pathParameters' => 
     array (
@@ -2285,6 +2712,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'WebhookStock',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массово создать/обновить вебхуки на изменение остатков',
     'source' => 'paths/dictionaries/webhookstocks/webhookstocks-batch.yaml',
   ),
@@ -2292,6 +2721,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createOrUpdateWebhooksBatch',
     'method' => 'POST',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook/batch',
     'pathParameters' => 
     array (
@@ -2301,6 +2731,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Webhook',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление вебхуков',
     'source' => 'paths/dictionaries/webhooks/webhooks-batch.yaml',
   ),
@@ -2308,6 +2740,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createOrganization',
     'method' => 'POST',
+    'tag' => 'Organizations',
     'path' => 'entity/organization',
     'pathParameters' => 
     array (
@@ -2317,6 +2750,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Organization',
+    'responseSchema' => 'Organization',
     'summary' => 'Создать юрлицо',
     'source' => 'paths/dictionaries/organizations/organizations.yaml',
   ),
@@ -2324,6 +2759,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createOrganizationMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2332,6 +2768,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле юрлица',
     'source' => 'paths/dictionaries/organizations/organization-metadata-attribute.yaml',
   ),
@@ -2339,6 +2777,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createOrganizationsBatch',
     'method' => 'POST',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/batch',
     'pathParameters' => 
     array (
@@ -2348,6 +2787,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Organization',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить юрлица',
     'source' => 'paths/dictionaries/organizations/organizations-batch.yaml',
   ),
@@ -2355,6 +2796,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentIn',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin',
     'pathParameters' => 
     array (
@@ -2364,6 +2806,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentIn',
+    'responseSchema' => 'PaymentIn',
     'summary' => 'Создать PaymentIn',
     'source' => 'paths/documents/paymentins/paymentins.yaml',
   ),
@@ -2371,6 +2815,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentInBatch',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/batch',
     'pathParameters' => 
     array (
@@ -2380,6 +2825,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentIn',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление PaymentIn',
     'source' => 'paths/documents/paymentins/paymentins-batch.yaml',
   ),
@@ -2387,6 +2834,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentInMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2395,6 +2843,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-attribute.yaml',
   ),
@@ -2402,6 +2852,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentInMetadataState',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/states',
     'pathParameters' => 
     array (
@@ -2410,6 +2861,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-states.yaml',
   ),
@@ -2417,6 +2870,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentInMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -2425,6 +2879,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-states-batch.yaml',
   ),
@@ -2432,6 +2888,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentOut',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout',
     'pathParameters' => 
     array (
@@ -2441,6 +2898,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentOut',
+    'responseSchema' => 'PaymentOut',
     'summary' => 'Создать PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentouts.yaml',
   ),
@@ -2448,6 +2907,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentOutBatch',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/batch',
     'pathParameters' => 
     array (
@@ -2457,6 +2917,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentOut',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentouts-batch.yaml',
   ),
@@ -2464,6 +2926,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentOutMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2472,6 +2935,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-attribute.yaml',
   ),
@@ -2479,6 +2944,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentOutMetadataState',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/states',
     'pathParameters' => 
     array (
@@ -2487,6 +2953,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-states.yaml',
   ),
@@ -2494,6 +2962,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPaymentOutMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -2502,6 +2971,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-states-batch.yaml',
   ),
@@ -2509,6 +2980,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPersonalDiscount',
     'method' => 'POST',
+    'tag' => 'Discounts',
     'path' => 'entity/personaldiscount',
     'pathParameters' => 
     array (
@@ -2517,6 +2989,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PersonalDiscount',
+    'responseSchema' => 'PersonalDiscount',
     'summary' => 'Создать персональную скидку',
     'source' => 'paths/dictionaries/discounts/personaldiscounts.yaml',
   ),
@@ -2524,6 +2998,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPrepaymentMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Prepayments',
     'path' => 'entity/prepayment/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2532,6 +3007,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Предоплаты',
     'source' => 'paths/documents/prepayments/prepayment-metadata-attribute.yaml',
   ),
@@ -2539,6 +3016,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPrepaymentReturnMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2547,6 +3025,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-attribute.yaml',
   ),
@@ -2554,6 +3034,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPrepaymentReturnMetadataState',
     'method' => 'POST',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/states',
     'pathParameters' => 
     array (
@@ -2562,6 +3043,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-states.yaml',
   ),
@@ -2569,6 +3052,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPrepaymentReturnMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -2577,6 +3061,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-states-batch.yaml',
   ),
@@ -2584,6 +3070,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPriceTypesBatch',
     'method' => 'POST',
+    'tag' => 'PriceTypes',
     'path' => 'context/companysettings/pricetype',
     'pathParameters' => 
     array (
@@ -2592,6 +3079,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PriceType',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить типы цен',
     'source' => 'paths/dictionaries/pricetypes/pricetypes.yaml',
   ),
@@ -2599,6 +3088,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessing',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing',
     'pathParameters' => 
     array (
@@ -2608,6 +3098,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Processing',
+    'responseSchema' => 'Processing',
     'summary' => 'Создать Processing',
     'source' => 'paths/documents/processings/processings.yaml',
   ),
@@ -2615,6 +3107,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingBatch',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/batch',
     'pathParameters' => 
     array (
@@ -2624,6 +3117,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Processing',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Processing',
     'source' => 'paths/documents/processings/processings-batch.yaml',
   ),
@@ -2631,6 +3126,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingMaterials',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/materials',
     'pathParameters' => 
     array (
@@ -2641,6 +3137,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingMaterial',
+    'responseSchema' => 'ProcessingMaterial',
     'summary' => 'Создать материалы Processing',
     'source' => 'paths/documents/processings/processing-materials.yaml',
   ),
@@ -2648,6 +3146,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2656,6 +3155,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле Processing',
     'source' => 'paths/documents/processings/processing-metadata-attribute.yaml',
   ),
@@ -2663,6 +3164,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingMetadataState',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/states',
     'pathParameters' => 
     array (
@@ -2671,6 +3173,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Processing',
     'source' => 'paths/documents/processings/processing-metadata-states.yaml',
   ),
@@ -2678,6 +3182,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -2686,6 +3191,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Processing',
     'source' => 'paths/documents/processings/processing-metadata-states-batch.yaml',
   ),
@@ -2693,6 +3200,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrder',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder',
     'pathParameters' => 
     array (
@@ -2702,6 +3210,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrder',
+    'responseSchema' => 'ProcessingOrder',
     'summary' => 'Создать ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorders.yaml',
   ),
@@ -2709,6 +3219,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrderBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/batch',
     'pathParameters' => 
     array (
@@ -2718,6 +3229,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorders-batch.yaml',
   ),
@@ -2725,6 +3238,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrderMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2733,6 +3247,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-attribute.yaml',
   ),
@@ -2740,6 +3256,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrderMetadataState',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/states',
     'pathParameters' => 
     array (
@@ -2748,6 +3265,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-states.yaml',
   ),
@@ -2755,6 +3274,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrderMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -2763,6 +3283,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-states-batch.yaml',
   ),
@@ -2770,6 +3292,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrderPosition',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -2780,6 +3303,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrderPosition',
+    'responseSchema' => 'ProcessingOrderPosition',
     'summary' => 'Обновить позицию ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-positions.yaml',
   ),
@@ -2787,6 +3312,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingOrderPositions',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -2797,6 +3323,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrderPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое изменение позиций Заказа на производство',
     'source' => 'paths/documents/processingorders/processingorder-positions-batch.yaml',
   ),
@@ -2804,6 +3332,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlan',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan',
     'pathParameters' => 
     array (
@@ -2813,6 +3342,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlan',
+    'responseSchema' => 'ProcessingPlan',
     'summary' => 'Создать Техкарту',
     'source' => 'paths/dictionaries/processingplans/processingplans.yaml',
   ),
@@ -2820,6 +3351,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlanBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/batch',
     'pathParameters' => 
     array (
@@ -2829,6 +3361,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlan',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplans-batch.yaml',
   ),
@@ -2836,6 +3370,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlanFolder',
     'method' => 'POST',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder',
     'pathParameters' => 
     array (
@@ -2844,6 +3379,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanFolder',
+    'responseSchema' => 'ProcessingPlanFolder',
     'summary' => 'Создать группу техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders.yaml',
   ),
@@ -2851,6 +3388,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlanFoldersBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder/batch',
     'pathParameters' => 
     array (
@@ -2859,6 +3397,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanFolder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление групп техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders-batch.yaml',
   ),
@@ -2866,6 +3406,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlanMaterials',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/materials',
     'pathParameters' => 
     array (
@@ -2876,6 +3417,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanMaterial',
+    'responseSchema' => 'ProcessingPlanMaterial',
     'summary' => 'Создать материал Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-materials.yaml',
   ),
@@ -2883,6 +3426,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlanMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/metadata/attributes',
     'pathParameters' => 
     array (
@@ -2891,6 +3435,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле ProcessingPlan',
     'source' => 'paths/dictionaries/processingplans/processingplan-metadata-attribute.yaml',
   ),
@@ -2898,6 +3444,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingPlanProducts',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/products',
     'pathParameters' => 
     array (
@@ -2908,6 +3455,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanProduct',
+    'responseSchema' => 'ProcessingPlanProduct',
     'summary' => 'Создать продукт Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-products.yaml',
   ),
@@ -2915,6 +3464,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingProcess',
     'method' => 'POST',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess',
     'pathParameters' => 
     array (
@@ -2924,6 +3474,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcess',
+    'responseSchema' => 'ProcessingProcess',
     'summary' => 'Создать Техпроцесс',
     'source' => 'paths/dictionaries/processingprocesses/processingprocesses.yaml',
   ),
@@ -2931,6 +3483,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingProcessPosition',
     'method' => 'POST',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions',
     'pathParameters' => 
     array (
@@ -2941,6 +3494,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcessPosition',
+    'responseSchema' => 'ProcessingProcessPosition',
     'summary' => 'Создать и обновить позицию Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-positions.yaml',
   ),
@@ -2948,6 +3503,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingProcessPositions',
     'method' => 'POST',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -2958,6 +3514,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcessPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-positions-batch.yaml',
   ),
@@ -2965,6 +3523,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingProcessesBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/batch',
     'pathParameters' => 
     array (
@@ -2974,6 +3533,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcess',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить Техпроцессы',
     'source' => 'paths/dictionaries/processingprocesses/processingprocesses-batch.yaml',
   ),
@@ -2981,6 +3542,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingProducts',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/products',
     'pathParameters' => 
     array (
@@ -2991,6 +3553,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProduct',
+    'responseSchema' => 'ProcessingProduct',
     'summary' => 'Создать продукты Processing',
     'source' => 'paths/documents/processings/processing-products.yaml',
   ),
@@ -2998,6 +3562,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingStage',
     'method' => 'POST',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage',
     'pathParameters' => 
     array (
@@ -3007,6 +3572,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingStage',
+    'responseSchema' => 'ProcessingStage',
     'summary' => 'Создать Этап производства',
     'source' => 'paths/dictionaries/processingstages/processingstages.yaml',
   ),
@@ -3014,6 +3581,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProcessingStagesBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage/batch',
     'pathParameters' => 
     array (
@@ -3023,6 +3591,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingStage',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить Этапы производства',
     'source' => 'paths/dictionaries/processingstages/processingstages-batch.yaml',
   ),
@@ -3030,6 +3600,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProduct',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product',
     'pathParameters' => 
     array (
@@ -3039,6 +3610,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Product',
+    'responseSchema' => 'Product',
     'summary' => 'Создать товар',
     'source' => 'paths/dictionaries/products/products.yaml',
   ),
@@ -3046,6 +3619,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProductFolder',
     'method' => 'POST',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder',
     'pathParameters' => 
     array (
@@ -3055,6 +3629,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProductFolder',
+    'responseSchema' => 'ProductFolder',
     'summary' => 'Создать группу товаров',
     'source' => 'paths/dictionaries/productFolders/productFolders.yaml',
   ),
@@ -3062,6 +3638,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProductFoldersBatch',
     'method' => 'POST',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder/batch',
     'pathParameters' => 
     array (
@@ -3071,6 +3648,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProductFolder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить группы товаров',
     'source' => 'paths/dictionaries/productFolders/productFolders-batch.yaml',
   ),
@@ -3078,6 +3657,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProductStoreBalance',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/storebalances',
     'pathParameters' => 
     array (
@@ -3087,6 +3667,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreBalance',
+    'responseSchema' => 'StoreBalance',
     'summary' => 'Создать НСО товара для склада',
     'source' => 'paths/dictionaries/products/product-storebalances.yaml',
   ),
@@ -3094,6 +3676,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProductionTaskMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'ProductionTasks',
     'path' => 'entity/productiontask/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3102,6 +3685,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле Производственных задач',
     'source' => 'paths/documents/productiontasks/productiontask-metadata-attribute.yaml',
   ),
@@ -3109,6 +3694,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProductsBatch',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/batch',
     'pathParameters' => 
     array (
@@ -3118,6 +3704,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Product',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить товары',
     'source' => 'paths/dictionaries/products/products-batch.yaml',
   ),
@@ -3125,6 +3713,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProject',
     'method' => 'POST',
+    'tag' => 'Projects',
     'path' => 'entity/project',
     'pathParameters' => 
     array (
@@ -3134,6 +3723,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Project',
+    'responseSchema' => 'Project',
     'summary' => 'Создать проект',
     'source' => 'paths/dictionaries/projects/projects.yaml',
   ),
@@ -3141,6 +3732,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProjectMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Projects',
     'path' => 'entity/project/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3149,6 +3741,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле проекта',
     'source' => 'paths/dictionaries/projects/project-metadata-attribute.yaml',
   ),
@@ -3156,6 +3750,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createProjectsBatch',
     'method' => 'POST',
+    'tag' => 'Projects',
     'path' => 'entity/project/batch',
     'pathParameters' => 
     array (
@@ -3165,6 +3760,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Project',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить проекты',
     'source' => 'paths/dictionaries/projects/projects-batch.yaml',
   ),
@@ -3172,6 +3769,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrder',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder',
     'pathParameters' => 
     array (
@@ -3181,6 +3779,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrder',
+    'responseSchema' => 'PurchaseOrder',
     'summary' => 'Создать PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorders.yaml',
   ),
@@ -3188,6 +3788,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/batch',
     'pathParameters' => 
     array (
@@ -3197,6 +3798,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrder',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorders-batch.yaml',
   ),
@@ -3204,6 +3807,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3212,6 +3816,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-attribute.yaml',
   ),
@@ -3219,6 +3825,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderMetadataState',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/states',
     'pathParameters' => 
     array (
@@ -3227,6 +3834,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-states.yaml',
   ),
@@ -3234,6 +3843,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -3242,6 +3852,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-states-batch.yaml',
   ),
@@ -3249,6 +3861,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderNote',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/notes',
     'pathParameters' => 
     array (
@@ -3258,6 +3871,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'EventNote',
+    'responseSchema' => 'EventNote',
     'summary' => 'Добавить Событие Заказа поставщику',
     'source' => 'paths/documents/purchaseorders/purchaseorder-notes.yaml',
   ),
@@ -3265,6 +3880,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderPosition',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -3275,6 +3891,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrderPosition',
+    'responseSchema' => 'PurchaseOrderPosition',
     'summary' => 'Создать и обновить позицию Заказа поставщику',
     'source' => 'paths/documents/purchaseorders/purchaseorder-positions.yaml',
   ),
@@ -3282,6 +3900,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseOrderPositions',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -3292,6 +3911,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrderPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Заказа поставщику',
     'source' => 'paths/documents/purchaseorders/purchaseorder-positions-batch.yaml',
   ),
@@ -3299,6 +3920,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturn',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn',
     'pathParameters' => 
     array (
@@ -3308,6 +3930,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturn',
+    'responseSchema' => 'PurchaseReturn',
     'summary' => 'Создать Возврат поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturns.yaml',
   ),
@@ -3315,6 +3939,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturnBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/batch',
     'pathParameters' => 
     array (
@@ -3324,6 +3949,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturn',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Возвратов поставщикам',
     'source' => 'paths/documents/purchasereturns/purchasereturns-batch.yaml',
   ),
@@ -3331,6 +3958,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturnMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3339,6 +3967,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-attribute.yaml',
   ),
@@ -3346,6 +3976,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturnMetadataState',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/states',
     'pathParameters' => 
     array (
@@ -3354,6 +3985,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-states.yaml',
   ),
@@ -3361,6 +3994,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturnMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -3369,6 +4003,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-states-batch.yaml',
   ),
@@ -3376,6 +4012,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturnPosition',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -3386,6 +4023,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturnPosition',
+    'responseSchema' => 'PurchaseReturnPosition',
     'summary' => 'Создать и обновить позицию Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-positions.yaml',
   ),
@@ -3393,6 +4032,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createPurchaseReturnPositions',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -3403,6 +4043,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturnPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-positions-batch.yaml',
   ),
@@ -3410,6 +4052,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDemand',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand',
     'pathParameters' => 
     array (
@@ -3419,6 +4062,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemand',
+    'responseSchema' => 'RetailDemand',
     'summary' => 'Создать Розничную продажу',
     'source' => 'paths/documents/retaildemands/retaildemands.yaml',
   ),
@@ -3426,6 +4071,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDemandBatch',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/batch',
     'pathParameters' => 
     array (
@@ -3435,6 +4081,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemand',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Розничных продаж',
     'source' => 'paths/documents/retaildemands/retaildemands-batch.yaml',
   ),
@@ -3442,6 +4090,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDemandMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3450,6 +4099,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-attribute.yaml',
   ),
@@ -3457,6 +4108,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDemandMetadataState',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/states',
     'pathParameters' => 
     array (
@@ -3465,6 +4117,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-states.yaml',
   ),
@@ -3472,6 +4126,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDemandPosition',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions',
     'pathParameters' => 
     array (
@@ -3482,6 +4137,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemandPosition',
+    'responseSchema' => 'RetailDemandPosition',
     'summary' => 'Создать и обновить позицию Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-positions.yaml',
   ),
@@ -3489,6 +4146,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDemandPositions',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -3499,6 +4157,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemandPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-positions-batch.yaml',
   ),
@@ -3506,6 +4166,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashIn',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin',
     'pathParameters' => 
     array (
@@ -3515,6 +4176,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashIn',
+    'responseSchema' => 'RetailDrawerCashIn',
     'summary' => 'Создать Внесение денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashins.yaml',
   ),
@@ -3522,6 +4185,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashInBatch',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/batch',
     'pathParameters' => 
     array (
@@ -3531,6 +4195,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashIn',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashins-batch.yaml',
   ),
@@ -3538,6 +4204,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashInMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3546,6 +4213,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-attribute.yaml',
   ),
@@ -3553,6 +4222,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashInMetadataState',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/states',
     'pathParameters' => 
     array (
@@ -3561,6 +4231,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-states.yaml',
   ),
@@ -3568,6 +4240,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashInMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -3576,6 +4249,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-states-batch.yaml',
   ),
@@ -3583,6 +4258,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashOut',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout',
     'pathParameters' => 
     array (
@@ -3592,6 +4268,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashOut',
+    'responseSchema' => 'RetailDrawerCashOut',
     'summary' => 'Создать Выплату денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashouts.yaml',
   ),
@@ -3599,6 +4277,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashOutBatch',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/batch',
     'pathParameters' => 
     array (
@@ -3608,6 +4287,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashOut',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashouts-batch.yaml',
   ),
@@ -3615,6 +4296,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashOutMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3623,6 +4305,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-attribute.yaml',
   ),
@@ -3630,6 +4314,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashOutMetadataState',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/states',
     'pathParameters' => 
     array (
@@ -3638,6 +4323,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-states.yaml',
   ),
@@ -3645,6 +4332,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailDrawerCashOutMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -3653,6 +4341,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-states-batch.yaml',
   ),
@@ -3660,6 +4350,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailSalesReturn',
     'method' => 'POST',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn',
     'pathParameters' => 
     array (
@@ -3669,6 +4360,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturn',
+    'responseSchema' => 'RetailSalesReturn',
     'summary' => 'Создать Розничный возврат',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturns.yaml',
   ),
@@ -3676,6 +4369,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailSalesReturnMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3684,6 +4378,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-attribute.yaml',
   ),
@@ -3691,6 +4387,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailSalesReturnPosition',
     'method' => 'POST',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -3701,6 +4398,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturnPosition',
+    'responseSchema' => 'RetailSalesReturnPosition',
     'summary' => 'Создать и обновить позицию Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-positions.yaml',
   ),
@@ -3708,6 +4407,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailSalesReturnPositions',
     'method' => 'POST',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -3718,6 +4418,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturnPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-positions-batch.yaml',
   ),
@@ -3725,6 +4427,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailSalesReturnsBatch',
     'method' => 'POST',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/batch',
     'pathParameters' => 
     array (
@@ -3734,6 +4437,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturn',
+    'responseSchema' => NULL,
     'summary' => 'Создать или изменить Розничные возвраты',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturns-batch.yaml',
   ),
@@ -3741,6 +4446,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailShift',
     'method' => 'POST',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift',
     'pathParameters' => 
     array (
@@ -3750,6 +4456,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailShift',
+    'responseSchema' => 'RetailShift',
     'summary' => 'Создать Розничную смену',
     'source' => 'paths/documents/retailshifts/retailshifts.yaml',
   ),
@@ -3757,6 +4465,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailShiftBatch',
     'method' => 'POST',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/batch',
     'pathParameters' => 
     array (
@@ -3766,6 +4475,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailShift',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление Розничных смен',
     'source' => 'paths/documents/retailshifts/retailshifts-batch.yaml',
   ),
@@ -3773,6 +4484,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailShiftMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3781,6 +4493,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Розничной смены',
     'source' => 'paths/documents/retailshifts/retailshift-metadata-attribute.yaml',
   ),
@@ -3788,6 +4502,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailStore',
     'method' => 'POST',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore',
     'pathParameters' => 
     array (
@@ -3797,6 +4512,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailStore',
+    'responseSchema' => 'RetailStore',
     'summary' => 'Создать точку продаж',
     'source' => 'paths/dictionaries/retailstores/retailstores.yaml',
   ),
@@ -3804,6 +4521,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createRetailStoresBatch',
     'method' => 'POST',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/batch',
     'pathParameters' => 
     array (
@@ -3813,6 +4531,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailStore',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление точек продаж',
     'source' => 'paths/dictionaries/retailstores/retailstores-batch.yaml',
   ),
@@ -3820,6 +4540,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesChannel',
     'method' => 'POST',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel',
     'pathParameters' => 
     array (
@@ -3829,6 +4550,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesChannel',
+    'responseSchema' => 'SalesChannel',
     'summary' => 'Создать Канал продаж',
     'source' => 'paths/dictionaries/saleschannels/saleschannels.yaml',
   ),
@@ -3836,6 +4559,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesChannelsBatch',
     'method' => 'POST',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel/batch',
     'pathParameters' => 
     array (
@@ -3845,6 +4569,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesChannel',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить Каналы продаж',
     'source' => 'paths/dictionaries/saleschannels/saleschannels-batch.yaml',
   ),
@@ -3852,6 +4578,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesReturn',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn',
     'pathParameters' => 
     array (
@@ -3861,6 +4588,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturn',
+    'responseSchema' => 'SalesReturn',
     'summary' => 'Создать Возврат покупателя',
     'source' => 'paths/documents/salesreturns/salesreturns.yaml',
   ),
@@ -3868,6 +4597,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesReturnBatch',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/batch',
     'pathParameters' => 
     array (
@@ -3877,6 +4607,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturn',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Возвратов покупателей',
     'source' => 'paths/documents/salesreturns/salesreturns-batch.yaml',
   ),
@@ -3884,6 +4616,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesReturnMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -3892,6 +4625,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-attribute.yaml',
   ),
@@ -3899,6 +4634,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesReturnPosition',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -3909,6 +4645,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturnPosition',
+    'responseSchema' => 'SalesReturnPosition',
     'summary' => 'Создать и обновить позицию Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-positions.yaml',
   ),
@@ -3916,6 +4654,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSalesReturnPositions',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -3926,6 +4665,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturnPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое создание и обновление позиций Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-positions-batch.yaml',
   ),
@@ -3933,6 +4674,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createService',
     'method' => 'POST',
+    'tag' => 'Services',
     'path' => 'entity/service',
     'pathParameters' => 
     array (
@@ -3942,6 +4684,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Service',
+    'responseSchema' => 'Service',
     'summary' => 'Создать услугу',
     'source' => 'paths/dictionaries/services/services.yaml',
   ),
@@ -3949,6 +4693,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createServicesBatch',
     'method' => 'POST',
+    'tag' => 'Services',
     'path' => 'entity/service/batch',
     'pathParameters' => 
     array (
@@ -3958,6 +4703,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Service',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить услуги',
     'source' => 'paths/dictionaries/services/services-batch.yaml',
   ),
@@ -3965,6 +4712,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSpecialPriceDiscount',
     'method' => 'POST',
+    'tag' => 'Discounts',
     'path' => 'entity/specialpricediscount',
     'pathParameters' => 
     array (
@@ -3973,6 +4721,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'SpecialPriceDiscount',
+    'responseSchema' => 'SpecialPriceDiscount',
     'summary' => 'Создать специальную цену (specialpricediscount)',
     'source' => 'paths/dictionaries/discounts/specialpricediscounts.yaml',
   ),
@@ -3980,6 +4730,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createStore',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store',
     'pathParameters' => 
     array (
@@ -3989,6 +4740,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Store',
+    'responseSchema' => 'Store',
     'summary' => 'Создать Склад',
     'source' => 'paths/dictionaries/stores/stores.yaml',
   ),
@@ -3996,6 +4749,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createStoreMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/metadata/attributes',
     'pathParameters' => 
     array (
@@ -4004,6 +4758,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать Доп. поле Store',
     'source' => 'paths/dictionaries/stores/store-metadata-attribute.yaml',
   ),
@@ -4011,6 +4767,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createStoreSlots',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/slots',
     'pathParameters' => 
     array (
@@ -4020,6 +4777,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreSlot',
+    'responseSchema' => 'StoreSlot',
     'summary' => 'Создать ячейку склада',
     'source' => 'paths/dictionaries/stores/store-slots.yaml',
   ),
@@ -4027,6 +4786,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createStoreZones',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/zones',
     'pathParameters' => 
     array (
@@ -4036,6 +4796,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreZone',
+    'responseSchema' => 'StoreZone',
     'summary' => 'Создать зону склада',
     'source' => 'paths/dictionaries/stores/store-zones.yaml',
   ),
@@ -4043,6 +4805,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createStoresBatch',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/batch',
     'pathParameters' => 
     array (
@@ -4052,6 +4815,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Store',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Складов',
     'source' => 'paths/dictionaries/stores/stores-batch.yaml',
   ),
@@ -4059,6 +4824,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupply',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply',
     'pathParameters' => 
     array (
@@ -4068,6 +4834,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Supply',
+    'responseSchema' => 'Supply',
     'summary' => 'Создать Приемку',
     'source' => 'paths/documents/supplies/supplies.yaml',
   ),
@@ -4075,6 +4843,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupplyBatch',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/batch',
     'pathParameters' => 
     array (
@@ -4084,6 +4853,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Supply',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Приемок',
     'source' => 'paths/documents/supplies/supplies-batch.yaml',
   ),
@@ -4091,6 +4862,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupplyMetadataAttribute',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/attributes',
     'pathParameters' => 
     array (
@@ -4099,6 +4871,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Создать доп. поле Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-attribute.yaml',
   ),
@@ -4106,6 +4880,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupplyMetadataState',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/states',
     'pathParameters' => 
     array (
@@ -4114,6 +4889,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать статус Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-states.yaml',
   ),
@@ -4121,6 +4898,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupplyMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -4129,6 +4907,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление статусов Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-states-batch.yaml',
   ),
@@ -4136,6 +4916,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupplyPosition',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions',
     'pathParameters' => 
     array (
@@ -4146,6 +4927,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SupplyPosition',
+    'responseSchema' => 'SupplyPosition',
     'summary' => 'Создать и обновить позицию Приемки',
     'source' => 'paths/documents/supplies/supply-positions.yaml',
   ),
@@ -4153,6 +4936,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createSupplyPositions',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions/batch',
     'pathParameters' => 
     array (
@@ -4163,6 +4947,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SupplyPosition',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление позиций Приемки',
     'source' => 'paths/documents/supplies/supply-positions-batch.yaml',
   ),
@@ -4170,6 +4956,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTask',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task',
     'pathParameters' => 
     array (
@@ -4179,6 +4966,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Task',
+    'responseSchema' => 'Task',
     'summary' => 'Создать задачу',
     'source' => 'paths/dictionaries/tasks/tasks.yaml',
   ),
@@ -4186,6 +4975,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTaskMetadataStates',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/metadata/states',
     'pathParameters' => 
     array (
@@ -4194,6 +4984,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Создать или изменить типы задач',
     'source' => 'paths/dictionaries/tasks/task-metadata-states.yaml',
   ),
@@ -4201,6 +4993,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTaskMetadataStatesBatch',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/metadata/states/batch',
     'pathParameters' => 
     array (
@@ -4209,6 +5002,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'StateRowResult',
     'summary' => 'Массовое создание и обновление типов задач',
     'source' => 'paths/dictionaries/tasks/task-metadata-states-batch.yaml',
   ),
@@ -4216,6 +5011,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTaskNote',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes',
     'pathParameters' => 
     array (
@@ -4225,6 +5021,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaskNote',
+    'responseSchema' => 'TaskNote',
     'summary' => 'Создать комментарий Задачи',
     'source' => 'paths/dictionaries/tasks/task-notes.yaml',
   ),
@@ -4232,6 +5030,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTaskNotesBatch',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes/batch',
     'pathParameters' => 
     array (
@@ -4241,6 +5040,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaskNote',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать комментарии Задачи',
     'source' => 'paths/dictionaries/tasks/task-notes-batch.yaml',
   ),
@@ -4248,6 +5049,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTasksBatch',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/batch',
     'pathParameters' => 
     array (
@@ -4257,6 +5059,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Task',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить задачи',
     'source' => 'paths/dictionaries/tasks/tasks-batch.yaml',
   ),
@@ -4264,6 +5068,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTaxRate',
     'method' => 'POST',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate',
     'pathParameters' => 
     array (
@@ -4273,6 +5078,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaxRate',
+    'responseSchema' => 'TaxRate',
     'summary' => 'Создать ставку НДС',
     'source' => 'paths/dictionaries/taxrates/taxrates.yaml',
   ),
@@ -4280,6 +5087,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createTaxRatesBatch',
     'method' => 'POST',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate/batch',
     'pathParameters' => 
     array (
@@ -4289,6 +5097,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaxRate',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить ставки НДС',
     'source' => 'paths/dictionaries/taxrates/taxrates-batch.yaml',
   ),
@@ -4296,6 +5106,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createUom',
     'method' => 'POST',
+    'tag' => 'Uoms',
     'path' => 'entity/uom',
     'pathParameters' => 
     array (
@@ -4305,6 +5116,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Uom',
+    'responseSchema' => 'Uom',
     'summary' => 'Создать единицу измерения',
     'source' => 'paths/dictionaries/uoms/uoms.yaml',
   ),
@@ -4312,6 +5125,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createUomsBatch',
     'method' => 'POST',
+    'tag' => 'Uoms',
     'path' => 'entity/uom/batch',
     'pathParameters' => 
     array (
@@ -4321,6 +5135,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Uom',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Создать или изменить единицу измерения',
     'source' => 'paths/dictionaries/uoms/uoms-batch.yaml',
   ),
@@ -4328,6 +5144,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createVariant',
     'method' => 'POST',
+    'tag' => 'Variants',
     'path' => 'entity/variant',
     'pathParameters' => 
     array (
@@ -4337,6 +5154,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Variant',
+    'responseSchema' => 'Variant',
     'summary' => 'Создать Модификацию',
     'source' => 'paths/dictionaries/variants/variants.yaml',
   ),
@@ -4344,6 +5163,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createVariantCharacteristic',
     'method' => 'POST',
+    'tag' => 'VariantCharacteristics',
     'path' => 'entity/variant/metadata/characteristics',
     'pathParameters' => 
     array (
@@ -4352,6 +5172,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'VariantCharacteristic',
+    'responseSchema' => 'VariantCharacteristic',
     'summary' => 'Создать Характеристику модификаций',
     'source' => 'paths/dictionaries/variants/variantcharacteristics.yaml',
   ),
@@ -4359,6 +5181,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createVariantsBatch',
     'method' => 'POST',
+    'tag' => 'Variants',
     'path' => 'entity/variant/batch',
     'pathParameters' => 
     array (
@@ -4368,6 +5191,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Variant',
+    'responseSchema' => 'BatchResponseEntity',
     'summary' => 'Массовое создание и обновление Модификаций',
     'source' => 'paths/dictionaries/variants/variants-batch.yaml',
   ),
@@ -4375,6 +5200,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createWebhook',
     'method' => 'POST',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook',
     'pathParameters' => 
     array (
@@ -4384,6 +5210,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Webhook',
+    'responseSchema' => 'Webhook',
     'summary' => 'Создать вебхук',
     'source' => 'paths/dictionaries/webhooks/webhooks.yaml',
   ),
@@ -4391,6 +5219,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'createWebhookStock',
     'method' => 'POST',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock',
     'pathParameters' => 
     array (
@@ -4400,6 +5229,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'WebhookStock',
+    'responseSchema' => 'WebhookStock',
     'summary' => 'Создать вебхук на изменение остатков',
     'source' => 'paths/dictionaries/webhookstocks/webhookstocks.yaml',
   ),
@@ -4407,6 +5238,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deactivateEmployee',
     'method' => 'PUT',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}/access/deactivate',
     'pathParameters' => 
     array (
@@ -4416,6 +5248,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Деактивировать сотрудника',
     'source' => 'paths/dictionaries/employees/employee-access-deactivate.yaml',
   ),
@@ -4423,6 +5257,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteAccumulationDiscount',
     'method' => 'DELETE',
+    'tag' => 'Discounts',
     'path' => 'entity/accumulationdiscount/{id}',
     'pathParameters' => 
     array (
@@ -4432,6 +5267,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить накопительную скидку',
     'source' => 'paths/dictionaries/discounts/accumulationdiscount-by-id.yaml',
   ),
@@ -4439,6 +5276,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteAssortmentPositionsBatch',
     'method' => 'POST',
+    'tag' => 'Assortment',
     'path' => 'entity/assortment/delete',
     'pathParameters' => 
     array (
@@ -4447,6 +5285,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Assortment',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить позиции ассортимента',
     'source' => 'paths/dictionaries/assortments/assortments-delete.yaml',
   ),
@@ -4454,6 +5294,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBonusProgram',
     'method' => 'DELETE',
+    'tag' => 'BonusPrograms',
     'path' => 'entity/bonusprogram/{id}',
     'pathParameters' => 
     array (
@@ -4463,6 +5304,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить бонусную программу',
     'source' => 'paths/dictionaries/bonusprograms/bonusprogram-by-id.yaml',
   ),
@@ -4470,6 +5313,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBonusProgramsBatch',
     'method' => 'POST',
+    'tag' => 'BonusPrograms',
     'path' => 'entity/bonusprogram/delete',
     'pathParameters' => 
     array (
@@ -4478,6 +5322,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'BonusProgram',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить бонусные программы',
     'source' => 'paths/dictionaries/bonusprograms/bonusprograms-delete.yaml',
   ),
@@ -4485,6 +5331,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBonusTransaction',
     'method' => 'DELETE',
+    'tag' => 'BonusTransactions',
     'path' => 'entity/bonustransaction/{id}',
     'pathParameters' => 
     array (
@@ -4494,6 +5341,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить бонусную операцию',
     'source' => 'paths/dictionaries/bonustransactions/bonustransaction-by-id.yaml',
   ),
@@ -4501,6 +5350,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBonusTransactionsBatch',
     'method' => 'POST',
+    'tag' => 'BonusTransactions',
     'path' => 'entity/bonustransaction/delete',
     'pathParameters' => 
     array (
@@ -4509,6 +5359,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'BonusTransaction',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить бонусные операции',
     'source' => 'paths/dictionaries/bonustransactions/bonustransactions-delete.yaml',
   ),
@@ -4516,6 +5368,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBundle',
     'method' => 'DELETE',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}',
     'pathParameters' => 
     array (
@@ -4525,6 +5378,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Комплект',
     'source' => 'paths/dictionaries/bundles/bundle-by-id.yaml',
   ),
@@ -4532,6 +5387,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBundleComponent',
     'method' => 'DELETE',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}/components/{componentId}',
     'pathParameters' => 
     array (
@@ -4542,6 +5398,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить компонент',
     'source' => 'paths/dictionaries/bundles/bundle-component-by-id.yaml',
   ),
@@ -4549,6 +5407,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBundleComponentsBatch',
     'method' => 'POST',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}/components/delete',
     'pathParameters' => 
     array (
@@ -4558,6 +5417,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'BundleComponent',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление компонентов Комплекта',
     'source' => 'paths/dictionaries/bundles/bundle-components-delete.yaml',
   ),
@@ -4565,6 +5426,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteBundlesBatch',
     'method' => 'POST',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/delete',
     'pathParameters' => 
     array (
@@ -4573,6 +5435,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Bundle',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Комплектов',
     'source' => 'paths/dictionaries/bundles/bundles-delete.yaml',
   ),
@@ -4580,6 +5444,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashIn',
     'method' => 'DELETE',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/{id}',
     'pathParameters' => 
     array (
@@ -4589,6 +5454,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить CashIn',
     'source' => 'paths/documents/cashins/cashin-by-id.yaml',
   ),
@@ -4596,6 +5463,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashInBatch',
     'method' => 'POST',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/delete',
     'pathParameters' => 
     array (
@@ -4604,6 +5472,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashIn',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление CashIn',
     'source' => 'paths/documents/cashins/cashins-delete.yaml',
   ),
@@ -4611,6 +5481,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashInMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -4620,6 +5491,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-attribute-by-id.yaml',
   ),
@@ -4627,6 +5500,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashInMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -4636,6 +5510,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-state-by-id.yaml',
   ),
@@ -4643,6 +5519,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashOut',
     'method' => 'DELETE',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/{id}',
     'pathParameters' => 
     array (
@@ -4652,6 +5529,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить CashOut',
     'source' => 'paths/documents/cashouts/cashout-by-id.yaml',
   ),
@@ -4659,6 +5538,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashOutBatch',
     'method' => 'POST',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/delete',
     'pathParameters' => 
     array (
@@ -4667,6 +5547,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashOut',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление CashOut',
     'source' => 'paths/documents/cashouts/cashouts-delete.yaml',
   ),
@@ -4674,6 +5556,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashOutMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -4683,6 +5566,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-attribute-by-id.yaml',
   ),
@@ -4690,6 +5575,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCashOutMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -4699,6 +5585,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-state-by-id.yaml',
   ),
@@ -4706,6 +5594,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportIn',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}',
     'pathParameters' => 
     array (
@@ -4715,6 +5604,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-by-id.yaml',
   ),
@@ -4722,6 +5613,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/delete',
     'pathParameters' => 
     array (
@@ -4730,6 +5622,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportIn',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportins-delete.yaml',
   ),
@@ -4737,6 +5631,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -4746,6 +5641,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-attribute-by-id.yaml',
   ),
@@ -4753,6 +5650,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -4762,6 +5660,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-state-by-id.yaml',
   ),
@@ -4769,6 +5669,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInPosition',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -4780,6 +5681,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-position-by-id.yaml',
   ),
@@ -4787,6 +5690,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInPositionsBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -4796,6 +5700,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-positions-delete.yaml',
   ),
@@ -4803,6 +5709,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInReturnedPosition',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/returntocommissionerpositions/{positionId}',
     'pathParameters' => 
     array (
@@ -4814,6 +5721,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию возврата на склад комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-returntocommissionerposition-by-id.yaml',
   ),
@@ -4821,6 +5730,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportInReturnedPositionsBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/returntocommissionerpositions/delete',
     'pathParameters' => 
     array (
@@ -4830,6 +5740,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInReturnedPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций возврата на склад комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-returntocommissionerpositions-delete.yaml',
   ),
@@ -4837,6 +5749,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOut',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}',
     'pathParameters' => 
     array (
@@ -4846,6 +5759,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-by-id.yaml',
   ),
@@ -4853,6 +5768,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOutBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/delete',
     'pathParameters' => 
     array (
@@ -4861,6 +5777,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOut',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportouts-delete.yaml',
   ),
@@ -4868,6 +5786,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOutFile',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -4878,6 +5797,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Выданного отчета комиссионера',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-file-by-id.yaml',
   ),
@@ -4885,6 +5806,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOutMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -4894,6 +5816,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-attribute-by-id.yaml',
   ),
@@ -4901,6 +5825,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOutMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -4910,6 +5835,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-state-by-id.yaml',
   ),
@@ -4917,6 +5844,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOutPosition',
     'method' => 'DELETE',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -4928,6 +5856,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-position-by-id.yaml',
   ),
@@ -4935,6 +5865,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCommissionReportOutPositionsBatch',
     'method' => 'POST',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -4944,6 +5875,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOutPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-positions-delete.yaml',
   ),
@@ -4951,6 +5884,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteConsignment',
     'method' => 'DELETE',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/{id}',
     'pathParameters' => 
     array (
@@ -4960,6 +5894,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить партию',
     'source' => 'paths/dictionaries/consignments/consignment-by-id.yaml',
   ),
@@ -4967,6 +5903,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteConsignmentMetadataAttribute',
     'method' => 'DELETE',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -4976,6 +5913,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить доп. поле партии',
     'source' => 'paths/dictionaries/consignments/consignment-metadata-attribute-by-id.yaml',
   ),
@@ -4983,6 +5922,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteConsignmentsBatch',
     'method' => 'POST',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/delete',
     'pathParameters' => 
     array (
@@ -4991,6 +5931,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Consignment',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить партии',
     'source' => 'paths/dictionaries/consignments/consignments-delete.yaml',
   ),
@@ -4998,6 +5940,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteContract',
     'method' => 'DELETE',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/{id}',
     'pathParameters' => 
     array (
@@ -5007,6 +5950,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить договор',
     'source' => 'paths/dictionaries/contracts/contract-by-id.yaml',
   ),
@@ -5014,6 +5959,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteContractMetadataAttribute',
     'method' => 'DELETE',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5023,6 +5969,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить доп. поле договора',
     'source' => 'paths/dictionaries/contracts/contract-metadata-attribute-by-id.yaml',
   ),
@@ -5030,6 +5978,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteContractMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5039,6 +5988,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Contract',
     'source' => 'paths/dictionaries/contracts/contract-metadata-state-by-id.yaml',
   ),
@@ -5046,6 +5997,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteContractsBatch',
     'method' => 'POST',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/delete',
     'pathParameters' => 
     array (
@@ -5054,6 +6006,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Contract',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить договоры',
     'source' => 'paths/dictionaries/contracts/contracts-delete.yaml',
   ),
@@ -5061,6 +6015,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCounterpartiesBatch',
     'method' => 'POST',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/delete',
     'pathParameters' => 
     array (
@@ -5069,6 +6024,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Counterparty',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить контрагентов',
     'source' => 'paths/dictionaries/counterparties/counterparties-delete.yaml',
   ),
@@ -5076,6 +6033,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCounterparty',
     'method' => 'DELETE',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}',
     'pathParameters' => 
     array (
@@ -5085,6 +6043,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-by-id.yaml',
   ),
@@ -5092,6 +6052,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCounterpartyAccount',
     'method' => 'DELETE',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/accounts/{accountId}',
     'pathParameters' => 
     array (
@@ -5102,6 +6063,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить счёт контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-account-by-id.yaml',
   ),
@@ -5109,6 +6072,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCounterpartyContactPerson',
     'method' => 'DELETE',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/contactpersons/{contactPersonId}',
     'pathParameters' => 
     array (
@@ -5119,6 +6083,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить контактное лицо контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-contactperson-by-id.yaml',
   ),
@@ -5126,6 +6092,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCounterpartyFile',
     'method' => 'DELETE',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -5136,6 +6103,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-file-by-id.yaml',
   ),
@@ -5143,6 +6112,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCounterpartyNote',
     'method' => 'DELETE',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -5153,6 +6123,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить событие контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-note-by-id.yaml',
   ),
@@ -5160,6 +6132,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCountriesBatch',
     'method' => 'POST',
+    'tag' => 'Countries',
     'path' => 'entity/country/delete',
     'pathParameters' => 
     array (
@@ -5168,6 +6141,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Country',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить страны',
     'source' => 'paths/dictionaries/countries/countries-delete.yaml',
   ),
@@ -5175,6 +6150,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCountry',
     'method' => 'DELETE',
+    'tag' => 'Countries',
     'path' => 'entity/country/{id}',
     'pathParameters' => 
     array (
@@ -5184,6 +6160,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить страну',
     'source' => 'paths/dictionaries/countries/country-by-id.yaml',
   ),
@@ -5191,6 +6169,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCurrenciesBatch',
     'method' => 'POST',
+    'tag' => 'Currencies',
     'path' => 'entity/currency/delete',
     'pathParameters' => 
     array (
@@ -5199,6 +6178,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Currency',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить валюту',
     'source' => 'paths/dictionaries/currencies/currencies-delete.yaml',
   ),
@@ -5206,6 +6187,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCurrency',
     'method' => 'DELETE',
+    'tag' => 'Currencies',
     'path' => 'entity/currency/{id}',
     'pathParameters' => 
     array (
@@ -5215,6 +6197,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить валюту',
     'source' => 'paths/dictionaries/currencies/currency-by-id.yaml',
   ),
@@ -5222,6 +6206,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomEntity',
     'method' => 'DELETE',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{id}',
     'pathParameters' => 
     array (
@@ -5231,6 +6216,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить пользовательский справочник',
     'source' => 'paths/dictionaries/customentities/customentity-by-id.yaml',
   ),
@@ -5238,6 +6225,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomEntityElement',
     'method' => 'DELETE',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{metadataId}/{id}',
     'pathParameters' => 
     array (
@@ -5248,6 +6236,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить элемент пользовательского справочника',
     'source' => 'paths/dictionaries/customentities/customentity-element-by-id.yaml',
   ),
@@ -5255,6 +6245,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrder',
     'method' => 'DELETE',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}',
     'pathParameters' => 
     array (
@@ -5264,6 +6255,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-by-id.yaml',
   ),
@@ -5271,6 +6264,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrderBatch',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/delete',
     'pathParameters' => 
     array (
@@ -5279,6 +6273,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrder',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorders-delete.yaml',
   ),
@@ -5286,6 +6282,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrderMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5295,6 +6292,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-attribute-by-id.yaml',
   ),
@@ -5302,6 +6301,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrderMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5311,6 +6311,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-state-by-id.yaml',
   ),
@@ -5318,6 +6320,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrderNote',
     'method' => 'DELETE',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -5328,6 +6331,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Событие Заказа покупателя',
     'source' => 'paths/documents/customerorders/customerorder-note-by-id.yaml',
   ),
@@ -5335,6 +6340,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrderPosition',
     'method' => 'DELETE',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -5346,6 +6352,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-position-by-id.yaml',
   ),
@@ -5353,6 +6361,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteCustomerOrderPositionsBatch',
     'method' => 'POST',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -5362,6 +6371,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrderPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-positions-delete.yaml',
   ),
@@ -5369,6 +6380,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteDemand',
     'method' => 'DELETE',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}',
     'pathParameters' => 
     array (
@@ -5378,6 +6390,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Отгрузку',
     'source' => 'paths/documents/demands/demand-by-id.yaml',
   ),
@@ -5385,6 +6399,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteDemandBatch',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand/delete',
     'pathParameters' => 
     array (
@@ -5393,6 +6408,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Demand',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Отгрузок',
     'source' => 'paths/documents/demands/demands-delete.yaml',
   ),
@@ -5400,6 +6417,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteDemandMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5409,6 +6427,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-attribute-by-id.yaml',
   ),
@@ -5416,6 +6436,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteDemandMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5425,6 +6446,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-state-by-id.yaml',
   ),
@@ -5432,6 +6455,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteDemandPosition',
     'method' => 'DELETE',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -5443,6 +6467,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Отгрузки',
     'source' => 'paths/documents/demands/demand-position-by-id.yaml',
   ),
@@ -5450,6 +6476,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteDemandPositionsBatch',
     'method' => 'POST',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -5459,6 +6486,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'DemandPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Отгрузки',
     'source' => 'paths/documents/demands/demand-positions-delete.yaml',
   ),
@@ -5466,6 +6495,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEmissionOrderMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5475,6 +6505,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-metadata-state-by-id.yaml',
   ),
@@ -5482,6 +6514,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEmployee',
     'method' => 'DELETE',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}',
     'pathParameters' => 
     array (
@@ -5491,6 +6524,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить сотрудника',
     'source' => 'paths/dictionaries/employees/employee-by-id.yaml',
   ),
@@ -5498,6 +6533,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEmployeesBatch',
     'method' => 'POST',
+    'tag' => 'Employees',
     'path' => 'entity/employee/delete',
     'pathParameters' => 
     array (
@@ -5506,6 +6542,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Employee',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить сотрудников',
     'source' => 'paths/dictionaries/employees/employees-delete.yaml',
   ),
@@ -5513,6 +6551,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnter',
     'method' => 'DELETE',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}',
     'pathParameters' => 
     array (
@@ -5522,6 +6561,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Оприходование',
     'source' => 'paths/documents/enters/enter-by-id.yaml',
   ),
@@ -5529,6 +6570,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnterBatch',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/delete',
     'pathParameters' => 
     array (
@@ -5537,6 +6579,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Enter',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Оприходований',
     'source' => 'paths/documents/enters/enters-delete.yaml',
   ),
@@ -5544,6 +6588,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnterFile',
     'method' => 'DELETE',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -5554,6 +6599,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Оприходования',
     'source' => 'paths/documents/enters/enter-file-by-id.yaml',
   ),
@@ -5561,6 +6608,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnterMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5570,6 +6618,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Оприходований',
     'source' => 'paths/documents/enters/enter-metadata-attribute-by-id.yaml',
   ),
@@ -5577,6 +6627,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnterMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5586,6 +6637,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Оприходования',
     'source' => 'paths/documents/enters/enter-metadata-state-by-id.yaml',
   ),
@@ -5593,6 +6646,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnterPosition',
     'method' => 'DELETE',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -5603,6 +6657,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Оприходования',
     'source' => 'paths/documents/enters/enter-position-by-id.yaml',
   ),
@@ -5610,6 +6666,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteEnterPositions',
     'method' => 'POST',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -5619,6 +6676,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'EnterPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Оприходования',
     'source' => 'paths/documents/enters/enter-positions-delete.yaml',
   ),
@@ -5626,6 +6685,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteExpenseItem',
     'method' => 'DELETE',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem/{id}',
     'pathParameters' => 
     array (
@@ -5635,6 +6695,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить статью расходов',
     'source' => 'paths/dictionaries/expenseitems/expenseitem-by-id.yaml',
   ),
@@ -5642,6 +6704,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteExpenseItemsBatch',
     'method' => 'POST',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem/delete',
     'pathParameters' => 
     array (
@@ -5650,6 +6713,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ExpenseItem',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить статьи расходов',
     'source' => 'paths/dictionaries/expenseitems/expenseitems-delete.yaml',
   ),
@@ -5657,6 +6722,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureIn',
     'method' => 'DELETE',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/{id}',
     'pathParameters' => 
     array (
@@ -5666,6 +6732,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Счет-фактуру полученный',
     'source' => 'paths/documents/factureins/facturein-by-id.yaml',
   ),
@@ -5673,6 +6741,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureInMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5682,6 +6751,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-attribute-by-id.yaml',
   ),
@@ -5689,6 +6760,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureInMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5698,6 +6770,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-state-by-id.yaml',
   ),
@@ -5705,6 +6779,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureInsBatch',
     'method' => 'POST',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/delete',
     'pathParameters' => 
     array (
@@ -5713,6 +6788,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureIn',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление Счетов-фактур полученных',
     'source' => 'paths/documents/factureins/factureins-delete.yaml',
   ),
@@ -5720,6 +6797,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureOut',
     'method' => 'DELETE',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/{id}',
     'pathParameters' => 
     array (
@@ -5729,6 +6807,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Счет-фактуру выданный',
     'source' => 'paths/documents/factureouts/factureout-by-id.yaml',
   ),
@@ -5736,6 +6816,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureOutMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5745,6 +6826,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-attribute-by-id.yaml',
   ),
@@ -5752,6 +6835,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureOutMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5761,6 +6845,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-state-by-id.yaml',
   ),
@@ -5768,6 +6854,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteFactureOutsBatch',
     'method' => 'POST',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/delete',
     'pathParameters' => 
     array (
@@ -5776,6 +6863,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureOut',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление Счетов-фактур выданных',
     'source' => 'paths/documents/factureouts/factureouts-delete.yaml',
   ),
@@ -5783,6 +6872,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteGroup',
     'method' => 'DELETE',
+    'tag' => 'Groups',
     'path' => 'entity/group/{id}',
     'pathParameters' => 
     array (
@@ -5792,6 +6882,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить группу',
     'source' => 'paths/dictionaries/groups/group-by-id.yaml',
   ),
@@ -5799,6 +6891,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInternalOrder',
     'method' => 'DELETE',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}',
     'pathParameters' => 
     array (
@@ -5808,6 +6901,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-by-id.yaml',
   ),
@@ -5815,6 +6910,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInternalOrderBatch',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/delete',
     'pathParameters' => 
     array (
@@ -5823,6 +6919,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrder',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление InternalOrder',
     'source' => 'paths/documents/internalorders/internalorders-delete.yaml',
   ),
@@ -5830,6 +6928,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInternalOrderMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5839,6 +6938,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-attribute-by-id.yaml',
   ),
@@ -5846,6 +6947,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInternalOrderMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5855,6 +6957,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-state-by-id.yaml',
   ),
@@ -5862,6 +6966,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInternalOrderPosition',
     'method' => 'DELETE',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -5873,6 +6978,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-position-by-id.yaml',
   ),
@@ -5880,6 +6987,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInternalOrderPositionsBatch',
     'method' => 'POST',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -5889,6 +6997,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrderPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-positions-delete.yaml',
   ),
@@ -5896,6 +7006,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventoriesBatch',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/delete',
     'pathParameters' => 
     array (
@@ -5904,6 +7015,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Inventory',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Инвентаризации',
     'source' => 'paths/documents/inventories/inventories-delete.yaml',
   ),
@@ -5911,6 +7024,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventory',
     'method' => 'DELETE',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}',
     'pathParameters' => 
     array (
@@ -5920,6 +7034,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Инвентаризацию',
     'source' => 'paths/documents/inventories/inventory-by-id.yaml',
   ),
@@ -5927,6 +7043,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventoryFile',
     'method' => 'DELETE',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -5937,6 +7054,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-file-by-id.yaml',
   ),
@@ -5944,6 +7063,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventoryMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -5953,6 +7073,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Инвентаризаций',
     'source' => 'paths/documents/inventories/inventory-metadata-attribute-by-id.yaml',
   ),
@@ -5960,6 +7082,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventoryMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -5969,6 +7092,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-metadata-state-by-id.yaml',
   ),
@@ -5976,6 +7101,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventoryPosition',
     'method' => 'DELETE',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -5986,6 +7112,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-position-by-id.yaml',
   ),
@@ -5993,6 +7121,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInventoryPositionsBatch',
     'method' => 'POST',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -6002,6 +7131,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InventoryPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-positions-delete.yaml',
   ),
@@ -6009,6 +7140,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceIn',
     'method' => 'DELETE',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}',
     'pathParameters' => 
     array (
@@ -6018,6 +7150,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Счет поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-by-id.yaml',
   ),
@@ -6025,6 +7159,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceInBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/delete',
     'pathParameters' => 
     array (
@@ -6033,6 +7168,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceIn',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление Счетов поставщикам',
     'source' => 'paths/documents/invoiceins/invoiceins-delete.yaml',
   ),
@@ -6040,6 +7177,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceInFile',
     'method' => 'DELETE',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6050,6 +7188,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-file-by-id.yaml',
   ),
@@ -6057,6 +7197,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceInMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6066,6 +7207,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-attribute-by-id.yaml',
   ),
@@ -6073,6 +7216,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceInMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6082,6 +7226,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-state-by-id.yaml',
   ),
@@ -6089,6 +7235,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceInPosition',
     'method' => 'DELETE',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -6100,6 +7247,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-position-by-id.yaml',
   ),
@@ -6107,6 +7256,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceInPositionsBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -6116,6 +7266,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceInPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление позиций Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-positions-delete.yaml',
   ),
@@ -6123,6 +7275,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOut',
     'method' => 'DELETE',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}',
     'pathParameters' => 
     array (
@@ -6132,6 +7285,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Счет покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-by-id.yaml',
   ),
@@ -6139,6 +7294,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOutBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/delete',
     'pathParameters' => 
     array (
@@ -6147,6 +7303,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOut',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление Счетов покупателям',
     'source' => 'paths/documents/invoiceouts/invoiceouts-delete.yaml',
   ),
@@ -6154,6 +7312,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOutFile',
     'method' => 'DELETE',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6164,6 +7323,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-file-by-id.yaml',
   ),
@@ -6171,6 +7332,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOutMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6180,6 +7342,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-attribute-by-id.yaml',
   ),
@@ -6187,6 +7351,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOutMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6196,6 +7361,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-state-by-id.yaml',
   ),
@@ -6203,6 +7370,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOutPosition',
     'method' => 'DELETE',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -6214,6 +7382,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-position-by-id.yaml',
   ),
@@ -6221,6 +7391,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteInvoiceOutPositionsBatch',
     'method' => 'POST',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -6230,6 +7401,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOutPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление позиций Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-positions-delete.yaml',
   ),
@@ -6237,6 +7410,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteLoss',
     'method' => 'DELETE',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}',
     'pathParameters' => 
     array (
@@ -6246,6 +7420,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Списание',
     'source' => 'paths/documents/losses/loss-by-id.yaml',
   ),
@@ -6253,6 +7429,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteLossBatch',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss/delete',
     'pathParameters' => 
     array (
@@ -6261,6 +7438,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Loss',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Списаний',
     'source' => 'paths/documents/losses/losses-delete.yaml',
   ),
@@ -6268,6 +7447,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteLossMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6277,6 +7457,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Списания',
     'source' => 'paths/documents/losses/loss-metadata-attribute-by-id.yaml',
   ),
@@ -6284,6 +7466,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteLossMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6293,6 +7476,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Списания',
     'source' => 'paths/documents/losses/loss-metadata-state-by-id.yaml',
   ),
@@ -6300,6 +7485,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteLossPosition',
     'method' => 'DELETE',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -6311,6 +7497,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Списания',
     'source' => 'paths/documents/losses/loss-position-by-id.yaml',
   ),
@@ -6318,6 +7506,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteLossPositionsBatch',
     'method' => 'POST',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -6327,6 +7516,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'LossPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Списания',
     'source' => 'paths/documents/losses/loss-positions-delete.yaml',
   ),
@@ -6334,6 +7525,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMove',
     'method' => 'DELETE',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}',
     'pathParameters' => 
     array (
@@ -6343,6 +7535,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Перемещение',
     'source' => 'paths/documents/moves/move-by-id.yaml',
   ),
@@ -6350,6 +7544,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMoveBatch',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/delete',
     'pathParameters' => 
     array (
@@ -6358,6 +7553,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Move',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Перемещений',
     'source' => 'paths/documents/moves/moves-delete.yaml',
   ),
@@ -6365,6 +7562,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMoveFile',
     'method' => 'DELETE',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6375,6 +7573,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл перемещения',
     'source' => 'paths/documents/moves/move-file-by-id.yaml',
   ),
@@ -6382,6 +7582,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMoveMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6391,6 +7592,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Перемещения',
     'source' => 'paths/documents/moves/move-metadata-attribute-by-id.yaml',
   ),
@@ -6398,6 +7601,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMoveMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6407,6 +7611,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Перемещения',
     'source' => 'paths/documents/moves/move-metadata-state-by-id.yaml',
   ),
@@ -6414,6 +7620,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMovePosition',
     'method' => 'DELETE',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -6425,6 +7632,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Перемещения',
     'source' => 'paths/documents/moves/move-position-by-id.yaml',
   ),
@@ -6432,6 +7641,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteMovePositionsBatch',
     'method' => 'POST',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -6441,6 +7651,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'MovePosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Перемещения',
     'source' => 'paths/documents/moves/move-positions-delete.yaml',
   ),
@@ -6448,6 +7660,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteOrganization',
     'method' => 'DELETE',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}',
     'pathParameters' => 
     array (
@@ -6457,6 +7670,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить юрлицо',
     'source' => 'paths/dictionaries/organizations/organization-by-id.yaml',
   ),
@@ -6464,6 +7679,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteOrganizationAccount',
     'method' => 'DELETE',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}/accounts/{accountId}',
     'pathParameters' => 
     array (
@@ -6474,6 +7690,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить счёт юрлица',
     'source' => 'paths/dictionaries/organizations/organization-account-by-id.yaml',
   ),
@@ -6481,6 +7699,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteOrganizationAccountsBatch',
     'method' => 'POST',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}/accounts/delete',
     'pathParameters' => 
     array (
@@ -6490,6 +7709,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Account',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить счета юрлица',
     'source' => 'paths/dictionaries/organizations/organization-accounts-delete.yaml',
   ),
@@ -6497,6 +7718,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteOrganizationMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6506,6 +7728,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле юрлица',
     'source' => 'paths/dictionaries/organizations/organization-metadata-attribute-by-id.yaml',
   ),
@@ -6513,6 +7737,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteOrganizationsBatch',
     'method' => 'POST',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/delete',
     'pathParameters' => 
     array (
@@ -6521,6 +7746,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Organization',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить юрлица',
     'source' => 'paths/dictionaries/organizations/organizations-delete.yaml',
   ),
@@ -6528,6 +7755,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentIn',
     'method' => 'DELETE',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}',
     'pathParameters' => 
     array (
@@ -6537,6 +7765,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-by-id.yaml',
   ),
@@ -6544,6 +7774,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentInBatch',
     'method' => 'POST',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/delete',
     'pathParameters' => 
     array (
@@ -6552,6 +7783,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentIn',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление PaymentIn',
     'source' => 'paths/documents/paymentins/paymentins-delete.yaml',
   ),
@@ -6559,6 +7792,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentInFile',
     'method' => 'DELETE',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6569,6 +7803,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл входящего платежа',
     'source' => 'paths/documents/paymentins/paymentin-file-by-id.yaml',
   ),
@@ -6576,6 +7812,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentInMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6585,6 +7822,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-attribute-by-id.yaml',
   ),
@@ -6592,6 +7831,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentInMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6601,6 +7841,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-state-by-id.yaml',
   ),
@@ -6608,6 +7850,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentOut',
     'method' => 'DELETE',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}',
     'pathParameters' => 
     array (
@@ -6617,6 +7860,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-by-id.yaml',
   ),
@@ -6624,6 +7869,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentOutBatch',
     'method' => 'POST',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/delete',
     'pathParameters' => 
     array (
@@ -6632,6 +7878,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentOut',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentouts-delete.yaml',
   ),
@@ -6639,6 +7887,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentOutFile',
     'method' => 'DELETE',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6649,6 +7898,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл',
     'source' => 'paths/documents/paymentouts/paymentout-file-by-id.yaml',
   ),
@@ -6656,6 +7907,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentOutMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6665,6 +7917,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-attribute-by-id.yaml',
   ),
@@ -6672,6 +7926,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePaymentOutMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6681,6 +7936,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-state-by-id.yaml',
   ),
@@ -6688,6 +7945,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePersonalDiscount',
     'method' => 'DELETE',
+    'tag' => 'Discounts',
     'path' => 'entity/personaldiscount/{id}',
     'pathParameters' => 
     array (
@@ -6697,6 +7955,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить персональную скидку',
     'source' => 'paths/dictionaries/discounts/personaldiscount-by-id.yaml',
   ),
@@ -6704,6 +7964,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePrepaymentReturn',
     'method' => 'DELETE',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/{id}',
     'pathParameters' => 
     array (
@@ -6713,6 +7974,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Возврат предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-by-id.yaml',
   ),
@@ -6720,6 +7983,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePrepaymentReturnMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6729,6 +7993,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-attribute-by-id.yaml',
   ),
@@ -6736,6 +8002,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePrepaymentReturnMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6745,6 +8012,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-state-by-id.yaml',
   ),
@@ -6752,6 +8021,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessing',
     'method' => 'DELETE',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}',
     'pathParameters' => 
     array (
@@ -6761,6 +8031,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Processing',
     'source' => 'paths/documents/processings/processing-by-id.yaml',
   ),
@@ -6768,6 +8040,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingBatch',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/delete',
     'pathParameters' => 
     array (
@@ -6776,6 +8049,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Processing',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Processing',
     'source' => 'paths/documents/processings/processings-delete.yaml',
   ),
@@ -6783,6 +8058,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingFile',
     'method' => 'DELETE',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6793,6 +8069,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл техоперации',
     'source' => 'paths/documents/processings/processing-file-by-id.yaml',
   ),
@@ -6800,6 +8078,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingMaterial',
     'method' => 'DELETE',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/materials/{positionId}',
     'pathParameters' => 
     array (
@@ -6810,6 +8089,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить материал Processing',
     'source' => 'paths/documents/processings/processing-material-by-id.yaml',
   ),
@@ -6817,6 +8098,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingMaterialsBatch',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/materials/delete',
     'pathParameters' => 
     array (
@@ -6826,6 +8108,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingMaterial',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление материалов Processing',
     'source' => 'paths/documents/processings/processing-materials-delete.yaml',
   ),
@@ -6833,6 +8117,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6842,6 +8127,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Processing',
     'source' => 'paths/documents/processings/processing-metadata-attribute-by-id.yaml',
   ),
@@ -6849,6 +8136,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6858,6 +8146,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Processing',
     'source' => 'paths/documents/processings/processing-metadata-state-by-id.yaml',
   ),
@@ -6865,6 +8155,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrder',
     'method' => 'DELETE',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}',
     'pathParameters' => 
     array (
@@ -6874,6 +8165,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-by-id.yaml',
   ),
@@ -6881,6 +8174,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrderBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/delete',
     'pathParameters' => 
     array (
@@ -6889,6 +8183,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrder',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorders-delete.yaml',
   ),
@@ -6896,6 +8192,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrderFile',
     'method' => 'DELETE',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -6906,6 +8203,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Заказа на производство',
     'source' => 'paths/documents/processingorders/processingorder-file-by-id.yaml',
   ),
@@ -6913,6 +8212,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrderMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -6922,6 +8222,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-attribute-by-id.yaml',
   ),
@@ -6929,6 +8231,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrderMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -6938,6 +8241,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-state-by-id.yaml',
   ),
@@ -6945,6 +8250,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrderPosition',
     'method' => 'DELETE',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -6955,6 +8261,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-position-by-id.yaml',
   ),
@@ -6962,6 +8270,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingOrderPositionsBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -6971,6 +8280,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrderPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-positions-delete.yaml',
   ),
@@ -6978,6 +8289,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlan',
     'method' => 'DELETE',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}',
     'pathParameters' => 
     array (
@@ -6987,6 +8299,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Техкарту',
     'source' => 'paths/dictionaries/processingplans/processingplan-by-id.yaml',
   ),
@@ -6994,6 +8308,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanFolder',
     'method' => 'DELETE',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder/{id}',
     'pathParameters' => 
     array (
@@ -7003,6 +8318,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить группу техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders-by-id.yaml',
   ),
@@ -7010,6 +8327,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanFoldersBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder/delete',
     'pathParameters' => 
     array (
@@ -7018,6 +8336,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanFolder',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление групп техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders-delete.yaml',
   ),
@@ -7025,6 +8345,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanMaterial',
     'method' => 'DELETE',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/materials/{positionId}',
     'pathParameters' => 
     array (
@@ -7035,6 +8356,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить материал Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-material-by-id.yaml',
   ),
@@ -7042,6 +8365,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanMaterialsBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/materials/delete',
     'pathParameters' => 
     array (
@@ -7051,6 +8375,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanMaterial',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление материалов Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-materials-delete.yaml',
   ),
@@ -7058,6 +8384,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7067,6 +8394,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле ProcessingPlan',
     'source' => 'paths/dictionaries/processingplans/processingplan-metadata-attribute-by-id.yaml',
   ),
@@ -7074,6 +8403,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanProduct',
     'method' => 'DELETE',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/products/{positionId}',
     'pathParameters' => 
     array (
@@ -7084,6 +8414,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить продукт Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-product-by-id.yaml',
   ),
@@ -7091,6 +8423,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlanProductsBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/products/delete',
     'pathParameters' => 
     array (
@@ -7100,6 +8433,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanProduct',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление продуктов Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-products-delete.yaml',
   ),
@@ -7107,6 +8442,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingPlansBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/delete',
     'pathParameters' => 
     array (
@@ -7115,6 +8451,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlan',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Техкарт',
     'source' => 'paths/dictionaries/processingplans/processingplans-delete.yaml',
   ),
@@ -7122,6 +8460,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingProcess',
     'method' => 'DELETE',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}',
     'pathParameters' => 
     array (
@@ -7131,6 +8470,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Техпроцесс',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-by-id.yaml',
   ),
@@ -7138,6 +8479,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingProcessPosition',
     'method' => 'DELETE',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -7148,6 +8490,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-position-by-id.yaml',
   ),
@@ -7155,6 +8499,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingProcessPositionsBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -7164,6 +8509,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcessPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-positions-delete.yaml',
   ),
@@ -7171,6 +8518,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingProcessesBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/delete',
     'pathParameters' => 
     array (
@@ -7179,6 +8527,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcess',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить Техпроцессы',
     'source' => 'paths/dictionaries/processingprocesses/processingprocesses-delete.yaml',
   ),
@@ -7186,6 +8536,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingProduct',
     'method' => 'DELETE',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/products/{positionId}',
     'pathParameters' => 
     array (
@@ -7196,6 +8547,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить продукт Processing',
     'source' => 'paths/documents/processings/processing-product-by-id.yaml',
   ),
@@ -7203,6 +8556,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingProductsBatch',
     'method' => 'POST',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/products/delete',
     'pathParameters' => 
     array (
@@ -7212,6 +8566,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProduct',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление продуктов Processing',
     'source' => 'paths/documents/processings/processing-products-delete.yaml',
   ),
@@ -7219,6 +8575,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingStage',
     'method' => 'DELETE',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage/{id}',
     'pathParameters' => 
     array (
@@ -7228,6 +8585,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Этап производства',
     'source' => 'paths/dictionaries/processingstages/processingstage-by-id.yaml',
   ),
@@ -7235,6 +8594,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProcessingStagesBatch',
     'method' => 'POST',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage/delete',
     'pathParameters' => 
     array (
@@ -7243,6 +8603,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingStage',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить Этапы производства',
     'source' => 'paths/dictionaries/processingstages/processingstages-delete.yaml',
   ),
@@ -7250,6 +8612,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProduct',
     'method' => 'DELETE',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}',
     'pathParameters' => 
     array (
@@ -7259,6 +8622,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить товар',
     'source' => 'paths/dictionaries/products/product-by-id.yaml',
   ),
@@ -7266,6 +8631,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductFile',
     'method' => 'DELETE',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -7276,6 +8642,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл товара',
     'source' => 'paths/dictionaries/products/product-file-by-id.yaml',
   ),
@@ -7283,6 +8651,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductFolder',
     'method' => 'DELETE',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder/{id}',
     'pathParameters' => 
     array (
@@ -7292,6 +8661,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить группу товаров',
     'source' => 'paths/dictionaries/productFolders/productFolders-by-id.yaml',
   ),
@@ -7299,6 +8670,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductFoldersBatch',
     'method' => 'POST',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder/delete',
     'pathParameters' => 
     array (
@@ -7307,6 +8679,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProductFolder',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить группы товаров',
     'source' => 'paths/dictionaries/productFolders/productFolders-delete.yaml',
   ),
@@ -7314,6 +8688,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductImage',
     'method' => 'DELETE',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/images/{imageId}',
     'pathParameters' => 
     array (
@@ -7324,6 +8699,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить изображение товара',
     'source' => 'paths/dictionaries/products/product-image-by-id.yaml',
   ),
@@ -7331,6 +8708,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductImages',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/images/delete',
     'pathParameters' => 
     array (
@@ -7340,6 +8718,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Meta',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление изображений товара',
     'source' => 'paths/dictionaries/products/product-images-delete.yaml',
   ),
@@ -7347,6 +8727,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductStoreBalance',
     'method' => 'DELETE',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/storebalances/{storeBalanceId}',
     'pathParameters' => 
     array (
@@ -7357,6 +8738,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить НСО товара по складу',
     'source' => 'paths/dictionaries/products/product-storebalance-by-id.yaml',
   ),
@@ -7364,6 +8747,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductStoreBalances',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/storebalances/delete',
     'pathParameters' => 
     array (
@@ -7373,6 +8757,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Meta',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление НСО товара по складам',
     'source' => 'paths/dictionaries/products/product-storebalances-delete.yaml',
   ),
@@ -7380,6 +8766,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProductsBatch',
     'method' => 'POST',
+    'tag' => 'Products',
     'path' => 'entity/product/delete',
     'pathParameters' => 
     array (
@@ -7388,6 +8775,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Product',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить товары',
     'source' => 'paths/dictionaries/products/products-delete.yaml',
   ),
@@ -7395,6 +8784,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProject',
     'method' => 'DELETE',
+    'tag' => 'Projects',
     'path' => 'entity/project/{id}',
     'pathParameters' => 
     array (
@@ -7404,6 +8794,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить проект',
     'source' => 'paths/dictionaries/projects/project-by-id.yaml',
   ),
@@ -7411,6 +8803,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProjectMetadataAttribute',
     'method' => 'DELETE',
+    'tag' => 'Projects',
     'path' => 'entity/project/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7420,6 +8813,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить доп. поле проекта',
     'source' => 'paths/dictionaries/projects/project-metadata-attribute-by-id.yaml',
   ),
@@ -7427,6 +8822,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteProjectsBatch',
     'method' => 'POST',
+    'tag' => 'Projects',
     'path' => 'entity/project/delete',
     'pathParameters' => 
     array (
@@ -7435,6 +8831,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Project',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить проекты',
     'source' => 'paths/dictionaries/projects/projects-delete.yaml',
   ),
@@ -7442,6 +8840,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrder',
     'method' => 'DELETE',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}',
     'pathParameters' => 
     array (
@@ -7451,6 +8850,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-by-id.yaml',
   ),
@@ -7458,6 +8859,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrderBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/delete',
     'pathParameters' => 
     array (
@@ -7466,6 +8868,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrder',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorders-delete.yaml',
   ),
@@ -7473,6 +8877,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrderMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7482,6 +8887,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-attribute-by-id.yaml',
   ),
@@ -7489,6 +8896,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrderMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -7498,6 +8906,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-state-by-id.yaml',
   ),
@@ -7505,6 +8915,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrderNote',
     'method' => 'DELETE',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -7515,6 +8926,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Событие Заказа поставщику',
     'source' => 'paths/documents/purchaseorders/purchaseorder-note-by-id.yaml',
   ),
@@ -7522,6 +8935,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrderPosition',
     'method' => 'DELETE',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -7533,6 +8947,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-position-by-id.yaml',
   ),
@@ -7540,6 +8956,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseOrderPositionsBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -7549,6 +8966,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrderPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-positions-delete.yaml',
   ),
@@ -7556,6 +8975,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturn',
     'method' => 'DELETE',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}',
     'pathParameters' => 
     array (
@@ -7565,6 +8985,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Возврат поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-by-id.yaml',
   ),
@@ -7572,6 +8994,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturnBatch',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/delete',
     'pathParameters' => 
     array (
@@ -7580,6 +9003,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturn',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Возвратов поставщикам',
     'source' => 'paths/documents/purchasereturns/purchasereturns-delete.yaml',
   ),
@@ -7587,6 +9012,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturnFile',
     'method' => 'DELETE',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -7597,6 +9023,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-file-by-id.yaml',
   ),
@@ -7604,6 +9032,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturnMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7613,6 +9042,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-attribute-by-id.yaml',
   ),
@@ -7620,6 +9051,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturnMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -7629,6 +9061,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-state-by-id.yaml',
   ),
@@ -7636,6 +9070,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturnPosition',
     'method' => 'DELETE',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -7647,6 +9082,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-position-by-id.yaml',
   ),
@@ -7654,6 +9091,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deletePurchaseReturnPositions',
     'method' => 'POST',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -7663,6 +9101,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturnPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-positions-delete.yaml',
   ),
@@ -7670,6 +9110,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDemand',
     'method' => 'DELETE',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}',
     'pathParameters' => 
     array (
@@ -7679,6 +9120,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Розничную продажу',
     'source' => 'paths/documents/retaildemands/retaildemand-by-id.yaml',
   ),
@@ -7686,6 +9129,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDemandBatch',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/delete',
     'pathParameters' => 
     array (
@@ -7694,6 +9138,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemand',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Розничных продаж',
     'source' => 'paths/documents/retaildemands/retaildemands-delete.yaml',
   ),
@@ -7701,6 +9147,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDemandMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7710,6 +9157,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-attribute-by-id.yaml',
   ),
@@ -7717,6 +9166,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDemandMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -7726,6 +9176,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-state-by-id.yaml',
   ),
@@ -7733,6 +9185,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDemandPosition',
     'method' => 'DELETE',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -7744,6 +9197,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-position-by-id.yaml',
   ),
@@ -7751,6 +9206,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDemandPositionsBatch',
     'method' => 'POST',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -7760,6 +9216,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemandPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-positions-delete.yaml',
   ),
@@ -7767,6 +9225,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashIn',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/{id}',
     'pathParameters' => 
     array (
@@ -7776,6 +9235,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Внесение денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-by-id.yaml',
   ),
@@ -7783,6 +9244,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashInBatch',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/delete',
     'pathParameters' => 
     array (
@@ -7791,6 +9253,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashIn',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashins-delete.yaml',
   ),
@@ -7798,6 +9262,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashInFile',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -7808,6 +9273,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл внесения денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-file-by-id.yaml',
   ),
@@ -7815,6 +9282,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashInMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7824,6 +9292,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-attribute-by-id.yaml',
   ),
@@ -7831,6 +9301,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashInMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -7840,6 +9311,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-state-by-id.yaml',
   ),
@@ -7847,6 +9320,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashOut',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}',
     'pathParameters' => 
     array (
@@ -7856,6 +9330,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Выплату денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-by-id.yaml',
   ),
@@ -7863,6 +9339,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashOutBatch',
     'method' => 'POST',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/delete',
     'pathParameters' => 
     array (
@@ -7871,6 +9348,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashOut',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashouts-delete.yaml',
   ),
@@ -7878,6 +9357,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashOutFile',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -7888,6 +9368,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл выплаты денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-file-by-id.yaml',
   ),
@@ -7895,6 +9377,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashOutMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7904,6 +9387,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-attribute-by-id.yaml',
   ),
@@ -7911,6 +9396,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailDrawerCashOutMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -7920,6 +9406,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-state-by-id.yaml',
   ),
@@ -7927,6 +9415,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailSalesReturn',
     'method' => 'DELETE',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}',
     'pathParameters' => 
     array (
@@ -7936,6 +9425,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Розничный возврат',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-by-id.yaml',
   ),
@@ -7943,6 +9434,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailSalesReturnMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -7952,6 +9444,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-attribute-by-id.yaml',
   ),
@@ -7959,6 +9453,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailSalesReturnMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -7968,6 +9463,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-state-by-id.yaml',
   ),
@@ -7975,6 +9472,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailSalesReturnPosition',
     'method' => 'DELETE',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -7986,6 +9484,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-position-by-id.yaml',
   ),
@@ -7993,6 +9493,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailSalesReturnPositionsBatch',
     'method' => 'POST',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -8002,6 +9503,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturnPosition',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление позиций Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-positions-delete.yaml',
   ),
@@ -8009,6 +9512,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailShift',
     'method' => 'DELETE',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/{id}',
     'pathParameters' => 
     array (
@@ -8018,6 +9522,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Розничную смену',
     'source' => 'paths/documents/retailshifts/retailshift-by-id.yaml',
   ),
@@ -8025,6 +9531,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailShiftBatch',
     'method' => 'POST',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/delete',
     'pathParameters' => 
     array (
@@ -8033,6 +9540,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailShift',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление Розничных смен',
     'source' => 'paths/documents/retailshifts/retailshifts-delete.yaml',
   ),
@@ -8040,6 +9549,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailShiftMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -8049,6 +9559,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Розничной смены',
     'source' => 'paths/documents/retailshifts/retailshift-metadata-attribute-by-id.yaml',
   ),
@@ -8056,6 +9568,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailStore',
     'method' => 'DELETE',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/{id}',
     'pathParameters' => 
     array (
@@ -8065,6 +9578,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить точку продаж',
     'source' => 'paths/dictionaries/retailstores/retailstore-by-id.yaml',
   ),
@@ -8072,6 +9587,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteRetailStoresBatch',
     'method' => 'POST',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/delete',
     'pathParameters' => 
     array (
@@ -8080,6 +9596,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailStore',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление точек продаж',
     'source' => 'paths/dictionaries/retailstores/retailstores-delete.yaml',
   ),
@@ -8087,6 +9605,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesChannel',
     'method' => 'DELETE',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel/{id}',
     'pathParameters' => 
     array (
@@ -8096,6 +9615,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Канал продаж',
     'source' => 'paths/dictionaries/saleschannels/saleschannel-by-id.yaml',
   ),
@@ -8103,6 +9624,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesChannelsBatch',
     'method' => 'POST',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel/delete',
     'pathParameters' => 
     array (
@@ -8111,6 +9633,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesChannel',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить Каналы продаж',
     'source' => 'paths/dictionaries/saleschannels/saleschannels-delete.yaml',
   ),
@@ -8118,6 +9642,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesReturn',
     'method' => 'DELETE',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}',
     'pathParameters' => 
     array (
@@ -8127,6 +9652,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Возврат покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-by-id.yaml',
   ),
@@ -8134,6 +9661,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesReturnBatch',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/delete',
     'pathParameters' => 
     array (
@@ -8142,6 +9670,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturn',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Возвратов покупателей',
     'source' => 'paths/documents/salesreturns/salesreturns-delete.yaml',
   ),
@@ -8149,6 +9679,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesReturnMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -8158,6 +9689,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-attribute-by-id.yaml',
   ),
@@ -8165,6 +9698,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesReturnMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -8174,6 +9708,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-state-by-id.yaml',
   ),
@@ -8181,6 +9717,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesReturnPosition',
     'method' => 'DELETE',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -8192,6 +9729,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-position-by-id.yaml',
   ),
@@ -8199,6 +9738,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSalesReturnPositionsBatch',
     'method' => 'POST',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -8208,6 +9748,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturnPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-positions-delete.yaml',
   ),
@@ -8215,6 +9757,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteService',
     'method' => 'DELETE',
+    'tag' => 'Services',
     'path' => 'entity/service/{id}',
     'pathParameters' => 
     array (
@@ -8224,6 +9767,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить услугу',
     'source' => 'paths/dictionaries/services/service-by-id.yaml',
   ),
@@ -8231,6 +9776,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteServiceFile',
     'method' => 'DELETE',
+    'tag' => 'Services',
     'path' => 'entity/service/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -8241,6 +9787,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл услуги',
     'source' => 'paths/dictionaries/services/service-file-by-id.yaml',
   ),
@@ -8248,6 +9796,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteServicesBatch',
     'method' => 'POST',
+    'tag' => 'Services',
     'path' => 'entity/service/delete',
     'pathParameters' => 
     array (
@@ -8256,6 +9805,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Service',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить услугу',
     'source' => 'paths/dictionaries/services/services-delete.yaml',
   ),
@@ -8263,6 +9814,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSpecialPriceDiscount',
     'method' => 'DELETE',
+    'tag' => 'Discounts',
     'path' => 'entity/specialpricediscount/{id}',
     'pathParameters' => 
     array (
@@ -8272,6 +9824,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить специальную цену',
     'source' => 'paths/dictionaries/discounts/specialpricediscount-by-id.yaml',
   ),
@@ -8279,6 +9833,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteStore',
     'method' => 'DELETE',
+    'tag' => 'Stores',
     'path' => 'entity/store/{id}',
     'pathParameters' => 
     array (
@@ -8288,6 +9843,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Склад',
     'source' => 'paths/dictionaries/stores/store-by-id.yaml',
   ),
@@ -8295,6 +9852,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteStoreSlot',
     'method' => 'DELETE',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/slots/{id}',
     'pathParameters' => 
     array (
@@ -8305,6 +9863,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить ячейку склада',
     'source' => 'paths/dictionaries/stores/store-slot-by-id.yaml',
   ),
@@ -8312,6 +9872,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteStoreSlotsBatch',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/slots/delete',
     'pathParameters' => 
     array (
@@ -8321,6 +9882,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreSlot',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление ячеек склада',
     'source' => 'paths/dictionaries/stores/store-slots-delete.yaml',
   ),
@@ -8328,6 +9891,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteStoreZone',
     'method' => 'DELETE',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/zones/{id}',
     'pathParameters' => 
     array (
@@ -8338,6 +9902,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить зону склада',
     'source' => 'paths/dictionaries/stores/store-zone-by-id.yaml',
   ),
@@ -8345,6 +9911,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteStoreZonesBatch',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/zones/delete',
     'pathParameters' => 
     array (
@@ -8354,6 +9921,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreZone',
+    'responseSchema' => NULL,
     'summary' => 'Массовое удаление зон склада',
     'source' => 'paths/dictionaries/stores/store-zones-delete.yaml',
   ),
@@ -8361,6 +9930,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteStoresBatch',
     'method' => 'POST',
+    'tag' => 'Stores',
     'path' => 'entity/store/delete',
     'pathParameters' => 
     array (
@@ -8369,6 +9939,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Store',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Складов',
     'source' => 'paths/dictionaries/stores/stores-delete.yaml',
   ),
@@ -8376,6 +9948,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupply',
     'method' => 'DELETE',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}',
     'pathParameters' => 
     array (
@@ -8385,6 +9958,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Приемку',
     'source' => 'paths/documents/supplies/supply-by-id.yaml',
   ),
@@ -8392,6 +9967,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupplyBatch',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/delete',
     'pathParameters' => 
     array (
@@ -8400,6 +9976,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Supply',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Приемок',
     'source' => 'paths/documents/supplies/supplies-delete.yaml',
   ),
@@ -8407,6 +9985,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupplyFile',
     'method' => 'DELETE',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -8417,6 +9996,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить файл Приемки',
     'source' => 'paths/documents/supplies/supply-file-by-id.yaml',
   ),
@@ -8424,6 +10005,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupplyMetadataAttributeById',
     'method' => 'DELETE',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -8433,6 +10015,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельное доп. поле Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-attribute-by-id.yaml',
   ),
@@ -8440,6 +10024,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupplyMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -8449,6 +10034,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить отдельный статус Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-state-by-id.yaml',
   ),
@@ -8456,6 +10043,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupplyPosition',
     'method' => 'DELETE',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -8467,6 +10055,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить позицию Приемки',
     'source' => 'paths/documents/supplies/supply-position-by-id.yaml',
   ),
@@ -8474,6 +10064,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteSupplyPositions',
     'method' => 'POST',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions/delete',
     'pathParameters' => 
     array (
@@ -8483,6 +10074,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'SupplyPosition',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление позиций Приемки',
     'source' => 'paths/documents/supplies/supply-positions-delete.yaml',
   ),
@@ -8490,6 +10083,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTask',
     'method' => 'DELETE',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}',
     'pathParameters' => 
     array (
@@ -8499,6 +10093,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить задачу',
     'source' => 'paths/dictionaries/tasks/task-by-id.yaml',
   ),
@@ -8506,6 +10102,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTaskMetadataStateById',
     'method' => 'DELETE',
+    'tag' => 'Tasks',
     'path' => 'entity/task/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -8515,6 +10112,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить тип задачи',
     'source' => 'paths/dictionaries/tasks/task-metadata-state-by-id.yaml',
   ),
@@ -8522,6 +10121,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTaskNote',
     'method' => 'DELETE',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -8532,6 +10132,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить комментарий к Задаче',
     'source' => 'paths/dictionaries/tasks/task-note-by-id.yaml',
   ),
@@ -8539,6 +10141,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTaskNotesBatch',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes/delete',
     'pathParameters' => 
     array (
@@ -8548,6 +10151,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaskNote',
+    'responseSchema' => NULL,
     'summary' => 'Удалить комментарии к Задаче',
     'source' => 'paths/dictionaries/tasks/task-notes-delete.yaml',
   ),
@@ -8555,6 +10160,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTasksBatch',
     'method' => 'POST',
+    'tag' => 'Tasks',
     'path' => 'entity/task/delete',
     'pathParameters' => 
     array (
@@ -8563,6 +10169,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Task',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить задачи',
     'source' => 'paths/dictionaries/tasks/tasks-delete.yaml',
   ),
@@ -8570,6 +10178,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTaxRate',
     'method' => 'DELETE',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate/{id}',
     'pathParameters' => 
     array (
@@ -8579,6 +10188,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить ставку НДС',
     'source' => 'paths/dictionaries/taxrates/taxrate-by-id.yaml',
   ),
@@ -8586,6 +10197,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteTaxRatesBatch',
     'method' => 'POST',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate/delete',
     'pathParameters' => 
     array (
@@ -8594,6 +10206,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaxRate',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить ставки НДС',
     'source' => 'paths/dictionaries/taxrates/taxrates-delete.yaml',
   ),
@@ -8601,6 +10215,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteUom',
     'method' => 'DELETE',
+    'tag' => 'Uoms',
     'path' => 'entity/uom/{id}',
     'pathParameters' => 
     array (
@@ -8610,6 +10225,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить единицу измерения',
     'source' => 'paths/dictionaries/uoms/uom-by-id.yaml',
   ),
@@ -8617,6 +10234,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteUomsBatch',
     'method' => 'POST',
+    'tag' => 'Uoms',
     'path' => 'entity/uom/delete',
     'pathParameters' => 
     array (
@@ -8625,6 +10243,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Uom',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Удалить единицу измерения',
     'source' => 'paths/dictionaries/uoms/uoms-delete.yaml',
   ),
@@ -8632,6 +10252,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteVariant',
     'method' => 'DELETE',
+    'tag' => 'Variants',
     'path' => 'entity/variant/{id}',
     'pathParameters' => 
     array (
@@ -8641,6 +10262,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить Модификацию',
     'source' => 'paths/dictionaries/variants/variant-by-id.yaml',
   ),
@@ -8648,6 +10271,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteVariantsBatch',
     'method' => 'POST',
+    'tag' => 'Variants',
     'path' => 'entity/variant/delete',
     'pathParameters' => 
     array (
@@ -8656,6 +10280,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Variant',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление Модификаций',
     'source' => 'paths/dictionaries/variants/variants-delete.yaml',
   ),
@@ -8663,6 +10289,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteWebhook',
     'method' => 'DELETE',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook/{id}',
     'pathParameters' => 
     array (
@@ -8672,6 +10299,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить вебхук',
     'source' => 'paths/dictionaries/webhooks/webhook-by-id.yaml',
   ),
@@ -8679,6 +10308,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteWebhookStock',
     'method' => 'DELETE',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock/{id}',
     'pathParameters' => 
     array (
@@ -8688,6 +10318,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Удалить вебхук на изменение остатков',
     'source' => 'paths/dictionaries/webhookstocks/webhookstock-by-id.yaml',
   ),
@@ -8695,6 +10327,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteWebhookStocksBatch',
     'method' => 'POST',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock/delete',
     'pathParameters' => 
     array (
@@ -8703,6 +10336,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'WebhookStock',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление вебхуков на изменение остатков',
     'source' => 'paths/dictionaries/webhookstocks/webhookstocks-delete.yaml',
   ),
@@ -8710,6 +10345,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'deleteWebhooksBatch',
     'method' => 'POST',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook/delete',
     'pathParameters' => 
     array (
@@ -8718,6 +10354,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Webhook',
+    'responseSchema' => 'DeleteRowResult',
     'summary' => 'Массовое удаление вебхуков',
     'source' => 'paths/dictionaries/webhooks/webhooks-delete.yaml',
   ),
@@ -8725,6 +10363,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getAccumulationDiscountById',
     'method' => 'GET',
+    'tag' => 'Discounts',
     'path' => 'entity/accumulationdiscount/{id}',
     'pathParameters' => 
     array (
@@ -8734,6 +10373,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AccumulationDiscount',
     'summary' => 'Получить накопительную скидку по ID',
     'source' => 'paths/dictionaries/discounts/accumulationdiscount-by-id.yaml',
   ),
@@ -8741,6 +10382,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getAssortment',
     'method' => 'GET',
+    'tag' => 'Assortment',
     'path' => 'entity/assortment',
     'pathParameters' => 
     array (
@@ -8755,6 +10397,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AssortmentList',
     'summary' => 'Получить список ассортимента',
     'source' => 'paths/dictionaries/assortments/assortments.yaml',
   ),
@@ -8762,6 +10406,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getAssortmentSettings',
     'method' => 'GET',
+    'tag' => 'Assortment',
     'path' => 'entity/assortment/settings',
     'pathParameters' => 
     array (
@@ -8770,6 +10415,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AssortmentSettings',
     'summary' => 'Получить настройки ассортимента',
     'source' => 'paths/dictionaries/assortments/assortments-settings.yaml',
   ),
@@ -8777,6 +10424,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBonusProgramById',
     'method' => 'GET',
+    'tag' => 'BonusPrograms',
     'path' => 'entity/bonusprogram/{id}',
     'pathParameters' => 
     array (
@@ -8787,6 +10435,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BonusProgram',
     'summary' => 'Получить бонусную программу по ID',
     'source' => 'paths/dictionaries/bonusprograms/bonusprogram-by-id.yaml',
   ),
@@ -8794,6 +10444,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBonusPrograms',
     'method' => 'GET',
+    'tag' => 'BonusPrograms',
     'path' => 'entity/bonusprogram',
     'pathParameters' => 
     array (
@@ -8808,6 +10459,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BonusProgramList',
     'summary' => 'Получить список бонусных программ',
     'source' => 'paths/dictionaries/bonusprograms/bonusprograms.yaml',
   ),
@@ -8815,6 +10468,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBonusTransactionById',
     'method' => 'GET',
+    'tag' => 'BonusTransactions',
     'path' => 'entity/bonustransaction/{id}',
     'pathParameters' => 
     array (
@@ -8825,6 +10479,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BonusTransaction',
     'summary' => 'Получить бонусную операцию по ID',
     'source' => 'paths/dictionaries/bonustransactions/bonustransaction-by-id.yaml',
   ),
@@ -8832,6 +10488,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBonusTransactions',
     'method' => 'GET',
+    'tag' => 'BonusTransactions',
     'path' => 'entity/bonustransaction',
     'pathParameters' => 
     array (
@@ -8846,6 +10503,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BonusTransaction',
     'summary' => 'Получить список бонусных операций',
     'source' => 'paths/dictionaries/bonustransactions/bonustransactions.yaml',
   ),
@@ -8853,6 +10512,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBundleById',
     'method' => 'GET',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}',
     'pathParameters' => 
     array (
@@ -8863,6 +10523,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Bundle',
     'summary' => 'Получить Комплект',
     'source' => 'paths/dictionaries/bundles/bundle-by-id.yaml',
   ),
@@ -8870,6 +10532,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBundleComponentById',
     'method' => 'GET',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}/components/{componentId}',
     'pathParameters' => 
     array (
@@ -8881,6 +10544,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BundleComponent',
     'summary' => 'Получить компонент',
     'source' => 'paths/dictionaries/bundles/bundle-component-by-id.yaml',
   ),
@@ -8888,6 +10553,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBundleComponents',
     'method' => 'GET',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}/components',
     'pathParameters' => 
     array (
@@ -8903,6 +10569,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BundleComponent',
     'summary' => 'Получить компоненты Комплекта',
     'source' => 'paths/dictionaries/bundles/bundle-components.yaml',
   ),
@@ -8910,6 +10578,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getBundles',
     'method' => 'GET',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle',
     'pathParameters' => 
     array (
@@ -8924,6 +10593,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'BundleList',
     'summary' => 'Получить список комплектов',
     'source' => 'paths/dictionaries/bundles/bundles.yaml',
   ),
@@ -8931,6 +10602,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInById',
     'method' => 'GET',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/{id}',
     'pathParameters' => 
     array (
@@ -8941,6 +10613,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashIn',
     'summary' => 'Получить CashIn',
     'source' => 'paths/documents/cashins/cashin-by-id.yaml',
   ),
@@ -8948,6 +10622,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInList',
     'method' => 'GET',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin',
     'pathParameters' => 
     array (
@@ -8960,6 +10635,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashInList',
     'summary' => 'Получить список CashIn',
     'source' => 'paths/documents/cashins/cashins.yaml',
   ),
@@ -8967,6 +10644,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInMetadata',
     'method' => 'GET',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata',
     'pathParameters' => 
     array (
@@ -8975,6 +10653,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata.yaml',
   ),
@@ -8982,6 +10662,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -8992,6 +10673,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-attribute.yaml',
   ),
@@ -8999,6 +10682,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -9008,6 +10692,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-attribute-by-id.yaml',
   ),
@@ -9015,6 +10701,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInMetadataStateById',
     'method' => 'GET',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -9024,6 +10711,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-state-by-id.yaml',
   ),
@@ -9031,6 +10720,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashInTemplate',
     'method' => 'PUT',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/new',
     'pathParameters' => 
     array (
@@ -9039,6 +10729,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashIn',
     'summary' => 'Шаблон CashIns',
     'source' => 'paths/documents/cashins/cashin-new.yaml',
   ),
@@ -9046,6 +10738,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutById',
     'method' => 'GET',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/{id}',
     'pathParameters' => 
     array (
@@ -9056,6 +10749,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashOut',
     'summary' => 'Получить CashOut',
     'source' => 'paths/documents/cashouts/cashout-by-id.yaml',
   ),
@@ -9063,6 +10758,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutList',
     'method' => 'GET',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout',
     'pathParameters' => 
     array (
@@ -9075,6 +10771,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashOutList',
     'summary' => 'Получить список CashOut',
     'source' => 'paths/documents/cashouts/cashouts.yaml',
   ),
@@ -9082,6 +10780,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutMetadata',
     'method' => 'GET',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata',
     'pathParameters' => 
     array (
@@ -9090,6 +10789,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata.yaml',
   ),
@@ -9097,6 +10798,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -9107,6 +10809,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-attribute.yaml',
   ),
@@ -9114,6 +10818,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -9123,6 +10828,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-attribute-by-id.yaml',
   ),
@@ -9130,6 +10837,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutMetadataStateById',
     'method' => 'GET',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -9139,6 +10847,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-state-by-id.yaml',
   ),
@@ -9146,6 +10856,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashOutTemplate',
     'method' => 'PUT',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/new',
     'pathParameters' => 
     array (
@@ -9154,6 +10865,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashOut',
     'summary' => 'Шаблон CashOut',
     'source' => 'paths/documents/cashouts/cashout-new.yaml',
   ),
@@ -9161,6 +10874,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashierById',
     'method' => 'GET',
+    'tag' => 'Cashiers',
     'path' => 'entity/retailstore/{retailStoreId}/cashiers/{id}',
     'pathParameters' => 
     array (
@@ -9172,6 +10886,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Cashier',
     'summary' => 'Получить Кассира',
     'source' => 'paths/dictionaries/cashiers/cashier-by-id.yaml',
   ),
@@ -9179,6 +10895,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCashiers',
     'method' => 'GET',
+    'tag' => 'Cashiers',
     'path' => 'entity/retailstore/{retailStoreId}/cashiers',
     'pathParameters' => 
     array (
@@ -9194,6 +10911,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CashierList',
     'summary' => 'Получить Кассиров',
     'source' => 'paths/dictionaries/cashiers/cashiers.yaml',
   ),
@@ -9201,6 +10920,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInById',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}',
     'pathParameters' => 
     array (
@@ -9211,6 +10931,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportIn',
     'summary' => 'Получить CommissionReportIn по ID',
     'source' => 'paths/documents/commissionreportins/commissionreportin-by-id.yaml',
   ),
@@ -9218,6 +10940,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInList',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin',
     'pathParameters' => 
     array (
@@ -9230,6 +10953,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportInList',
     'summary' => 'Получить список CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportins.yaml',
   ),
@@ -9237,6 +10962,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInMetadata',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata',
     'pathParameters' => 
     array (
@@ -9245,6 +10971,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata.yaml',
   ),
@@ -9252,6 +10980,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -9262,6 +10991,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-attribute.yaml',
   ),
@@ -9269,6 +11000,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -9278,6 +11010,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-attribute-by-id.yaml',
   ),
@@ -9285,6 +11019,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInMetadataStateById',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -9294,6 +11029,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-state-by-id.yaml',
   ),
@@ -9301,6 +11038,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInPositionById',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -9312,6 +11050,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportInPosition',
     'summary' => 'Получить позицию CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-position-by-id.yaml',
   ),
@@ -9319,6 +11059,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInPositions',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions',
     'pathParameters' => 
     array (
@@ -9331,6 +11072,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportInPositionList',
     'summary' => 'Получить позиции CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-positions.yaml',
   ),
@@ -9338,6 +11081,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInReturnedPositionById',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/returntocommissionerpositions/{positionId}',
     'pathParameters' => 
     array (
@@ -9349,6 +11093,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportInReturnedPosition',
     'summary' => 'Получить позицию возврата на склад комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-returntocommissionerposition-by-id.yaml',
   ),
@@ -9356,6 +11102,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportInReturnedPositions',
     'method' => 'GET',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/returntocommissionerpositions',
     'pathParameters' => 
     array (
@@ -9368,6 +11115,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportInReturnedPosition',
     'summary' => 'Получить позиции возврата на склад комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-returntocommissionerpositions.yaml',
   ),
@@ -9375,6 +11124,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutById',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}',
     'pathParameters' => 
     array (
@@ -9385,6 +11135,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportOut',
     'summary' => 'Получить CommissionReportOut по ID',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-by-id.yaml',
   ),
@@ -9392,6 +11144,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutFiles',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/files',
     'pathParameters' => 
     array (
@@ -9403,6 +11156,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Выданного отчета комиссионера',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-files.yaml',
   ),
@@ -9410,6 +11165,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutList',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout',
     'pathParameters' => 
     array (
@@ -9422,6 +11178,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportOutList',
     'summary' => 'Получить список CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportouts.yaml',
   ),
@@ -9429,6 +11187,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutMetadata',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata',
     'pathParameters' => 
     array (
@@ -9437,6 +11196,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata.yaml',
   ),
@@ -9444,6 +11205,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -9454,6 +11216,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-attribute.yaml',
   ),
@@ -9461,6 +11225,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -9470,6 +11235,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-attribute-by-id.yaml',
   ),
@@ -9477,6 +11244,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutMetadataStateById',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -9486,6 +11254,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-state-by-id.yaml',
   ),
@@ -9493,6 +11263,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutPositionById',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -9504,6 +11275,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportOutPosition',
     'summary' => 'Получить позицию CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-position-by-id.yaml',
   ),
@@ -9511,6 +11284,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCommissionReportOutPositions',
     'method' => 'GET',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions',
     'pathParameters' => 
     array (
@@ -9523,6 +11297,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CommissionReportOutPosition',
     'summary' => 'Получить позиции CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-positions.yaml',
   ),
@@ -9530,6 +11306,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCompanySettings',
     'method' => 'GET',
+    'tag' => 'CompanySettings',
     'path' => 'context/companysettings',
     'pathParameters' => 
     array (
@@ -9538,6 +11315,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CompanySettings',
     'summary' => 'Получить настройки компании',
     'source' => 'paths/dictionaries/companysettings/companysettings.yaml',
   ),
@@ -9545,6 +11324,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCompanySettingsMetadata',
     'method' => 'GET',
+    'tag' => 'CompanySettings',
     'path' => 'context/companysettings/metadata',
     'pathParameters' => 
     array (
@@ -9553,6 +11333,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CompanySettingsMetadata',
     'summary' => 'Получить метаданные настроек компании',
     'source' => 'paths/dictionaries/companysettings/companysettings-metadata.yaml',
   ),
@@ -9560,6 +11342,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getConsignmentById',
     'method' => 'GET',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/{id}',
     'pathParameters' => 
     array (
@@ -9570,6 +11353,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Consignment',
     'summary' => 'Получить партию по ID',
     'source' => 'paths/dictionaries/consignments/consignment-by-id.yaml',
   ),
@@ -9577,6 +11362,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getConsignmentMetadata',
     'method' => 'GET',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/metadata',
     'pathParameters' => 
     array (
@@ -9585,6 +11371,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Получить метаданные партий',
     'source' => 'paths/dictionaries/consignments/consignment-metadata.yaml',
   ),
@@ -9592,6 +11380,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getConsignmentMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -9601,6 +11390,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Получить доп. поле партии по ID',
     'source' => 'paths/dictionaries/consignments/consignment-metadata-attribute-by-id.yaml',
   ),
@@ -9608,6 +11399,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getConsignmentMetadataAttributes',
     'method' => 'GET',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/metadata/attributes',
     'pathParameters' => 
     array (
@@ -9616,6 +11408,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Получить доп. поля партий',
     'source' => 'paths/dictionaries/consignments/consignment-metadata-attribute.yaml',
   ),
@@ -9623,6 +11417,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getConsignments',
     'method' => 'GET',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment',
     'pathParameters' => 
     array (
@@ -9637,6 +11432,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ConsignmentList',
     'summary' => 'Получить список партий',
     'source' => 'paths/dictionaries/consignments/consignments.yaml',
   ),
@@ -9644,6 +11441,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getContractById',
     'method' => 'GET',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/{id}',
     'pathParameters' => 
     array (
@@ -9654,6 +11452,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Contract',
     'summary' => 'Получить договор по ID',
     'source' => 'paths/dictionaries/contracts/contract-by-id.yaml',
   ),
@@ -9661,6 +11461,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getContractMetadata',
     'method' => 'GET',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata',
     'pathParameters' => 
     array (
@@ -9669,6 +11470,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Получить метаданные договоров',
     'source' => 'paths/dictionaries/contracts/contract-metadata.yaml',
   ),
@@ -9676,6 +11479,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getContractMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -9685,6 +11489,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Получить доп. поле договора по ID',
     'source' => 'paths/dictionaries/contracts/contract-metadata-attribute-by-id.yaml',
   ),
@@ -9692,6 +11498,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getContractMetadataAttributes',
     'method' => 'GET',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/attributes',
     'pathParameters' => 
     array (
@@ -9700,6 +11507,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Получить доп. поля договоров',
     'source' => 'paths/dictionaries/contracts/contract-metadata-attribute.yaml',
   ),
@@ -9707,6 +11516,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getContractMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -9716,6 +11526,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Contracts',
     'source' => 'paths/dictionaries/contracts/contract-metadata-state-by-id.yaml',
   ),
@@ -9723,6 +11535,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getContracts',
     'method' => 'GET',
+    'tag' => 'Contracts',
     'path' => 'entity/contract',
     'pathParameters' => 
     array (
@@ -9737,6 +11550,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ContractList',
     'summary' => 'Получить список договоров',
     'source' => 'paths/dictionaries/contracts/contracts.yaml',
   ),
@@ -9744,6 +11559,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterparties',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty',
     'pathParameters' => 
     array (
@@ -9758,6 +11574,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CounterpartyList',
     'summary' => 'Получить список контрагентов',
     'source' => 'paths/dictionaries/counterparties/counterparties.yaml',
   ),
@@ -9765,6 +11583,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyAccountById',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/accounts/{accountId}',
     'pathParameters' => 
     array (
@@ -9775,6 +11594,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Account',
     'summary' => 'Получить счёт контрагента по ID',
     'source' => 'paths/dictionaries/counterparties/counterparty-account-by-id.yaml',
   ),
@@ -9782,6 +11603,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyAccounts',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/accounts',
     'pathParameters' => 
     array (
@@ -9793,6 +11615,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить счета контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-accounts.yaml',
   ),
@@ -9800,6 +11624,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyById',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}',
     'pathParameters' => 
     array (
@@ -9810,6 +11635,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Counterparty',
     'summary' => 'Получить контрагента по ID',
     'source' => 'paths/dictionaries/counterparties/counterparty-by-id.yaml',
   ),
@@ -9817,6 +11644,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyContactPersonById',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/contactpersons/{contactPersonId}',
     'pathParameters' => 
     array (
@@ -9827,6 +11655,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ContactPerson',
     'summary' => 'Получить контактное лицо контрагента по ID',
     'source' => 'paths/dictionaries/counterparties/counterparty-contactperson-by-id.yaml',
   ),
@@ -9834,6 +11664,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyContactPersons',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/contactpersons',
     'pathParameters' => 
     array (
@@ -9845,6 +11676,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить контактные лица контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-contactpersons.yaml',
   ),
@@ -9852,6 +11685,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyFiles',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/files',
     'pathParameters' => 
     array (
@@ -9863,6 +11697,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-files.yaml',
   ),
@@ -9870,6 +11706,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyMetadata',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/metadata',
     'pathParameters' => 
     array (
@@ -9879,6 +11716,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CounterpartyMetadata',
     'summary' => 'Получить метаданные контрагентов',
     'source' => 'paths/dictionaries/counterparties/counterparty-metadata.yaml',
   ),
@@ -9886,6 +11725,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyNoteById',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -9896,6 +11736,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Note',
     'summary' => 'Получить событие контрагента по ID',
     'source' => 'paths/dictionaries/counterparties/counterparty-note-by-id.yaml',
   ),
@@ -9903,6 +11745,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCounterpartyNotes',
     'method' => 'GET',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/notes',
     'pathParameters' => 
     array (
@@ -9914,6 +11757,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить события контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-notes.yaml',
   ),
@@ -9921,6 +11766,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCountries',
     'method' => 'GET',
+    'tag' => 'Countries',
     'path' => 'entity/country',
     'pathParameters' => 
     array (
@@ -9935,6 +11781,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CountryList',
     'summary' => 'Получить список стран',
     'source' => 'paths/dictionaries/countries/countries.yaml',
   ),
@@ -9942,6 +11790,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCountryById',
     'method' => 'GET',
+    'tag' => 'Countries',
     'path' => 'entity/country/{id}',
     'pathParameters' => 
     array (
@@ -9952,6 +11801,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Country',
     'summary' => 'Получить страну по id',
     'source' => 'paths/dictionaries/countries/country-by-id.yaml',
   ),
@@ -9959,6 +11810,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCurrencies',
     'method' => 'GET',
+    'tag' => 'Currencies',
     'path' => 'entity/currency',
     'pathParameters' => 
     array (
@@ -9973,6 +11825,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CurrencyList',
     'summary' => 'Получить список валют',
     'source' => 'paths/dictionaries/currencies/currencies.yaml',
   ),
@@ -9980,6 +11834,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCurrencyById',
     'method' => 'GET',
+    'tag' => 'Currencies',
     'path' => 'entity/currency/{id}',
     'pathParameters' => 
     array (
@@ -9990,6 +11845,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Currency',
     'summary' => 'Получить валюту по ID',
     'source' => 'paths/dictionaries/currencies/currency-by-id.yaml',
   ),
@@ -9997,6 +11854,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomEntityElementById',
     'method' => 'GET',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{metadataId}/{id}',
     'pathParameters' => 
     array (
@@ -10008,6 +11866,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomEntityElement',
     'summary' => 'Получить элемент пользовательского справочника',
     'source' => 'paths/dictionaries/customentities/customentity-element-by-id.yaml',
   ),
@@ -10015,6 +11875,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomEntityElements',
     'method' => 'GET',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{id}',
     'pathParameters' => 
     array (
@@ -10025,6 +11886,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomEntityElementList',
     'summary' => 'Получить элементы пользовательского справочника',
     'source' => 'paths/dictionaries/customentities/customentity-by-id.yaml',
   ),
@@ -10032,6 +11895,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomEntityMetadata',
     'method' => 'GET',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{id}/metadata',
     'pathParameters' => 
     array (
@@ -10042,6 +11906,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomEntityMetadata',
     'summary' => 'Метаданные пользовательского справочника',
     'source' => 'paths/dictionaries/customentities/customentity-metadata.yaml',
   ),
@@ -10049,6 +11915,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderById',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}',
     'pathParameters' => 
     array (
@@ -10060,6 +11927,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomerOrder',
     'summary' => 'Получить CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-by-id.yaml',
   ),
@@ -10067,6 +11936,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderList',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder',
     'pathParameters' => 
     array (
@@ -10080,6 +11950,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomerOrderList',
     'summary' => 'Получить список CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorders.yaml',
   ),
@@ -10087,6 +11959,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderMetadata',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata',
     'pathParameters' => 
     array (
@@ -10095,6 +11968,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-metadata.yaml',
   ),
@@ -10102,6 +11977,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -10112,6 +11988,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-attribute.yaml',
   ),
@@ -10119,6 +11997,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -10128,6 +12007,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-attribute-by-id.yaml',
   ),
@@ -10135,6 +12016,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderMetadataStateById',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -10144,6 +12026,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-state-by-id.yaml',
   ),
@@ -10151,6 +12035,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderNoteById',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -10161,6 +12046,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EventNote',
     'summary' => 'Получить Событие Заказа покупателя по ID',
     'source' => 'paths/documents/customerorders/customerorder-note-by-id.yaml',
   ),
@@ -10168,6 +12055,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderNotes',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/notes',
     'pathParameters' => 
     array (
@@ -10180,6 +12068,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EventNoteList',
     'summary' => 'Получить список Событий Заказа покупателя',
     'source' => 'paths/documents/customerorders/customerorder-notes.yaml',
   ),
@@ -10187,6 +12077,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderPositionById',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -10199,6 +12090,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomerOrderPosition',
     'summary' => 'Получить позицию CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-position-by-id.yaml',
   ),
@@ -10206,6 +12099,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderPositions',
     'method' => 'GET',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -10219,6 +12113,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomerOrderPositionList',
     'summary' => 'Получить позиции CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-positions.yaml',
   ),
@@ -10226,6 +12122,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getCustomerOrderTemplate',
     'method' => 'PUT',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/new',
     'pathParameters' => 
     array (
@@ -10234,6 +12131,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'CustomerOrder',
     'summary' => 'Шаблон CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-new.yaml',
   ),
@@ -10241,6 +12140,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDefaultPriceType',
     'method' => 'GET',
+    'tag' => 'PriceTypes',
     'path' => 'context/companysettings/pricetype/default',
     'pathParameters' => 
     array (
@@ -10249,6 +12149,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PriceType',
     'summary' => 'Получить тип цены по умолчанию',
     'source' => 'paths/dictionaries/pricetypes/pricetype-default.yaml',
   ),
@@ -10256,6 +12158,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandById',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}',
     'pathParameters' => 
     array (
@@ -10267,6 +12170,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Demand',
     'summary' => 'Получить Отгрузку',
     'source' => 'paths/documents/demands/demand-by-id.yaml',
   ),
@@ -10274,6 +12179,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandList',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand',
     'pathParameters' => 
     array (
@@ -10287,6 +12193,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DemandList',
     'summary' => 'Получить список Отгрузок',
     'source' => 'paths/documents/demands/demands.yaml',
   ),
@@ -10294,6 +12202,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandMetadata',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata',
     'pathParameters' => 
     array (
@@ -10302,6 +12211,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Отгрузок',
     'source' => 'paths/documents/demands/demand-metadata.yaml',
   ),
@@ -10309,6 +12220,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/attributes',
     'pathParameters' => 
     array (
@@ -10319,6 +12231,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-attribute.yaml',
   ),
@@ -10326,6 +12240,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -10335,6 +12250,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-attribute-by-id.yaml',
   ),
@@ -10342,6 +12259,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -10351,6 +12269,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-state-by-id.yaml',
   ),
@@ -10358,6 +12278,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandPositionById',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -10370,6 +12291,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DemandPosition',
     'summary' => 'Получить позицию Отгрузки',
     'source' => 'paths/documents/demands/demand-position-by-id.yaml',
   ),
@@ -10377,6 +12300,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandPositions',
     'method' => 'GET',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions',
     'pathParameters' => 
     array (
@@ -10390,6 +12314,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DemandPositionList',
     'summary' => 'Получить позиции Отгрузки',
     'source' => 'paths/documents/demands/demand-positions.yaml',
   ),
@@ -10397,6 +12323,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDemandTemplate',
     'method' => 'PUT',
+    'tag' => 'Demands',
     'path' => 'entity/demand/new',
     'pathParameters' => 
     array (
@@ -10405,6 +12332,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Demand',
     'summary' => 'Шаблон Отгрузки',
     'source' => 'paths/documents/demands/demand-new.yaml',
   ),
@@ -10412,6 +12341,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getDiscounts',
     'method' => 'GET',
+    'tag' => 'Discounts',
     'path' => 'entity/discount',
     'pathParameters' => 
     array (
@@ -10423,6 +12353,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DiscountList',
     'summary' => 'Получить список скидок',
     'source' => 'paths/dictionaries/discounts/discounts.yaml',
   ),
@@ -10430,6 +12362,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmissionOrderById',
     'method' => 'GET',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}',
     'pathParameters' => 
     array (
@@ -10441,6 +12374,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmissionOrder',
     'summary' => 'Получить Заказ кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-by-id.yaml',
   ),
@@ -10448,6 +12383,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmissionOrderList',
     'method' => 'GET',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder',
     'pathParameters' => 
     array (
@@ -10460,6 +12396,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmissionOrderList',
     'summary' => 'Получить список Заказов кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorders.yaml',
   ),
@@ -10467,6 +12405,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmissionOrderMetadata',
     'method' => 'GET',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/metadata',
     'pathParameters' => 
     array (
@@ -10475,6 +12414,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Заказов кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-metadata.yaml',
   ),
@@ -10482,6 +12423,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmissionOrderMetadataStateById',
     'method' => 'GET',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -10491,6 +12433,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-metadata-state-by-id.yaml',
   ),
@@ -10498,6 +12442,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmissionOrderPositionById',
     'method' => 'GET',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -10510,6 +12455,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmissionOrderPosition',
     'summary' => 'Получить позицию Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-position-by-id.yaml',
   ),
@@ -10517,6 +12464,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmissionOrderPositions',
     'method' => 'GET',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -10530,6 +12478,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmissionOrderPositionList',
     'summary' => 'Получить позиции Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-positions.yaml',
   ),
@@ -10537,6 +12487,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmployeeById',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}',
     'pathParameters' => 
     array (
@@ -10547,6 +12498,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Employee',
     'summary' => 'Получить сотрудника по ID',
     'source' => 'paths/dictionaries/employees/employee-by-id.yaml',
   ),
@@ -10554,6 +12507,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmployeeMetadata',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/employee/metadata',
     'pathParameters' => 
     array (
@@ -10562,6 +12516,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Получить метаданные товаров',
     'source' => 'paths/common/metadata/metadata-employee.yaml',
   ),
@@ -10569,6 +12525,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmployeeSecurity',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}/security',
     'pathParameters' => 
     array (
@@ -10578,6 +12535,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeSecurity',
     'summary' => 'Получить права сотрудника',
     'source' => 'paths/dictionaries/employees/employee-security.yaml',
   ),
@@ -10585,6 +12544,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEmployees',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/employee',
     'pathParameters' => 
     array (
@@ -10599,6 +12559,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeList',
     'summary' => 'Получить список сотрудников',
     'source' => 'paths/dictionaries/employees/employees.yaml',
   ),
@@ -10606,6 +12568,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterById',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}',
     'pathParameters' => 
     array (
@@ -10616,6 +12579,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Enter',
     'summary' => 'Получить Оприходование',
     'source' => 'paths/documents/enters/enter-by-id.yaml',
   ),
@@ -10623,6 +12588,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterFiles',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/files',
     'pathParameters' => 
     array (
@@ -10634,6 +12600,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Оприходования',
     'source' => 'paths/documents/enters/enter-files.yaml',
   ),
@@ -10641,6 +12609,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterList',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter',
     'pathParameters' => 
     array (
@@ -10653,6 +12622,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EnterList',
     'summary' => 'Получить список Оприходований',
     'source' => 'paths/documents/enters/enters.yaml',
   ),
@@ -10660,6 +12631,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterMetadata',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata',
     'pathParameters' => 
     array (
@@ -10669,6 +12641,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Оприходований',
     'source' => 'paths/documents/enters/enter-metadata.yaml',
   ),
@@ -10676,6 +12650,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/attributes',
     'pathParameters' => 
     array (
@@ -10686,6 +12661,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Оприходований',
     'source' => 'paths/documents/enters/enter-metadata-attribute.yaml',
   ),
@@ -10693,6 +12670,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -10702,6 +12680,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Оприходований',
     'source' => 'paths/documents/enters/enter-metadata-attribute-by-id.yaml',
   ),
@@ -10709,6 +12689,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -10718,6 +12699,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Оприходования',
     'source' => 'paths/documents/enters/enter-metadata-state-by-id.yaml',
   ),
@@ -10725,6 +12708,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterPositionById',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -10736,6 +12720,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EnterPosition',
     'summary' => 'Получить позицию Оприходования',
     'source' => 'paths/documents/enters/enter-position-by-id.yaml',
   ),
@@ -10743,6 +12729,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterPositions',
     'method' => 'GET',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions',
     'pathParameters' => 
     array (
@@ -10755,6 +12742,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EnterPositionList',
     'summary' => 'Получить позиции Оприходования',
     'source' => 'paths/documents/enters/enter-positions.yaml',
   ),
@@ -10762,6 +12751,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getEnterTemplate',
     'method' => 'PUT',
+    'tag' => 'Enters',
     'path' => 'entity/enter/new',
     'pathParameters' => 
     array (
@@ -10770,6 +12760,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Enter',
     'summary' => 'Шаблон Оприходования',
     'source' => 'paths/documents/enters/enter-new.yaml',
   ),
@@ -10777,6 +12769,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getExpenseItemById',
     'method' => 'GET',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem/{id}',
     'pathParameters' => 
     array (
@@ -10787,6 +12780,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ExpenseItem',
     'summary' => 'Получить статью расходов по ID',
     'source' => 'paths/dictionaries/expenseitems/expenseitem-by-id.yaml',
   ),
@@ -10794,6 +12789,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getExpenseItems',
     'method' => 'GET',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem',
     'pathParameters' => 
     array (
@@ -10808,6 +12804,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ExpenseItemList',
     'summary' => 'Получить список статей расходов',
     'source' => 'paths/dictionaries/expenseitems/expenseitems.yaml',
   ),
@@ -10815,6 +12813,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureInById',
     'method' => 'GET',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/{id}',
     'pathParameters' => 
     array (
@@ -10825,6 +12824,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'FactureIn',
     'summary' => 'Получить Счет-фактуру полученный',
     'source' => 'paths/documents/factureins/facturein-by-id.yaml',
   ),
@@ -10832,6 +12833,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureInMetadata',
     'method' => 'GET',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata',
     'pathParameters' => 
     array (
@@ -10841,6 +12843,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Счетов-фактур полученных',
     'source' => 'paths/documents/factureins/facturein-metadata.yaml',
   ),
@@ -10848,6 +12852,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureInMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -10857,6 +12862,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-attribute-by-id.yaml',
   ),
@@ -10864,6 +12871,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureInMetadataAttributes',
     'method' => 'GET',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/attributes',
     'pathParameters' => 
     array (
@@ -10874,6 +12882,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Счетов-фактур полученных',
     'source' => 'paths/documents/factureins/facturein-metadata-attribute.yaml',
   ),
@@ -10881,6 +12891,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureInMetadataStateById',
     'method' => 'GET',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -10890,6 +12901,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-state-by-id.yaml',
   ),
@@ -10897,6 +12910,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureInTemplate',
     'method' => 'PUT',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/new',
     'pathParameters' => 
     array (
@@ -10905,6 +12919,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'FactureIn',
     'summary' => 'Шаблон Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-new.yaml',
   ),
@@ -10912,6 +12928,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureIns',
     'method' => 'GET',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein',
     'pathParameters' => 
     array (
@@ -10926,6 +12943,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'FactureInList',
     'summary' => 'Получить список Счетов-фактур полученных',
     'source' => 'paths/documents/factureins/factureins.yaml',
   ),
@@ -10933,6 +12952,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOutById',
     'method' => 'GET',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/{id}',
     'pathParameters' => 
     array (
@@ -10943,6 +12963,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'FactureOut',
     'summary' => 'Получить Счет-фактуру выданный',
     'source' => 'paths/documents/factureouts/factureout-by-id.yaml',
   ),
@@ -10950,6 +12972,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOutMetadata',
     'method' => 'GET',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata',
     'pathParameters' => 
     array (
@@ -10959,6 +12982,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Счетов-фактур выданных',
     'source' => 'paths/documents/factureouts/factureout-metadata.yaml',
   ),
@@ -10966,6 +12991,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOutMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -10975,6 +13001,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-attribute-by-id.yaml',
   ),
@@ -10982,6 +13010,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOutMetadataAttributes',
     'method' => 'GET',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -10992,6 +13021,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Счетов-фактур выданных',
     'source' => 'paths/documents/factureouts/factureout-metadata-attribute.yaml',
   ),
@@ -10999,6 +13030,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOutMetadataStateById',
     'method' => 'GET',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -11008,6 +13040,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-state-by-id.yaml',
   ),
@@ -11015,6 +13049,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOutTemplate',
     'method' => 'PUT',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/new',
     'pathParameters' => 
     array (
@@ -11023,6 +13058,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'FactureOut',
     'summary' => 'Шаблон Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-new.yaml',
   ),
@@ -11030,6 +13067,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getFactureOuts',
     'method' => 'GET',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout',
     'pathParameters' => 
     array (
@@ -11044,6 +13082,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'FactureOutList',
     'summary' => 'Получить список Счетов-фактур выданных',
     'source' => 'paths/documents/factureouts/factureouts.yaml',
   ),
@@ -11051,6 +13091,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getGroupById',
     'method' => 'GET',
+    'tag' => 'Groups',
     'path' => 'entity/group/{id}',
     'pathParameters' => 
     array (
@@ -11061,6 +13102,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Group',
     'summary' => 'Получить группу по ID',
     'source' => 'paths/dictionaries/groups/group-by-id.yaml',
   ),
@@ -11068,6 +13111,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getGroups',
     'method' => 'GET',
+    'tag' => 'Groups',
     'path' => 'entity/group',
     'pathParameters' => 
     array (
@@ -11082,6 +13126,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'GroupList',
     'summary' => 'Получить список групп',
     'source' => 'paths/dictionaries/groups/groups.yaml',
   ),
@@ -11089,6 +13135,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderById',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}',
     'pathParameters' => 
     array (
@@ -11099,6 +13146,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InternalOrder',
     'summary' => 'Получить InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-by-id.yaml',
   ),
@@ -11106,6 +13155,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderList',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder',
     'pathParameters' => 
     array (
@@ -11118,6 +13168,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InternalOrderList',
     'summary' => 'Получить список InternalOrder',
     'source' => 'paths/documents/internalorders/internalorders.yaml',
   ),
@@ -11125,6 +13177,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderMetadata',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata',
     'pathParameters' => 
     array (
@@ -11133,6 +13186,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata.yaml',
   ),
@@ -11140,6 +13195,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -11150,6 +13206,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-attribute.yaml',
   ),
@@ -11157,6 +13215,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -11166,6 +13225,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-attribute-by-id.yaml',
   ),
@@ -11173,6 +13234,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderMetadataStateById',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -11182,6 +13244,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-state-by-id.yaml',
   ),
@@ -11189,6 +13253,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderPositionById',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -11200,6 +13265,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InternalOrderPosition',
     'summary' => 'Получить позицию InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-position-by-id.yaml',
   ),
@@ -11207,6 +13274,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderPositions',
     'method' => 'GET',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -11219,6 +13287,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InternalOrderPositionList',
     'summary' => 'Получить позиции InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-positions.yaml',
   ),
@@ -11226,6 +13296,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInternalOrderTemplate',
     'method' => 'PUT',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/new',
     'pathParameters' => 
     array (
@@ -11234,6 +13305,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InternalOrder',
     'summary' => 'Шаблон InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-new.yaml',
   ),
@@ -11241,6 +13314,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryById',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}',
     'pathParameters' => 
     array (
@@ -11251,6 +13325,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Inventory',
     'summary' => 'Получить Инвентаризацию с указанным id',
     'source' => 'paths/documents/inventories/inventory-by-id.yaml',
   ),
@@ -11258,6 +13334,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryFiles',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/files',
     'pathParameters' => 
     array (
@@ -11269,6 +13346,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-files.yaml',
   ),
@@ -11276,6 +13355,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryList',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory',
     'pathParameters' => 
     array (
@@ -11288,6 +13368,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InventoryList',
     'summary' => 'Получить список Инвентаризаций',
     'source' => 'paths/documents/inventories/inventories.yaml',
   ),
@@ -11295,6 +13377,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryMetadata',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata',
     'pathParameters' => 
     array (
@@ -11304,6 +13387,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Инвентаризаций',
     'source' => 'paths/documents/inventories/inventory-metadata.yaml',
   ),
@@ -11311,6 +13396,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/attributes',
     'pathParameters' => 
     array (
@@ -11321,6 +13407,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Инвентаризаций',
     'source' => 'paths/documents/inventories/inventory-metadata-attribute.yaml',
   ),
@@ -11328,6 +13416,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -11337,6 +13426,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Инвентаризаций',
     'source' => 'paths/documents/inventories/inventory-metadata-attribute-by-id.yaml',
   ),
@@ -11344,6 +13435,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -11353,6 +13445,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-metadata-state-by-id.yaml',
   ),
@@ -11360,6 +13454,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryPositionById',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -11371,6 +13466,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InventoryPosition',
     'summary' => 'Получить позицию Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-position-by-id.yaml',
   ),
@@ -11378,6 +13475,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryPositions',
     'method' => 'GET',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions',
     'pathParameters' => 
     array (
@@ -11390,6 +13488,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InventoryPositionList',
     'summary' => 'Получить позиции Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-positions.yaml',
   ),
@@ -11397,6 +13497,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInventoryTemplate',
     'method' => 'PUT',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/new',
     'pathParameters' => 
     array (
@@ -11405,6 +13506,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Inventory',
     'summary' => 'Шаблон Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-new.yaml',
   ),
@@ -11412,6 +13515,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInById',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}',
     'pathParameters' => 
     array (
@@ -11423,6 +13527,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceIn',
     'summary' => 'Получить Счет поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-by-id.yaml',
   ),
@@ -11430,6 +13536,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInFile',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -11440,6 +13547,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-file-by-id.yaml',
   ),
@@ -11447,6 +13556,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInFiles',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/files',
     'pathParameters' => 
     array (
@@ -11458,6 +13568,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-files.yaml',
   ),
@@ -11465,6 +13577,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInList',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein',
     'pathParameters' => 
     array (
@@ -11478,6 +13591,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceInList',
     'summary' => 'Получить список Счетов поставщикам',
     'source' => 'paths/documents/invoiceins/invoiceins.yaml',
   ),
@@ -11485,6 +13600,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInMetadata',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata',
     'pathParameters' => 
     array (
@@ -11493,6 +13609,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Счетов поставщикам',
     'source' => 'paths/documents/invoiceins/invoicein-metadata.yaml',
   ),
@@ -11500,6 +13618,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/attributes',
     'pathParameters' => 
     array (
@@ -11510,6 +13629,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-attribute.yaml',
   ),
@@ -11517,6 +13638,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -11526,6 +13648,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-attribute-by-id.yaml',
   ),
@@ -11533,6 +13657,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInMetadataStateById',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -11542,6 +13667,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-state-by-id.yaml',
   ),
@@ -11549,6 +13676,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInPositionById',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -11561,6 +13689,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceInPosition',
     'summary' => 'Получить позицию Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-position-by-id.yaml',
   ),
@@ -11568,6 +13698,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInPositions',
     'method' => 'GET',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions',
     'pathParameters' => 
     array (
@@ -11581,6 +13712,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceInPositionList',
     'summary' => 'Получить позиции Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-positions.yaml',
   ),
@@ -11588,6 +13721,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceInTemplate',
     'method' => 'PUT',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/new',
     'pathParameters' => 
     array (
@@ -11596,6 +13730,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceIn',
     'summary' => 'Шаблон Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-new.yaml',
   ),
@@ -11603,6 +13739,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutById',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}',
     'pathParameters' => 
     array (
@@ -11614,6 +13751,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceOut',
     'summary' => 'Получить Счет покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-by-id.yaml',
   ),
@@ -11621,6 +13760,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutFile',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -11631,6 +13771,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-file-by-id.yaml',
   ),
@@ -11638,6 +13780,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutFiles',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/files',
     'pathParameters' => 
     array (
@@ -11649,6 +13792,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-files.yaml',
   ),
@@ -11656,6 +13801,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutList',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout',
     'pathParameters' => 
     array (
@@ -11669,6 +13815,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceOutList',
     'summary' => 'Получить список Счетов покупателям',
     'source' => 'paths/documents/invoiceouts/invoiceouts.yaml',
   ),
@@ -11676,6 +13824,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutMetadata',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata',
     'pathParameters' => 
     array (
@@ -11684,6 +13833,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Счетов покупателям',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata.yaml',
   ),
@@ -11691,6 +13842,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -11701,6 +13853,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-attribute.yaml',
   ),
@@ -11708,6 +13862,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -11717,6 +13872,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-attribute-by-id.yaml',
   ),
@@ -11724,6 +13881,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutMetadataStateById',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -11733,6 +13891,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-state-by-id.yaml',
   ),
@@ -11740,6 +13900,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutPositionById',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -11752,6 +13913,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceOutPosition',
     'summary' => 'Получить позицию Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-position-by-id.yaml',
   ),
@@ -11759,6 +13922,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutPositions',
     'method' => 'GET',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions',
     'pathParameters' => 
     array (
@@ -11772,6 +13936,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceOutPositionList',
     'summary' => 'Получить позиции Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-positions.yaml',
   ),
@@ -11779,6 +13945,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getInvoiceOutTemplate',
     'method' => 'PUT',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/new',
     'pathParameters' => 
     array (
@@ -11787,6 +13954,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'InvoiceOut',
     'summary' => 'Шаблон Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-new.yaml',
   ),
@@ -11794,6 +13963,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossById',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}',
     'pathParameters' => 
     array (
@@ -11805,6 +13975,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Loss',
     'summary' => 'Получить Списание',
     'source' => 'paths/documents/losses/loss-by-id.yaml',
   ),
@@ -11812,6 +13984,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossList',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss',
     'pathParameters' => 
     array (
@@ -11825,6 +13998,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'LossList',
     'summary' => 'Получить список Списаний',
     'source' => 'paths/documents/losses/losses.yaml',
   ),
@@ -11832,6 +14007,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossMetadata',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata',
     'pathParameters' => 
     array (
@@ -11840,6 +14016,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Списаний',
     'source' => 'paths/documents/losses/loss-metadata.yaml',
   ),
@@ -11847,6 +14025,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/attributes',
     'pathParameters' => 
     array (
@@ -11857,6 +14036,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Списания',
     'source' => 'paths/documents/losses/loss-metadata-attribute.yaml',
   ),
@@ -11864,6 +14045,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -11873,6 +14055,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Списания',
     'source' => 'paths/documents/losses/loss-metadata-attribute-by-id.yaml',
   ),
@@ -11880,6 +14064,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -11889,6 +14074,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Списания',
     'source' => 'paths/documents/losses/loss-metadata-state-by-id.yaml',
   ),
@@ -11896,6 +14083,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossPositionById',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -11908,6 +14096,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'LossPosition',
     'summary' => 'Получить позицию Списания',
     'source' => 'paths/documents/losses/loss-position-by-id.yaml',
   ),
@@ -11915,6 +14105,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossPositions',
     'method' => 'GET',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions',
     'pathParameters' => 
     array (
@@ -11928,6 +14119,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'LossPositionList',
     'summary' => 'Получить позиции Списания',
     'source' => 'paths/documents/losses/loss-positions.yaml',
   ),
@@ -11935,6 +14128,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getLossTemplate',
     'method' => 'PUT',
+    'tag' => 'Losses',
     'path' => 'entity/loss/new',
     'pathParameters' => 
     array (
@@ -11943,6 +14137,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Loss',
     'summary' => 'Шаблон Списания',
     'source' => 'paths/documents/losses/loss-new.yaml',
   ),
@@ -11950,6 +14146,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMasterRetailStores',
     'method' => 'GET',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/{retailStoreId}/masterRetailStores',
     'pathParameters' => 
     array (
@@ -11965,6 +14162,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailStoreList',
     'summary' => 'Получить мастер точки продаж',
     'source' => 'paths/dictionaries/retailstores/retailstore-master.yaml',
   ),
@@ -11972,6 +14171,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMetadata',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product/metadata',
     'pathParameters' => 
     array (
@@ -11980,6 +14180,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Получить метаданные товаров',
     'source' => 'paths/common/metadata/metadata.yaml',
   ),
@@ -11987,6 +14189,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveById',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}',
     'pathParameters' => 
     array (
@@ -11998,6 +14201,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Move',
     'summary' => 'Получить Перемещение',
     'source' => 'paths/documents/moves/move-by-id.yaml',
   ),
@@ -12005,6 +14210,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveFiles',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/files',
     'pathParameters' => 
     array (
@@ -12016,6 +14222,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы перемещения',
     'source' => 'paths/documents/moves/move-files.yaml',
   ),
@@ -12023,6 +14231,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveList',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move',
     'pathParameters' => 
     array (
@@ -12036,6 +14245,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MoveList',
     'summary' => 'Получить список Перемещений',
     'source' => 'paths/documents/moves/moves.yaml',
   ),
@@ -12043,6 +14254,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveMetadata',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata',
     'pathParameters' => 
     array (
@@ -12051,6 +14263,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Перемещений',
     'source' => 'paths/documents/moves/move-metadata.yaml',
   ),
@@ -12058,6 +14272,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/attributes',
     'pathParameters' => 
     array (
@@ -12068,6 +14283,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Перемещения',
     'source' => 'paths/documents/moves/move-metadata-attribute.yaml',
   ),
@@ -12075,6 +14292,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -12084,6 +14302,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Перемещения',
     'source' => 'paths/documents/moves/move-metadata-attribute-by-id.yaml',
   ),
@@ -12091,6 +14311,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -12100,6 +14321,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Перемещения',
     'source' => 'paths/documents/moves/move-metadata-state-by-id.yaml',
   ),
@@ -12107,6 +14330,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMovePositionById',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -12119,6 +14343,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MovePosition',
     'summary' => 'Получить позицию Перемещения',
     'source' => 'paths/documents/moves/move-position-by-id.yaml',
   ),
@@ -12126,6 +14352,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMovePositions',
     'method' => 'GET',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions',
     'pathParameters' => 
     array (
@@ -12140,6 +14367,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MovePositionList',
     'summary' => 'Получить позиции Перемещения',
     'source' => 'paths/documents/moves/move-positions.yaml',
   ),
@@ -12147,6 +14376,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getMoveTemplate',
     'method' => 'PUT',
+    'tag' => 'Moves',
     'path' => 'entity/move/new',
     'pathParameters' => 
     array (
@@ -12155,6 +14385,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Move',
     'summary' => 'Шаблон Перемещения',
     'source' => 'paths/documents/moves/move-new.yaml',
   ),
@@ -12162,6 +14394,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getNotificationSettings',
     'method' => 'GET',
+    'tag' => 'Notifications',
     'path' => 'notification/settings',
     'pathParameters' => 
     array (
@@ -12170,6 +14403,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'NotificationSettings',
     'summary' => 'Получить настройки уведомлений',
     'source' => 'paths/dictionaries/notifications/notification-settings.yaml',
   ),
@@ -12177,6 +14412,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizationAccountById',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}/accounts/{accountId}',
     'pathParameters' => 
     array (
@@ -12188,6 +14424,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Account',
     'summary' => 'Получить счёт юрлица по ID',
     'source' => 'paths/dictionaries/organizations/organization-account-by-id.yaml',
   ),
@@ -12195,6 +14433,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizationAccounts',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}/accounts',
     'pathParameters' => 
     array (
@@ -12206,6 +14445,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Context',
     'summary' => 'Получить счета юрлица',
     'source' => 'paths/dictionaries/organizations/organization-accounts.yaml',
   ),
@@ -12213,6 +14454,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizationById',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}',
     'pathParameters' => 
     array (
@@ -12223,6 +14465,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Organization',
     'summary' => 'Получить юрлицо по ID',
     'source' => 'paths/dictionaries/organizations/organization-by-id.yaml',
   ),
@@ -12230,6 +14474,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizationMetadata',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/metadata',
     'pathParameters' => 
     array (
@@ -12239,6 +14484,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Получить метаданные юрлиц',
     'source' => 'paths/dictionaries/organizations/organization-metadata.yaml',
   ),
@@ -12246,6 +14493,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizationMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -12255,6 +14503,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Получить доп. поле юрлица по ID',
     'source' => 'paths/dictionaries/organizations/organization-metadata-attribute-by-id.yaml',
   ),
@@ -12262,6 +14512,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizationMetadataAttributes',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/metadata/attributes',
     'pathParameters' => 
     array (
@@ -12272,6 +14523,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Получить доп. поля юрлиц',
     'source' => 'paths/dictionaries/organizations/organization-metadata-attribute.yaml',
   ),
@@ -12279,6 +14532,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getOrganizations',
     'method' => 'GET',
+    'tag' => 'Organizations',
     'path' => 'entity/organization',
     'pathParameters' => 
     array (
@@ -12293,6 +14547,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'OrganizationList',
     'summary' => 'Получить список юрлиц',
     'source' => 'paths/dictionaries/organizations/organizations.yaml',
   ),
@@ -12300,6 +14556,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInById',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}',
     'pathParameters' => 
     array (
@@ -12310,6 +14567,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PaymentIn',
     'summary' => 'Получить PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-by-id.yaml',
   ),
@@ -12317,6 +14576,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInFile',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -12327,6 +14587,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл Входящего платежа',
     'source' => 'paths/documents/paymentins/paymentin-file-by-id.yaml',
   ),
@@ -12334,6 +14596,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInFiles',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}/files',
     'pathParameters' => 
     array (
@@ -12345,6 +14608,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы входящего платежа',
     'source' => 'paths/documents/paymentins/paymentin-files.yaml',
   ),
@@ -12352,6 +14617,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInList',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin',
     'pathParameters' => 
     array (
@@ -12364,6 +14630,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PaymentInList',
     'summary' => 'Получить список PaymentIn',
     'source' => 'paths/documents/paymentins/paymentins.yaml',
   ),
@@ -12371,6 +14639,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInMetadata',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata',
     'pathParameters' => 
     array (
@@ -12379,6 +14648,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata.yaml',
   ),
@@ -12386,6 +14657,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -12396,6 +14668,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-attribute.yaml',
   ),
@@ -12403,6 +14677,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -12412,6 +14687,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-attribute-by-id.yaml',
   ),
@@ -12419,6 +14696,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInMetadataStateById',
     'method' => 'GET',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -12428,6 +14706,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-state-by-id.yaml',
   ),
@@ -12435,6 +14715,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentInTemplate',
     'method' => 'PUT',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/new',
     'pathParameters' => 
     array (
@@ -12443,6 +14724,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PaymentIn',
     'summary' => 'Шаблон PaymentIns',
     'source' => 'paths/documents/paymentins/paymentin-new.yaml',
   ),
@@ -12450,6 +14733,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutById',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}',
     'pathParameters' => 
     array (
@@ -12460,6 +14744,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PaymentOut',
     'summary' => 'Получить PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-by-id.yaml',
   ),
@@ -12467,6 +14753,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutFile',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -12477,6 +14764,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл',
     'source' => 'paths/documents/paymentouts/paymentout-file-by-id.yaml',
   ),
@@ -12484,6 +14773,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutFiles',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}/files',
     'pathParameters' => 
     array (
@@ -12495,6 +14785,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы',
     'source' => 'paths/documents/paymentouts/paymentout-files.yaml',
   ),
@@ -12502,6 +14794,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutList',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout',
     'pathParameters' => 
     array (
@@ -12514,6 +14807,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PaymentOutList',
     'summary' => 'Получить список PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentouts.yaml',
   ),
@@ -12521,6 +14816,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutMetadata',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata',
     'pathParameters' => 
     array (
@@ -12529,6 +14825,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata.yaml',
   ),
@@ -12536,6 +14834,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -12546,6 +14845,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-attribute.yaml',
   ),
@@ -12553,6 +14854,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -12562,6 +14864,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-attribute-by-id.yaml',
   ),
@@ -12569,6 +14873,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutMetadataStateById',
     'method' => 'GET',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -12578,6 +14883,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-state-by-id.yaml',
   ),
@@ -12585,6 +14892,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPaymentOutTemplate',
     'method' => 'PUT',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/new',
     'pathParameters' => 
     array (
@@ -12593,6 +14901,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PaymentOut',
     'summary' => 'Шаблон PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-new.yaml',
   ),
@@ -12600,6 +14910,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPersonalDiscountById',
     'method' => 'GET',
+    'tag' => 'Discounts',
     'path' => 'entity/personaldiscount/{id}',
     'pathParameters' => 
     array (
@@ -12609,6 +14920,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PersonalDiscount',
     'summary' => 'Получить персональную скидку по ID',
     'source' => 'paths/dictionaries/discounts/personaldiscount-by-id.yaml',
   ),
@@ -12616,6 +14929,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnById',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/{id}',
     'pathParameters' => 
     array (
@@ -12627,6 +14941,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PrepaymentReturn',
     'summary' => 'Получить Возврат предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-by-id.yaml',
   ),
@@ -12634,6 +14950,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnList',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn',
     'pathParameters' => 
     array (
@@ -12647,6 +14964,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PrepaymentReturnList',
     'summary' => 'Получить список Возвратов предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturns.yaml',
   ),
@@ -12654,6 +14973,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnMetadata',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata',
     'pathParameters' => 
     array (
@@ -12662,6 +14982,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Возвратов предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata.yaml',
   ),
@@ -12669,6 +14991,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -12679,6 +15002,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-attribute.yaml',
   ),
@@ -12686,6 +15011,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -12695,6 +15021,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-attribute-by-id.yaml',
   ),
@@ -12702,6 +15030,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnMetadataStateById',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -12711,6 +15040,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-state-by-id.yaml',
   ),
@@ -12718,6 +15049,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnPositionById',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -12730,6 +15062,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PrepaymentReturnPosition',
     'summary' => 'Получить позицию Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-position-by-id.yaml',
   ),
@@ -12737,6 +15071,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPrepaymentReturnPositions',
     'method' => 'GET',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -12750,6 +15085,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PrepaymentReturnPositionList',
     'summary' => 'Получить позиции Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-positions.yaml',
   ),
@@ -12757,6 +15094,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPriceTypeById',
     'method' => 'GET',
+    'tag' => 'PriceTypes',
     'path' => 'context/companysettings/pricetype/{id}',
     'pathParameters' => 
     array (
@@ -12766,6 +15104,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PriceType',
     'summary' => 'Получить тип цены по ID',
     'source' => 'paths/dictionaries/pricetypes/pricetype-by-id.yaml',
   ),
@@ -12773,6 +15113,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPriceTypes',
     'method' => 'GET',
+    'tag' => 'PriceTypes',
     'path' => 'context/companysettings/pricetype',
     'pathParameters' => 
     array (
@@ -12781,6 +15122,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PriceType',
     'summary' => 'Получить список типов цен',
     'source' => 'paths/dictionaries/pricetypes/pricetypes.yaml',
   ),
@@ -12788,6 +15131,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingById',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}',
     'pathParameters' => 
     array (
@@ -12798,6 +15142,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Processing',
     'summary' => 'Получить Processing',
     'source' => 'paths/documents/processings/processing-by-id.yaml',
   ),
@@ -12805,6 +15151,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingFile',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -12815,6 +15162,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл техоперации',
     'source' => 'paths/documents/processings/processing-file-by-id.yaml',
   ),
@@ -12822,6 +15171,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingFiles',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/files',
     'pathParameters' => 
     array (
@@ -12833,6 +15183,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы техоперации',
     'source' => 'paths/documents/processings/processing-files.yaml',
   ),
@@ -12840,6 +15192,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingMaterialById',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/materials/{positionId}',
     'pathParameters' => 
     array (
@@ -12851,6 +15204,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingMaterial',
     'summary' => 'Получить материал Processing',
     'source' => 'paths/documents/processings/processing-material-by-id.yaml',
   ),
@@ -12858,6 +15213,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingMaterials',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/materials',
     'pathParameters' => 
     array (
@@ -12870,6 +15226,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingMaterialList',
     'summary' => 'Получить материалы Processing',
     'source' => 'paths/documents/processings/processing-materials.yaml',
   ),
@@ -12877,6 +15235,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingMetadata',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata',
     'pathParameters' => 
     array (
@@ -12885,6 +15244,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Processing',
     'source' => 'paths/documents/processings/processing-metadata.yaml',
   ),
@@ -12892,6 +15253,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/attributes',
     'pathParameters' => 
     array (
@@ -12902,6 +15264,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Processing',
     'source' => 'paths/documents/processings/processing-metadata-attribute.yaml',
   ),
@@ -12909,6 +15273,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -12918,6 +15283,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Processing',
     'source' => 'paths/documents/processings/processing-metadata-attribute-by-id.yaml',
   ),
@@ -12925,6 +15292,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -12934,6 +15302,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Processing',
     'source' => 'paths/documents/processings/processing-metadata-state-by-id.yaml',
   ),
@@ -12941,6 +15311,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderById',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}',
     'pathParameters' => 
     array (
@@ -12951,6 +15322,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingOrder',
     'summary' => 'Получить ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-by-id.yaml',
   ),
@@ -12958,6 +15331,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderFile',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -12968,6 +15342,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл Заказа на производство',
     'source' => 'paths/documents/processingorders/processingorder-file-by-id.yaml',
   ),
@@ -12975,6 +15351,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderFiles',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/files',
     'pathParameters' => 
     array (
@@ -12986,6 +15363,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Заказа на производство',
     'source' => 'paths/documents/processingorders/processingorder-files.yaml',
   ),
@@ -12993,6 +15372,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderList',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder',
     'pathParameters' => 
     array (
@@ -13005,6 +15385,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingOrderList',
     'summary' => 'Получить список ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorders.yaml',
   ),
@@ -13012,6 +15394,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderMetadata',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata',
     'pathParameters' => 
     array (
@@ -13020,6 +15403,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata.yaml',
   ),
@@ -13027,6 +15412,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -13037,6 +15423,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-attribute.yaml',
   ),
@@ -13044,6 +15432,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -13053,6 +15442,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-attribute-by-id.yaml',
   ),
@@ -13060,6 +15451,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderMetadataStateById',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -13069,6 +15461,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-state-by-id.yaml',
   ),
@@ -13076,6 +15470,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderPositionById',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -13087,6 +15482,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingOrderPosition',
     'summary' => 'Получить позицию ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-position-by-id.yaml',
   ),
@@ -13094,6 +15491,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderPositions',
     'method' => 'GET',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -13106,6 +15504,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingOrderPosition',
     'summary' => 'Получить позиции ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-positions.yaml',
   ),
@@ -13113,6 +15513,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingOrderTemplate',
     'method' => 'PUT',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/new',
     'pathParameters' => 
     array (
@@ -13121,6 +15522,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingOrder',
     'summary' => 'Шаблон ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-new.yaml',
   ),
@@ -13128,6 +15531,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanById',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}',
     'pathParameters' => 
     array (
@@ -13138,6 +15542,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlan',
     'summary' => 'Получить Техкарту',
     'source' => 'paths/dictionaries/processingplans/processingplan-by-id.yaml',
   ),
@@ -13145,6 +15551,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanFolderById',
     'method' => 'GET',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder/{id}',
     'pathParameters' => 
     array (
@@ -13154,6 +15561,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanFolder',
     'summary' => 'Получить группу техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders-by-id.yaml',
   ),
@@ -13161,6 +15570,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanFolderMetadata',
     'method' => 'GET',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder/metadata',
     'pathParameters' => 
     array (
@@ -13169,6 +15579,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Метаданные групп техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolder-metadata.yaml',
   ),
@@ -13176,6 +15588,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanFolders',
     'method' => 'GET',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder',
     'pathParameters' => 
     array (
@@ -13186,6 +15599,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanFolderList',
     'summary' => 'Получить список групп техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders.yaml',
   ),
@@ -13193,6 +15608,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanMaterialById',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/materials/{positionId}',
     'pathParameters' => 
     array (
@@ -13204,6 +15620,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanMaterial',
     'summary' => 'Получить материал Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-material-by-id.yaml',
   ),
@@ -13211,6 +15629,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanMaterials',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/materials',
     'pathParameters' => 
     array (
@@ -13223,6 +15642,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanMaterialList',
     'summary' => 'Получить материалы Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-materials.yaml',
   ),
@@ -13230,6 +15651,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanMetadata',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/metadata',
     'pathParameters' => 
     array (
@@ -13239,6 +15661,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Метаданные Складов',
     'source' => 'paths/dictionaries/processingplans/processingplan-metadata.yaml',
   ),
@@ -13246,6 +15670,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/metadata/attributes',
     'pathParameters' => 
     array (
@@ -13256,6 +15681,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля ProcessingPlan',
     'source' => 'paths/dictionaries/processingplans/processingplan-metadata-attribute.yaml',
   ),
@@ -13263,6 +15690,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -13272,6 +15700,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Отдельное доп. поле Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-metadata-attribute-by-id.yaml',
   ),
@@ -13279,6 +15709,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanProductById',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/products/{positionId}',
     'pathParameters' => 
     array (
@@ -13290,6 +15721,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanProduct',
     'summary' => 'Получить продукт Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-product-by-id.yaml',
   ),
@@ -13297,6 +15730,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanProducts',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/products',
     'pathParameters' => 
     array (
@@ -13309,6 +15743,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanProductList',
     'summary' => 'Получить продукты Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-products.yaml',
   ),
@@ -13316,6 +15752,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanStageById',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/stages/{positionId}',
     'pathParameters' => 
     array (
@@ -13327,6 +15764,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanStage',
     'summary' => 'Получить отдельный этап Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-stage-by-id.yaml',
   ),
@@ -13334,6 +15773,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlanStages',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/stages',
     'pathParameters' => 
     array (
@@ -13346,6 +15786,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanStageList',
     'summary' => 'Получить этапы Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-stages.yaml',
   ),
@@ -13353,6 +15795,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingPlans',
     'method' => 'GET',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan',
     'pathParameters' => 
     array (
@@ -13367,6 +15810,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingPlanList',
     'summary' => 'Получить список Техкарт',
     'source' => 'paths/dictionaries/processingplans/processingplans.yaml',
   ),
@@ -13374,6 +15819,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingProcessById',
     'method' => 'GET',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}',
     'pathParameters' => 
     array (
@@ -13384,6 +15830,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingProcess',
     'summary' => 'Получить Техпроцесс по ID',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-by-id.yaml',
   ),
@@ -13391,6 +15839,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingProcessPositionById',
     'method' => 'GET',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -13402,6 +15851,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingProcessPosition',
     'summary' => 'Получить позицию Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-position-by-id.yaml',
   ),
@@ -13409,6 +15860,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingProcessPositions',
     'method' => 'GET',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions',
     'pathParameters' => 
     array (
@@ -13421,6 +15873,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingProcessPositionList',
     'summary' => 'Получить позиции Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-positions.yaml',
   ),
@@ -13428,6 +15882,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingProcesses',
     'method' => 'GET',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess',
     'pathParameters' => 
     array (
@@ -13441,6 +15896,8 @@ final class OpenApiRouteCatalog
       4 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingProcessList',
     'summary' => 'Получить список Техпроцессов',
     'source' => 'paths/dictionaries/processingprocesses/processingprocesses.yaml',
   ),
@@ -13448,6 +15905,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingProductById',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/products/{positionId}',
     'pathParameters' => 
     array (
@@ -13459,6 +15917,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingProduct',
     'summary' => 'Получить продукт Processing',
     'source' => 'paths/documents/processings/processing-product-by-id.yaml',
   ),
@@ -13466,6 +15926,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingProducts',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/products',
     'pathParameters' => 
     array (
@@ -13478,6 +15939,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingProductList',
     'summary' => 'Получить продукты Processing',
     'source' => 'paths/documents/processings/processing-products.yaml',
   ),
@@ -13485,6 +15948,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingStageById',
     'method' => 'GET',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage/{id}',
     'pathParameters' => 
     array (
@@ -13495,6 +15959,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingStage',
     'summary' => 'Получить Этап производства по ID',
     'source' => 'paths/dictionaries/processingstages/processingstage-by-id.yaml',
   ),
@@ -13502,6 +15968,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingStages',
     'method' => 'GET',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage',
     'pathParameters' => 
     array (
@@ -13515,6 +15982,8 @@ final class OpenApiRouteCatalog
       4 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingStageList',
     'summary' => 'Получить список Этапов производства',
     'source' => 'paths/dictionaries/processingstages/processingstages.yaml',
   ),
@@ -13522,6 +15991,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessingTemplate',
     'method' => 'PUT',
+    'tag' => 'Processings',
     'path' => 'entity/processing/new',
     'pathParameters' => 
     array (
@@ -13530,6 +16000,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Processing',
     'summary' => 'Шаблон Processing',
     'source' => 'paths/documents/processings/processing-new.yaml',
   ),
@@ -13537,6 +16009,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProcessings',
     'method' => 'GET',
+    'tag' => 'Processings',
     'path' => 'entity/processing',
     'pathParameters' => 
     array (
@@ -13549,6 +16022,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProcessingList',
     'summary' => 'Получить список Processing',
     'source' => 'paths/documents/processings/processings.yaml',
   ),
@@ -13556,6 +16031,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductById',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}',
     'pathParameters' => 
     array (
@@ -13567,6 +16043,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Product',
     'summary' => 'Получить товар по ID',
     'source' => 'paths/dictionaries/products/product-by-id.yaml',
   ),
@@ -13574,6 +16052,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductFiles',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/files',
     'pathParameters' => 
     array (
@@ -13585,6 +16064,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы товара',
     'source' => 'paths/dictionaries/products/product-files.yaml',
   ),
@@ -13592,6 +16073,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductFolderById',
     'method' => 'GET',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder/{id}',
     'pathParameters' => 
     array (
@@ -13602,6 +16084,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProductFolder',
     'summary' => 'Получить группу товаров по ID',
     'source' => 'paths/dictionaries/productFolders/productFolders-by-id.yaml',
   ),
@@ -13609,6 +16093,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductFolders',
     'method' => 'GET',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder',
     'pathParameters' => 
     array (
@@ -13623,6 +16108,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProductFolderList',
     'summary' => 'Получить список групп товаров',
     'source' => 'paths/dictionaries/productFolders/productFolders.yaml',
   ),
@@ -13630,6 +16117,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductImages',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/images',
     'pathParameters' => 
     array (
@@ -13642,6 +16130,8 @@ final class OpenApiRouteCatalog
       2 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить изображения товара',
     'source' => 'paths/dictionaries/products/product-images.yaml',
   ),
@@ -13649,6 +16139,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductStoreBalanceById',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/storebalances/{storeBalanceId}',
     'pathParameters' => 
     array (
@@ -13659,6 +16150,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreBalance',
     'summary' => 'Получить НСО товара по складу',
     'source' => 'paths/dictionaries/products/product-storebalance-by-id.yaml',
   ),
@@ -13666,6 +16159,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductStoreBalances',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/storebalances',
     'pathParameters' => 
     array (
@@ -13677,6 +16171,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreBalanceList',
     'summary' => 'Получить НСО товара по складам',
     'source' => 'paths/dictionaries/products/product-storebalances.yaml',
   ),
@@ -13684,6 +16180,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProductionTaskMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'ProductionTasks',
     'path' => 'entity/productiontask/metadata/attributes',
     'pathParameters' => 
     array (
@@ -13694,6 +16191,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля ProductionTask',
     'source' => 'paths/documents/productiontasks/productiontask-metadata-attribute.yaml',
   ),
@@ -13701,6 +16200,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProducts',
     'method' => 'GET',
+    'tag' => 'Products',
     'path' => 'entity/product',
     'pathParameters' => 
     array (
@@ -13716,6 +16216,8 @@ final class OpenApiRouteCatalog
       6 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProductList',
     'summary' => 'Получить список товаров',
     'source' => 'paths/dictionaries/products/products.yaml',
   ),
@@ -13723,6 +16225,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProjectById',
     'method' => 'GET',
+    'tag' => 'Projects',
     'path' => 'entity/project/{id}',
     'pathParameters' => 
     array (
@@ -13733,6 +16236,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Project',
     'summary' => 'Получить проект по ID',
     'source' => 'paths/dictionaries/projects/project-by-id.yaml',
   ),
@@ -13740,6 +16245,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProjectMetadata',
     'method' => 'GET',
+    'tag' => 'Projects',
     'path' => 'entity/project/metadata',
     'pathParameters' => 
     array (
@@ -13748,6 +16254,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Metadata',
     'summary' => 'Получить метаданные проектов',
     'source' => 'paths/dictionaries/projects/project-metadata.yaml',
   ),
@@ -13755,6 +16263,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProjectMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Projects',
     'path' => 'entity/project/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -13764,6 +16273,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Получить доп. поле проекта по ID',
     'source' => 'paths/dictionaries/projects/project-metadata-attribute-by-id.yaml',
   ),
@@ -13771,6 +16282,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProjectMetadataAttributes',
     'method' => 'GET',
+    'tag' => 'Projects',
     'path' => 'entity/project/metadata/attributes',
     'pathParameters' => 
     array (
@@ -13779,6 +16291,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Получить доп. поля проектов',
     'source' => 'paths/dictionaries/projects/project-metadata-attribute.yaml',
   ),
@@ -13786,6 +16300,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getProjects',
     'method' => 'GET',
+    'tag' => 'Projects',
     'path' => 'entity/project',
     'pathParameters' => 
     array (
@@ -13800,6 +16315,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ProjectList',
     'summary' => 'Получить список проектов',
     'source' => 'paths/dictionaries/projects/projects.yaml',
   ),
@@ -13807,6 +16324,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderById',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}',
     'pathParameters' => 
     array (
@@ -13818,6 +16336,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseOrder',
     'summary' => 'Получить PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-by-id.yaml',
   ),
@@ -13825,6 +16345,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderList',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder',
     'pathParameters' => 
     array (
@@ -13838,6 +16359,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseOrderList',
     'summary' => 'Получить список PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorders.yaml',
   ),
@@ -13845,6 +16368,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderMetadata',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata',
     'pathParameters' => 
     array (
@@ -13853,6 +16377,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata.yaml',
   ),
@@ -13860,6 +16386,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/attributes',
     'pathParameters' => 
     array (
@@ -13870,6 +16397,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-attribute.yaml',
   ),
@@ -13877,6 +16406,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -13886,6 +16416,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-attribute-by-id.yaml',
   ),
@@ -13893,6 +16425,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderMetadataStateById',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -13902,6 +16435,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-state-by-id.yaml',
   ),
@@ -13909,6 +16444,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderNoteById',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -13919,6 +16455,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EventNote',
     'summary' => 'Получить Событие Заказа поставщику по ID',
     'source' => 'paths/documents/purchaseorders/purchaseorder-note-by-id.yaml',
   ),
@@ -13926,6 +16464,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderNotes',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/notes',
     'pathParameters' => 
     array (
@@ -13938,6 +16477,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EventNoteList',
     'summary' => 'Получить список Событий Заказа поставщику',
     'source' => 'paths/documents/purchaseorders/purchaseorder-notes.yaml',
   ),
@@ -13945,6 +16486,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderPositionById',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -13957,6 +16499,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseOrderPosition',
     'summary' => 'Получить позицию PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-position-by-id.yaml',
   ),
@@ -13964,6 +16508,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderPositions',
     'method' => 'GET',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions',
     'pathParameters' => 
     array (
@@ -13977,6 +16522,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseOrderPositionList',
     'summary' => 'Получить позиции PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-positions.yaml',
   ),
@@ -13984,6 +16531,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseOrderTemplate',
     'method' => 'PUT',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/new',
     'pathParameters' => 
     array (
@@ -13992,6 +16540,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseOrder',
     'summary' => 'Шаблон PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-new.yaml',
   ),
@@ -13999,6 +16549,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnById',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}',
     'pathParameters' => 
     array (
@@ -14010,6 +16561,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseReturn',
     'summary' => 'Получить Возврат поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-by-id.yaml',
   ),
@@ -14017,6 +16570,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnFiles',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/files',
     'pathParameters' => 
     array (
@@ -14028,6 +16582,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-files.yaml',
   ),
@@ -14035,6 +16591,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnList',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn',
     'pathParameters' => 
     array (
@@ -14048,6 +16605,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseReturnList',
     'summary' => 'Получить список Возвратов поставщикам',
     'source' => 'paths/documents/purchasereturns/purchasereturns.yaml',
   ),
@@ -14055,6 +16614,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnMetadata',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata',
     'pathParameters' => 
     array (
@@ -14064,6 +16624,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Возвратов поставщикам',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata.yaml',
   ),
@@ -14071,6 +16633,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -14081,6 +16644,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-attribute.yaml',
   ),
@@ -14088,6 +16653,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -14097,6 +16663,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-attribute-by-id.yaml',
   ),
@@ -14104,6 +16672,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnMetadataStateById',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -14113,6 +16682,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-state-by-id.yaml',
   ),
@@ -14120,6 +16691,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnPositionById',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -14132,6 +16704,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseReturnPosition',
     'summary' => 'Получить позицию Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-position-by-id.yaml',
   ),
@@ -14139,6 +16713,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnPositions',
     'method' => 'GET',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -14152,6 +16727,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseReturnPositionList',
     'summary' => 'Получить позиции Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-positions.yaml',
   ),
@@ -14159,6 +16736,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getPurchaseReturnTemplate',
     'method' => 'PUT',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/new',
     'pathParameters' => 
     array (
@@ -14167,6 +16745,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'PurchaseReturn',
     'summary' => 'Шаблон Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-new.yaml',
   ),
@@ -14174,6 +16754,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRegionById',
     'method' => 'GET',
+    'tag' => 'Regions',
     'path' => 'entity/region/{id}',
     'pathParameters' => 
     array (
@@ -14184,6 +16765,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Region',
     'summary' => 'Получить регион по ID',
     'source' => 'paths/dictionaries/regions/region-by-id.yaml',
   ),
@@ -14191,6 +16774,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRegions',
     'method' => 'GET',
+    'tag' => 'Regions',
     'path' => 'entity/region',
     'pathParameters' => 
     array (
@@ -14205,6 +16789,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RegionList',
     'summary' => 'Получить список регионов',
     'source' => 'paths/dictionaries/regions/regions.yaml',
   ),
@@ -14212,6 +16798,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandById',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}',
     'pathParameters' => 
     array (
@@ -14223,6 +16810,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDemand',
     'summary' => 'Получить Розничную продажу',
     'source' => 'paths/documents/retaildemands/retaildemand-by-id.yaml',
   ),
@@ -14230,6 +16819,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandList',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand',
     'pathParameters' => 
     array (
@@ -14243,6 +16833,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDemandList',
     'summary' => 'Получить список Розничных продаж',
     'source' => 'paths/documents/retaildemands/retaildemands.yaml',
   ),
@@ -14250,6 +16842,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandMetadata',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata',
     'pathParameters' => 
     array (
@@ -14258,6 +16851,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Розничных продаж',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata.yaml',
   ),
@@ -14265,6 +16860,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/attributes',
     'pathParameters' => 
     array (
@@ -14275,6 +16871,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-attribute.yaml',
   ),
@@ -14282,6 +16880,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -14291,6 +16890,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-attribute-by-id.yaml',
   ),
@@ -14298,6 +16899,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandMetadataStateById',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -14307,6 +16909,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-state-by-id.yaml',
   ),
@@ -14314,6 +16918,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandPositionById',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -14326,6 +16931,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDemandPosition',
     'summary' => 'Получить позицию Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-position-by-id.yaml',
   ),
@@ -14333,6 +16940,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandPositions',
     'method' => 'GET',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions',
     'pathParameters' => 
     array (
@@ -14346,6 +16954,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDemandPositionList',
     'summary' => 'Получить позиции Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-positions.yaml',
   ),
@@ -14353,6 +16963,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDemandTemplate',
     'method' => 'PUT',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/new',
     'pathParameters' => 
     array (
@@ -14361,6 +16972,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDemand',
     'summary' => 'Шаблон Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-new.yaml',
   ),
@@ -14368,6 +16981,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInById',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/{id}',
     'pathParameters' => 
     array (
@@ -14378,6 +16992,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDrawerCashIn',
     'summary' => 'Получить Внесение денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-by-id.yaml',
   ),
@@ -14385,6 +17001,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInFiles',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/{id}/files',
     'pathParameters' => 
     array (
@@ -14396,6 +17013,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы внесения денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-files.yaml',
   ),
@@ -14403,6 +17022,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInList',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin',
     'pathParameters' => 
     array (
@@ -14415,6 +17035,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDrawerCashInList',
     'summary' => 'Получить список Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashins.yaml',
   ),
@@ -14422,6 +17044,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInMetadata',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata',
     'pathParameters' => 
     array (
@@ -14431,6 +17054,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata.yaml',
   ),
@@ -14438,6 +17063,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/attributes',
     'pathParameters' => 
     array (
@@ -14448,6 +17074,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-attribute.yaml',
   ),
@@ -14455,6 +17083,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -14464,6 +17093,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-attribute-by-id.yaml',
   ),
@@ -14471,6 +17102,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInMetadataStateById',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -14480,6 +17112,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-state-by-id.yaml',
   ),
@@ -14487,6 +17121,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashInTemplate',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/new',
     'pathParameters' => 
     array (
@@ -14495,6 +17130,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDrawerCashIn',
     'summary' => 'Шаблон Внесения денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-new.yaml',
   ),
@@ -14502,6 +17139,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutById',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}',
     'pathParameters' => 
     array (
@@ -14512,6 +17150,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDrawerCashOut',
     'summary' => 'Получить Выплату денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-by-id.yaml',
   ),
@@ -14519,6 +17159,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutFile',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}/files/{fileId}',
     'pathParameters' => 
     array (
@@ -14529,6 +17170,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'File',
     'summary' => 'Получить файл выплаты денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-file-by-id.yaml',
   ),
@@ -14536,6 +17179,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutFiles',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}/files',
     'pathParameters' => 
     array (
@@ -14547,6 +17191,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы выплаты денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-files.yaml',
   ),
@@ -14554,6 +17200,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutList',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout',
     'pathParameters' => 
     array (
@@ -14566,6 +17213,8 @@ final class OpenApiRouteCatalog
       3 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDrawerCashOutList',
     'summary' => 'Получить список Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashouts.yaml',
   ),
@@ -14573,6 +17222,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutMetadata',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata',
     'pathParameters' => 
     array (
@@ -14582,6 +17232,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata.yaml',
   ),
@@ -14589,6 +17241,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/attributes',
     'pathParameters' => 
     array (
@@ -14599,6 +17252,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-attribute.yaml',
   ),
@@ -14606,6 +17261,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -14615,6 +17271,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-attribute-by-id.yaml',
   ),
@@ -14622,6 +17280,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutMetadataStateById',
     'method' => 'GET',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -14631,6 +17290,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-state-by-id.yaml',
   ),
@@ -14638,6 +17299,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailDrawerCashOutTemplate',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/new',
     'pathParameters' => 
     array (
@@ -14646,6 +17308,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailDrawerCashOut',
     'summary' => 'Шаблон Выплаты денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-new.yaml',
   ),
@@ -14653,6 +17317,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnById',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}',
     'pathParameters' => 
     array (
@@ -14664,6 +17329,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailSalesReturn',
     'summary' => 'Получить Розничный возврат',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-by-id.yaml',
   ),
@@ -14671,6 +17338,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnMetadata',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata',
     'pathParameters' => 
     array (
@@ -14679,6 +17347,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Розничных возвратов',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata.yaml',
   ),
@@ -14686,6 +17356,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -14696,6 +17367,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-attribute.yaml',
   ),
@@ -14703,6 +17376,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -14712,6 +17386,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-attribute-by-id.yaml',
   ),
@@ -14719,6 +17395,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnMetadataStateById',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -14728,6 +17405,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-state-by-id.yaml',
   ),
@@ -14735,6 +17414,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnPositionById',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -14747,6 +17427,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailSalesReturnPosition',
     'summary' => 'Получить позицию Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-position-by-id.yaml',
   ),
@@ -14754,6 +17436,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnPositions',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -14767,6 +17450,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailSalesReturnPositionList',
     'summary' => 'Получить позиции Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-positions.yaml',
   ),
@@ -14774,6 +17459,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturnTemplate',
     'method' => 'PUT',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/new',
     'pathParameters' => 
     array (
@@ -14782,6 +17468,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailSalesReturn',
     'summary' => 'Шаблон Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-new.yaml',
   ),
@@ -14789,6 +17477,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailSalesReturns',
     'method' => 'GET',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn',
     'pathParameters' => 
     array (
@@ -14802,6 +17491,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailSalesReturnList',
     'summary' => 'Получить список Розничных возвратов',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturns.yaml',
   ),
@@ -14809,6 +17500,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailShiftById',
     'method' => 'GET',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/{id}',
     'pathParameters' => 
     array (
@@ -14819,6 +17511,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailShift',
     'summary' => 'Получить Розничную смену',
     'source' => 'paths/documents/retailshifts/retailshift-by-id.yaml',
   ),
@@ -14826,6 +17520,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailShiftMetadata',
     'method' => 'GET',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/metadata',
     'pathParameters' => 
     array (
@@ -14834,6 +17529,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Розничных смен',
     'source' => 'paths/documents/retailshifts/retailshift-metadata.yaml',
   ),
@@ -14841,6 +17538,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailShiftMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/metadata/attributes',
     'pathParameters' => 
     array (
@@ -14851,6 +17549,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Розничной смены',
     'source' => 'paths/documents/retailshifts/retailshift-metadata-attribute.yaml',
   ),
@@ -14858,6 +17558,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailShiftMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -14867,6 +17568,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Розничной смены',
     'source' => 'paths/documents/retailshifts/retailshift-metadata-attribute-by-id.yaml',
   ),
@@ -14874,6 +17577,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailShifts',
     'method' => 'GET',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift',
     'pathParameters' => 
     array (
@@ -14885,6 +17589,8 @@ final class OpenApiRouteCatalog
       2 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailShiftList',
     'summary' => 'Получить список Розничных смен',
     'source' => 'paths/documents/retailshifts/retailshifts.yaml',
   ),
@@ -14892,6 +17598,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailStoreById',
     'method' => 'GET',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/{id}',
     'pathParameters' => 
     array (
@@ -14902,6 +17609,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailStore',
     'summary' => 'Получить точку продаж',
     'source' => 'paths/dictionaries/retailstores/retailstore-by-id.yaml',
   ),
@@ -14909,6 +17618,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRetailStores',
     'method' => 'GET',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore',
     'pathParameters' => 
     array (
@@ -14923,6 +17633,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'RetailStoreList',
     'summary' => 'Получить точки продаж',
     'source' => 'paths/dictionaries/retailstores/retailstores.yaml',
   ),
@@ -14930,6 +17642,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRoleAdmin',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/role/admin',
     'pathParameters' => 
     array (
@@ -14938,6 +17651,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeRole',
     'summary' => 'Получить роль администратора',
     'source' => 'paths/dictionaries/employees/role-admin.yaml',
   ),
@@ -14945,6 +17660,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRoleCashier',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/role/cashier',
     'pathParameters' => 
     array (
@@ -14953,6 +17669,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeRole',
     'summary' => 'Получить роль кассира',
     'source' => 'paths/dictionaries/employees/role-cashier.yaml',
   ),
@@ -14960,6 +17678,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRoleIndividual',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/role/individual',
     'pathParameters' => 
     array (
@@ -14968,6 +17687,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeRole',
     'summary' => 'Получить индивидуальную роль',
     'source' => 'paths/dictionaries/employees/role-individual.yaml',
   ),
@@ -14975,6 +17696,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRoleOwner',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/role/owner',
     'pathParameters' => 
     array (
@@ -14983,6 +17705,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeRole',
     'summary' => 'Получить роль владельца аккаунта',
     'source' => 'paths/dictionaries/employees/role-owner.yaml',
   ),
@@ -14990,6 +17714,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getRoleWorker',
     'method' => 'GET',
+    'tag' => 'Employees',
     'path' => 'entity/role/worker',
     'pathParameters' => 
     array (
@@ -14998,6 +17723,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'EmployeeRole',
     'summary' => 'Получить роль сотрудника производства',
     'source' => 'paths/dictionaries/employees/role-worker.yaml',
   ),
@@ -15005,6 +17732,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalePlatformById',
     'method' => 'GET',
+    'tag' => 'SalePlatforms',
     'path' => 'entity/saleplatform/{id}',
     'pathParameters' => 
     array (
@@ -15014,6 +17742,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalePlatform',
     'summary' => 'Получить Площадку для продаж по ID',
     'source' => 'paths/dictionaries/saleplatforms/saleplatform-by-id.yaml',
   ),
@@ -15021,6 +17751,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalePlatforms',
     'method' => 'GET',
+    'tag' => 'SalePlatforms',
     'path' => 'entity/saleplatform',
     'pathParameters' => 
     array (
@@ -15033,6 +17764,8 @@ final class OpenApiRouteCatalog
       3 => 'filter',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalePlatformList',
     'summary' => 'Получить список площадок для продаж',
     'source' => 'paths/dictionaries/saleplatforms/saleplatforms.yaml',
   ),
@@ -15040,6 +17773,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesChannelById',
     'method' => 'GET',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel/{id}',
     'pathParameters' => 
     array (
@@ -15050,6 +17784,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesChannel',
     'summary' => 'Получить Канал продаж по ID',
     'source' => 'paths/dictionaries/saleschannels/saleschannel-by-id.yaml',
   ),
@@ -15057,6 +17793,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesChannels',
     'method' => 'GET',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel',
     'pathParameters' => 
     array (
@@ -15071,6 +17808,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesChannelList',
     'summary' => 'Получить Каналы продаж',
     'source' => 'paths/dictionaries/saleschannels/saleschannels.yaml',
   ),
@@ -15078,6 +17817,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnById',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}',
     'pathParameters' => 
     array (
@@ -15089,6 +17829,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesReturn',
     'summary' => 'Получить Возврат покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-by-id.yaml',
   ),
@@ -15096,6 +17838,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnList',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn',
     'pathParameters' => 
     array (
@@ -15109,6 +17852,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesReturnList',
     'summary' => 'Получить список Возвратов покупателей',
     'source' => 'paths/documents/salesreturns/salesreturns.yaml',
   ),
@@ -15116,6 +17861,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnMetadata',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata',
     'pathParameters' => 
     array (
@@ -15124,6 +17870,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Возвратов покупателей',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata.yaml',
   ),
@@ -15131,6 +17879,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/attributes',
     'pathParameters' => 
     array (
@@ -15141,6 +17890,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-attribute.yaml',
   ),
@@ -15148,6 +17899,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -15157,6 +17909,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-attribute-by-id.yaml',
   ),
@@ -15164,6 +17918,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnMetadataStateById',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -15173,6 +17928,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-state-by-id.yaml',
   ),
@@ -15180,6 +17937,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnPositionById',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -15192,6 +17950,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesReturnPosition',
     'summary' => 'Получить позицию Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-position-by-id.yaml',
   ),
@@ -15199,6 +17959,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnPositions',
     'method' => 'GET',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions',
     'pathParameters' => 
     array (
@@ -15212,6 +17973,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesReturnPositionList',
     'summary' => 'Получить позиции Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-positions.yaml',
   ),
@@ -15219,6 +17982,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSalesReturnTemplate',
     'method' => 'PUT',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/new',
     'pathParameters' => 
     array (
@@ -15227,6 +17991,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SalesReturn',
     'summary' => 'Шаблон Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-new.yaml',
   ),
@@ -15234,6 +18000,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getServiceById',
     'method' => 'GET',
+    'tag' => 'Services',
     'path' => 'entity/service/{id}',
     'pathParameters' => 
     array (
@@ -15244,6 +18011,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Service',
     'summary' => 'Получить услугу по ID',
     'source' => 'paths/dictionaries/services/service-by-id.yaml',
   ),
@@ -15251,6 +18020,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getServiceFiles',
     'method' => 'GET',
+    'tag' => 'Services',
     'path' => 'entity/service/{id}/files',
     'pathParameters' => 
     array (
@@ -15262,6 +18032,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы услуги',
     'source' => 'paths/dictionaries/services/service-files.yaml',
   ),
@@ -15269,6 +18041,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getServices',
     'method' => 'GET',
+    'tag' => 'Services',
     'path' => 'entity/service',
     'pathParameters' => 
     array (
@@ -15283,6 +18056,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ServiceList',
     'summary' => 'Получить список товаров',
     'source' => 'paths/dictionaries/services/services.yaml',
   ),
@@ -15290,6 +18065,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSpecialPriceDiscountById',
     'method' => 'GET',
+    'tag' => 'Discounts',
     'path' => 'entity/specialpricediscount/{id}',
     'pathParameters' => 
     array (
@@ -15299,6 +18075,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SpecialPriceDiscount',
     'summary' => 'Получить специальную цену по ID',
     'source' => 'paths/dictionaries/discounts/specialpricediscount-by-id.yaml',
   ),
@@ -15306,6 +18084,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreById',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/{id}',
     'pathParameters' => 
     array (
@@ -15316,6 +18095,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Store',
     'summary' => 'Получить Склад',
     'source' => 'paths/dictionaries/stores/store-by-id.yaml',
   ),
@@ -15323,6 +18104,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreMetadata',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/metadata',
     'pathParameters' => 
     array (
@@ -15332,6 +18114,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreMetadata',
     'summary' => 'Метаданные Складов',
     'source' => 'paths/dictionaries/stores/store-metadata.yaml',
   ),
@@ -15339,6 +18123,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/metadata/attributes',
     'pathParameters' => 
     array (
@@ -15349,6 +18134,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Store',
     'source' => 'paths/dictionaries/stores/store-metadata-attribute.yaml',
   ),
@@ -15356,6 +18143,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -15365,6 +18153,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Отдельное доп. поле Склада',
     'source' => 'paths/dictionaries/stores/store-metadata-attribute-by-id.yaml',
   ),
@@ -15372,6 +18162,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreSlotById',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/slots/{id}',
     'pathParameters' => 
     array (
@@ -15382,6 +18173,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreSlot',
     'summary' => 'Получить ячейку склада',
     'source' => 'paths/dictionaries/stores/store-slot-by-id.yaml',
   ),
@@ -15389,6 +18182,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreSlots',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/slots',
     'pathParameters' => 
     array (
@@ -15398,6 +18192,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreSlotList',
     'summary' => 'Получить ячейки склада',
     'source' => 'paths/dictionaries/stores/store-slots.yaml',
   ),
@@ -15405,6 +18201,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreZoneById',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/zones/{id}',
     'pathParameters' => 
     array (
@@ -15415,6 +18212,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreZone',
     'summary' => 'Получить зону склада',
     'source' => 'paths/dictionaries/stores/store-zone-by-id.yaml',
   ),
@@ -15422,6 +18221,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStoreZones',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/zones',
     'pathParameters' => 
     array (
@@ -15431,6 +18231,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreZoneList',
     'summary' => 'Получить зоны склада',
     'source' => 'paths/dictionaries/stores/store-zones.yaml',
   ),
@@ -15438,6 +18240,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getStores',
     'method' => 'GET',
+    'tag' => 'Stores',
     'path' => 'entity/store',
     'pathParameters' => 
     array (
@@ -15452,6 +18255,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'StoreList',
     'summary' => 'Получить Склады',
     'source' => 'paths/dictionaries/stores/stores.yaml',
   ),
@@ -15459,6 +18264,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSubscription',
     'method' => 'GET',
+    'tag' => 'Subscriptions',
     'path' => 'accountSettings/subscription',
     'pathParameters' => 
     array (
@@ -15467,6 +18273,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Subscription',
     'summary' => 'Получить Подписку компании',
     'source' => 'paths/dictionaries/companysettings/companysubscription.yaml',
   ),
@@ -15474,6 +18282,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyById',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}',
     'pathParameters' => 
     array (
@@ -15485,6 +18294,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Supply',
     'summary' => 'Получить Приемку',
     'source' => 'paths/documents/supplies/supply-by-id.yaml',
   ),
@@ -15492,6 +18303,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyFiles',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/files',
     'pathParameters' => 
     array (
@@ -15503,6 +18315,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'MetaList',
     'summary' => 'Получить файлы Приемки',
     'source' => 'paths/documents/supplies/supply-files.yaml',
   ),
@@ -15510,6 +18324,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyList',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply',
     'pathParameters' => 
     array (
@@ -15523,6 +18338,8 @@ final class OpenApiRouteCatalog
       4 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SupplyList',
     'summary' => 'Получить список Приемок',
     'source' => 'paths/documents/supplies/supplies.yaml',
   ),
@@ -15530,6 +18347,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyMetadata',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata',
     'pathParameters' => 
     array (
@@ -15539,6 +18357,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Метаданные Приемок',
     'source' => 'paths/documents/supplies/supply-metadata.yaml',
   ),
@@ -15546,6 +18366,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyMetadataAttribute',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/attributes',
     'pathParameters' => 
     array (
@@ -15556,6 +18377,8 @@ final class OpenApiRouteCatalog
       1 => 'limit',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfoList',
     'summary' => 'Доп. поля Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-attribute.yaml',
   ),
@@ -15563,6 +18386,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyMetadataAttributeById',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -15572,6 +18396,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Отдельное доп. поле Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-attribute-by-id.yaml',
   ),
@@ -15579,6 +18405,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyMetadataStateById',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -15588,6 +18415,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Отдельный статус Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-state-by-id.yaml',
   ),
@@ -15595,6 +18424,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyPositionById',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -15607,6 +18437,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SupplyPosition',
     'summary' => 'Получить позицию Приемки',
     'source' => 'paths/documents/supplies/supply-position-by-id.yaml',
   ),
@@ -15614,6 +18446,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyPositions',
     'method' => 'GET',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions',
     'pathParameters' => 
     array (
@@ -15627,6 +18460,8 @@ final class OpenApiRouteCatalog
       3 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'SupplyPositionList',
     'summary' => 'Получить позиции Приемки',
     'source' => 'paths/documents/supplies/supply-positions.yaml',
   ),
@@ -15634,6 +18469,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getSupplyTemplate',
     'method' => 'PUT',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/new',
     'pathParameters' => 
     array (
@@ -15642,6 +18478,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Supply',
     'summary' => 'Шаблон Приемки',
     'source' => 'paths/documents/supplies/supply-new.yaml',
   ),
@@ -15649,6 +18487,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTaskById',
     'method' => 'GET',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}',
     'pathParameters' => 
     array (
@@ -15659,6 +18498,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Task',
     'summary' => 'Получить задачу по ID',
     'source' => 'paths/dictionaries/tasks/task-by-id.yaml',
   ),
@@ -15666,6 +18507,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTaskMetadata',
     'method' => 'GET',
+    'tag' => 'Tasks',
     'path' => 'entity/task/metadata',
     'pathParameters' => 
     array (
@@ -15674,6 +18516,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'DocumentMetadata',
     'summary' => 'Получить метаданные задач',
     'source' => 'paths/dictionaries/tasks/task-metadata.yaml',
   ),
@@ -15681,6 +18525,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTaskNoteById',
     'method' => 'GET',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -15691,6 +18536,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'TaskNote',
     'summary' => 'Получить комментарий к Задаче по ID',
     'source' => 'paths/dictionaries/tasks/task-note-by-id.yaml',
   ),
@@ -15698,6 +18545,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTaskNotes',
     'method' => 'GET',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes',
     'pathParameters' => 
     array (
@@ -15709,6 +18557,8 @@ final class OpenApiRouteCatalog
       1 => 'offset',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'TaskNoteList',
     'summary' => 'Получить комментарии Задачи',
     'source' => 'paths/dictionaries/tasks/task-notes.yaml',
   ),
@@ -15716,6 +18566,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTasks',
     'method' => 'GET',
+    'tag' => 'Tasks',
     'path' => 'entity/task',
     'pathParameters' => 
     array (
@@ -15729,6 +18580,8 @@ final class OpenApiRouteCatalog
       4 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'TaskList',
     'summary' => 'Получить список задач',
     'source' => 'paths/dictionaries/tasks/tasks.yaml',
   ),
@@ -15736,6 +18589,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTaxRateById',
     'method' => 'GET',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate/{id}',
     'pathParameters' => 
     array (
@@ -15746,6 +18600,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'TaxRate',
     'summary' => 'Получить ставку НДС по ID',
     'source' => 'paths/dictionaries/taxrates/taxrate-by-id.yaml',
   ),
@@ -15753,6 +18609,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getTaxRates',
     'method' => 'GET',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate',
     'pathParameters' => 
     array (
@@ -15767,6 +18624,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'TaxRateList',
     'summary' => 'Получить список ставок НДС',
     'source' => 'paths/dictionaries/taxrates/taxrates.yaml',
   ),
@@ -15774,6 +18633,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getThingById',
     'method' => 'GET',
+    'tag' => 'Things',
     'path' => 'entity/thing/{id}',
     'pathParameters' => 
     array (
@@ -15783,6 +18643,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Thing',
     'summary' => 'Получить Серийный номер',
     'source' => 'paths/dictionaries/things/thing-by-id.yaml',
   ),
@@ -15790,6 +18652,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getThings',
     'method' => 'GET',
+    'tag' => 'Things',
     'path' => 'entity/thing',
     'pathParameters' => 
     array (
@@ -15803,6 +18666,8 @@ final class OpenApiRouteCatalog
       4 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'ThingList',
     'summary' => 'Получить Серийные номера',
     'source' => 'paths/dictionaries/things/things.yaml',
   ),
@@ -15810,6 +18675,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getUomById',
     'method' => 'GET',
+    'tag' => 'Uoms',
     'path' => 'entity/uom/{id}',
     'pathParameters' => 
     array (
@@ -15820,6 +18686,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Uom',
     'summary' => 'Получить единицу измерения по ID',
     'source' => 'paths/dictionaries/uoms/uom-by-id.yaml',
   ),
@@ -15827,6 +18695,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getUoms',
     'method' => 'GET',
+    'tag' => 'Uoms',
     'path' => 'entity/uom',
     'pathParameters' => 
     array (
@@ -15841,6 +18710,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'UomList',
     'summary' => 'Получить список единиц измерения',
     'source' => 'paths/dictionaries/uoms/uoms.yaml',
   ),
@@ -15848,6 +18719,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getUserSettings',
     'method' => 'GET',
+    'tag' => 'UserSettings',
     'path' => 'context/usersettings',
     'pathParameters' => 
     array (
@@ -15856,6 +18728,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'UserSettings',
     'summary' => 'Получить настройки пользователя',
     'source' => 'paths/dictionaries/usersettings/usersettings.yaml',
   ),
@@ -15863,6 +18737,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getVariantById',
     'method' => 'GET',
+    'tag' => 'Variants',
     'path' => 'entity/variant/{id}',
     'pathParameters' => 
     array (
@@ -15874,6 +18749,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Variant',
     'summary' => 'Получить Модификацию',
     'source' => 'paths/dictionaries/variants/variant-by-id.yaml',
   ),
@@ -15881,6 +18758,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getVariantCharacteristicById',
     'method' => 'GET',
+    'tag' => 'VariantCharacteristics',
     'path' => 'entity/variant/metadata/characteristics/{id}',
     'pathParameters' => 
     array (
@@ -15890,6 +18768,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'VariantCharacteristic',
     'summary' => 'Получить Характеристику модификаций',
     'source' => 'paths/dictionaries/variants/variantcharacteristics-by-id.yaml',
   ),
@@ -15897,6 +18777,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getVariantCharacteristics',
     'method' => 'GET',
+    'tag' => 'VariantCharacteristics',
     'path' => 'entity/variant/metadata/characteristics',
     'pathParameters' => 
     array (
@@ -15905,6 +18786,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Meta',
     'summary' => 'Получить список Характеристики модификаций',
     'source' => 'paths/dictionaries/variants/variantcharacteristics.yaml',
   ),
@@ -15912,6 +18795,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getVariantMetadata',
     'method' => 'GET',
+    'tag' => 'Variants',
     'path' => 'entity/variant/metadata',
     'pathParameters' => 
     array (
@@ -15920,6 +18804,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'VariantMetadata',
     'summary' => 'Метаданные Модификаций',
     'source' => 'paths/dictionaries/variants/variants-metadata.yaml',
   ),
@@ -15927,6 +18813,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getVariants',
     'method' => 'GET',
+    'tag' => 'Variants',
     'path' => 'entity/variant',
     'pathParameters' => 
     array (
@@ -15942,6 +18829,8 @@ final class OpenApiRouteCatalog
       6 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'VariantList',
     'summary' => 'Получить список Модификаций',
     'source' => 'paths/dictionaries/variants/variants.yaml',
   ),
@@ -15949,6 +18838,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getWebhookById',
     'method' => 'GET',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook/{id}',
     'pathParameters' => 
     array (
@@ -15959,6 +18849,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'Webhook',
     'summary' => 'Получить вебхук по ID',
     'source' => 'paths/dictionaries/webhooks/webhook-by-id.yaml',
   ),
@@ -15966,6 +18858,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getWebhookStockById',
     'method' => 'GET',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock/{id}',
     'pathParameters' => 
     array (
@@ -15976,6 +18869,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'WebhookStock',
     'summary' => 'Получить вебхук на изменение остатков по ID',
     'source' => 'paths/dictionaries/webhookstocks/webhookstock-by-id.yaml',
   ),
@@ -15983,6 +18878,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getWebhookStocks',
     'method' => 'GET',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock',
     'pathParameters' => 
     array (
@@ -15997,6 +18893,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'WebhookStockList',
     'summary' => 'Получить список вебхуков на изменение остатков',
     'source' => 'paths/dictionaries/webhookstocks/webhookstocks.yaml',
   ),
@@ -16004,6 +18902,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'getWebhooks',
     'method' => 'GET',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook',
     'pathParameters' => 
     array (
@@ -16018,6 +18917,8 @@ final class OpenApiRouteCatalog
       5 => 'order',
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'WebhookList',
     'summary' => 'Получить список вебхуков',
     'source' => 'paths/dictionaries/webhooks/webhooks.yaml',
   ),
@@ -16025,6 +18926,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'printLabels',
     'method' => 'POST',
+    'tag' => 'Labels',
     'path' => 'entity/{type}/{id}/export',
     'pathParameters' => 
     array (
@@ -16035,6 +18937,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'LabelPrintRequest',
+    'responseSchema' => NULL,
     'summary' => 'Запрос на печать этикеток и ценников',
     'source' => 'paths/dictionaries/labels/labels-print.yaml',
   ),
@@ -16042,6 +18946,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'recalculateInventoryCalculatedQuantity',
     'method' => 'PUT',
+    'tag' => 'Inventories',
     'path' => 'rpc/inventory/{id}/recalcCalculatedQuantity',
     'pathParameters' => 
     array (
@@ -16051,6 +18956,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Пересчитать расчетный остаток в Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-recalc-calculated-quantity.yaml',
   ),
@@ -16058,6 +18965,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'resetEmployeePassword',
     'method' => 'PUT',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}/access/resetpassword',
     'pathParameters' => 
     array (
@@ -16067,6 +18975,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => NULL,
     'summary' => 'Сбросить пароль сотрудника',
     'source' => 'paths/dictionaries/employees/employee-access-resetpassword.yaml',
   ),
@@ -16074,6 +18984,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateAccumulationDiscount',
     'method' => 'PUT',
+    'tag' => 'Discounts',
     'path' => 'entity/accumulationdiscount/{id}',
     'pathParameters' => 
     array (
@@ -16083,6 +18994,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AccumulationDiscount',
+    'responseSchema' => 'AccumulationDiscount',
     'summary' => 'Изменить накопительную скидку',
     'source' => 'paths/dictionaries/discounts/accumulationdiscount-by-id.yaml',
   ),
@@ -16090,6 +19003,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateAssortmentSettings',
     'method' => 'PUT',
+    'tag' => 'Assortment',
     'path' => 'entity/assortment/settings',
     'pathParameters' => 
     array (
@@ -16098,6 +19012,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AssortmentSettings',
+    'responseSchema' => 'AssortmentSettings',
     'summary' => 'Изменить настройки ассортимента',
     'source' => 'paths/dictionaries/assortments/assortments-settings.yaml',
   ),
@@ -16105,6 +19021,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateBonusProgram',
     'method' => 'PUT',
+    'tag' => 'BonusPrograms',
     'path' => 'entity/bonusprogram/{id}',
     'pathParameters' => 
     array (
@@ -16115,6 +19032,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'BonusProgram',
+    'responseSchema' => 'BonusProgram',
     'summary' => 'Изменить бонусную программу',
     'source' => 'paths/dictionaries/bonusprograms/bonusprogram-by-id.yaml',
   ),
@@ -16122,6 +19041,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateBonusTransaction',
     'method' => 'PUT',
+    'tag' => 'BonusTransactions',
     'path' => 'entity/bonustransaction/{id}',
     'pathParameters' => 
     array (
@@ -16132,6 +19052,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'BonusTransaction',
+    'responseSchema' => 'BonusTransaction',
     'summary' => 'Изменить бонусную операцию',
     'source' => 'paths/dictionaries/bonustransactions/bonustransaction-by-id.yaml',
   ),
@@ -16139,6 +19061,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateBundle',
     'method' => 'PUT',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}',
     'pathParameters' => 
     array (
@@ -16149,6 +19072,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Bundle',
+    'responseSchema' => 'Bundle',
     'summary' => 'Изменить Комплект',
     'source' => 'paths/dictionaries/bundles/bundle-by-id.yaml',
   ),
@@ -16156,6 +19081,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateBundleComponent',
     'method' => 'PUT',
+    'tag' => 'Bundles',
     'path' => 'entity/bundle/{id}/components/{componentId}',
     'pathParameters' => 
     array (
@@ -16167,6 +19093,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'BundleComponent',
+    'responseSchema' => 'BundleComponent',
     'summary' => 'Изменить компонент',
     'source' => 'paths/dictionaries/bundles/bundle-component-by-id.yaml',
   ),
@@ -16174,6 +19102,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCashIn',
     'method' => 'PUT',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/{id}',
     'pathParameters' => 
     array (
@@ -16184,6 +19113,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashIn',
+    'responseSchema' => 'CashIn',
     'summary' => 'Изменить CashIn',
     'source' => 'paths/documents/cashins/cashin-by-id.yaml',
   ),
@@ -16191,6 +19122,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCashInMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16200,6 +19132,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-attribute-by-id.yaml',
   ),
@@ -16207,6 +19141,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCashInMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'CashIns',
     'path' => 'entity/cashin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16216,6 +19151,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус CashIn',
     'source' => 'paths/documents/cashins/cashin-metadata-state-by-id.yaml',
   ),
@@ -16223,6 +19160,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCashOut',
     'method' => 'PUT',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/{id}',
     'pathParameters' => 
     array (
@@ -16233,6 +19171,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CashOut',
+    'responseSchema' => 'CashOut',
     'summary' => 'Изменить CashOut',
     'source' => 'paths/documents/cashouts/cashout-by-id.yaml',
   ),
@@ -16240,6 +19180,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCashOutMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16249,6 +19190,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-attribute-by-id.yaml',
   ),
@@ -16256,6 +19199,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCashOutMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'CashOuts',
     'path' => 'entity/cashout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16265,6 +19209,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус CashOut',
     'source' => 'paths/documents/cashouts/cashout-metadata-state-by-id.yaml',
   ),
@@ -16272,6 +19218,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportIn',
     'method' => 'PUT',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}',
     'pathParameters' => 
     array (
@@ -16282,6 +19229,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportIn',
+    'responseSchema' => 'CommissionReportIn',
     'summary' => 'Изменить CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-by-id.yaml',
   ),
@@ -16289,6 +19238,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportInMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16298,6 +19248,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-attribute-by-id.yaml',
   ),
@@ -16305,6 +19257,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportInMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16314,6 +19267,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-metadata-state-by-id.yaml',
   ),
@@ -16321,6 +19276,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportInPosition',
     'method' => 'PUT',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -16332,6 +19288,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInPosition',
+    'responseSchema' => 'CommissionReportInPosition',
     'summary' => 'Изменить позицию CommissionReportIn',
     'source' => 'paths/documents/commissionreportins/commissionreportin-position-by-id.yaml',
   ),
@@ -16339,6 +19297,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportInReturnedPosition',
     'method' => 'PUT',
+    'tag' => 'CommissionReportIns',
     'path' => 'entity/commissionreportin/{id}/returntocommissionerpositions/{positionId}',
     'pathParameters' => 
     array (
@@ -16350,6 +19309,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportInReturnedPosition',
+    'responseSchema' => 'CommissionReportInReturnedPosition',
     'summary' => 'Изменить позицию возврата на склад комиссионера',
     'source' => 'paths/documents/commissionreportins/commissionreportin-returntocommissionerposition-by-id.yaml',
   ),
@@ -16357,6 +19318,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportOut',
     'method' => 'PUT',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}',
     'pathParameters' => 
     array (
@@ -16367,6 +19329,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOut',
+    'responseSchema' => 'CommissionReportOut',
     'summary' => 'Изменить CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-by-id.yaml',
   ),
@@ -16374,6 +19338,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportOutMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16383,6 +19348,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-attribute-by-id.yaml',
   ),
@@ -16390,6 +19357,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportOutMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16399,6 +19367,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-metadata-state-by-id.yaml',
   ),
@@ -16406,6 +19376,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCommissionReportOutPosition',
     'method' => 'PUT',
+    'tag' => 'CommissionReportOuts',
     'path' => 'entity/commissionreportout/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -16417,6 +19388,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CommissionReportOutPosition',
+    'responseSchema' => 'CommissionReportOutPosition',
     'summary' => 'Изменить позицию CommissionReportOut',
     'source' => 'paths/documents/commissionreportouts/commissionreportout-position-by-id.yaml',
   ),
@@ -16424,6 +19397,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCompanySettings',
     'method' => 'PUT',
+    'tag' => 'CompanySettings',
     'path' => 'context/companysettings',
     'pathParameters' => 
     array (
@@ -16432,6 +19406,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'CompanySettings',
+    'responseSchema' => 'CompanySettings',
     'summary' => 'Изменить настройки компании',
     'source' => 'paths/dictionaries/companysettings/companysettings.yaml',
   ),
@@ -16439,6 +19415,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateConsignment',
     'method' => 'PUT',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/{id}',
     'pathParameters' => 
     array (
@@ -16449,6 +19426,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Consignment',
+    'responseSchema' => 'Consignment',
     'summary' => 'Обновить партию',
     'source' => 'paths/dictionaries/consignments/consignment-by-id.yaml',
   ),
@@ -16456,6 +19435,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateConsignmentMetadataAttribute',
     'method' => 'PUT',
+    'tag' => 'Consignments',
     'path' => 'entity/consignment/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16465,6 +19445,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить доп. поле партии',
     'source' => 'paths/dictionaries/consignments/consignment-metadata-attribute-by-id.yaml',
   ),
@@ -16472,6 +19454,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateContract',
     'method' => 'PUT',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/{id}',
     'pathParameters' => 
     array (
@@ -16482,6 +19465,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Contract',
+    'responseSchema' => 'Contract',
     'summary' => 'Обновить договор',
     'source' => 'paths/dictionaries/contracts/contract-by-id.yaml',
   ),
@@ -16489,6 +19474,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateContractMetadataAttribute',
     'method' => 'PUT',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16498,6 +19484,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить доп. поле договора',
     'source' => 'paths/dictionaries/contracts/contract-metadata-attribute-by-id.yaml',
   ),
@@ -16505,6 +19493,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateContractMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Contracts',
     'path' => 'entity/contract/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16514,6 +19503,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => false,
+    'requestSchema' => NULL,
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Contract',
     'source' => 'paths/dictionaries/contracts/contract-metadata-state-by-id.yaml',
   ),
@@ -16521,6 +19512,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCounterparty',
     'method' => 'PUT',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}',
     'pathParameters' => 
     array (
@@ -16531,6 +19523,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Counterparty',
+    'responseSchema' => 'Counterparty',
     'summary' => 'Обновить контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-by-id.yaml',
   ),
@@ -16538,6 +19532,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCounterpartyAccount',
     'method' => 'PUT',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/accounts/{accountId}',
     'pathParameters' => 
     array (
@@ -16548,6 +19543,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Account',
+    'responseSchema' => 'Account',
     'summary' => 'Обновить счёт контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-account-by-id.yaml',
   ),
@@ -16555,6 +19552,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCounterpartyContactPerson',
     'method' => 'PUT',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/contactpersons/{contactPersonId}',
     'pathParameters' => 
     array (
@@ -16565,6 +19563,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ContactPerson',
+    'responseSchema' => 'ContactPerson',
     'summary' => 'Обновить контактное лицо контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-contactperson-by-id.yaml',
   ),
@@ -16572,6 +19572,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCounterpartyNote',
     'method' => 'PUT',
+    'tag' => 'Counterparties',
     'path' => 'entity/counterparty/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -16582,6 +19583,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Note',
+    'responseSchema' => 'Note',
     'summary' => 'Обновить событие контрагента',
     'source' => 'paths/dictionaries/counterparties/counterparty-note-by-id.yaml',
   ),
@@ -16589,6 +19592,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCountry',
     'method' => 'PUT',
+    'tag' => 'Countries',
     'path' => 'entity/country/{id}',
     'pathParameters' => 
     array (
@@ -16599,6 +19603,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Country',
+    'responseSchema' => 'Country',
     'summary' => 'Обновить страну',
     'source' => 'paths/dictionaries/countries/country-by-id.yaml',
   ),
@@ -16606,6 +19612,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCurrency',
     'method' => 'PUT',
+    'tag' => 'Currencies',
     'path' => 'entity/currency/{id}',
     'pathParameters' => 
     array (
@@ -16616,6 +19623,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Currency',
+    'responseSchema' => 'Currency',
     'summary' => 'Обновить валюту',
     'source' => 'paths/dictionaries/currencies/currency-by-id.yaml',
   ),
@@ -16623,6 +19632,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomEntity',
     'method' => 'PUT',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{id}',
     'pathParameters' => 
     array (
@@ -16633,6 +19643,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomEntity',
+    'responseSchema' => 'CustomEntity',
     'summary' => 'Изменить пользовательский справочник',
     'source' => 'paths/dictionaries/customentities/customentity-by-id.yaml',
   ),
@@ -16640,6 +19652,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomEntityElement',
     'method' => 'PUT',
+    'tag' => 'CustomEntities',
     'path' => 'entity/customentity/{metadataId}/{id}',
     'pathParameters' => 
     array (
@@ -16651,6 +19664,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomEntityElement',
+    'responseSchema' => 'CustomEntityElement',
     'summary' => 'Изменить элемент пользовательского справочника',
     'source' => 'paths/dictionaries/customentities/customentity-element-by-id.yaml',
   ),
@@ -16658,6 +19673,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomerOrder',
     'method' => 'PUT',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}',
     'pathParameters' => 
     array (
@@ -16669,6 +19685,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrder',
+    'responseSchema' => 'CustomerOrder',
     'summary' => 'Изменить CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-by-id.yaml',
   ),
@@ -16676,6 +19694,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomerOrderMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16685,6 +19704,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-attribute-by-id.yaml',
   ),
@@ -16692,6 +19713,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomerOrderMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16701,6 +19723,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус CustomerOrder',
     'source' => 'paths/documents/customerorders/customerorder-metadata-state-by-id.yaml',
   ),
@@ -16708,6 +19732,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomerOrderNote',
     'method' => 'PUT',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -16718,6 +19743,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'EventNote',
+    'responseSchema' => 'EventNote',
     'summary' => 'Обновить Событие Заказа покупателя',
     'source' => 'paths/documents/customerorders/customerorder-note-by-id.yaml',
   ),
@@ -16725,6 +19752,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateCustomerOrderPosition',
     'method' => 'PUT',
+    'tag' => 'CustomerOrders',
     'path' => 'entity/customerorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -16737,6 +19765,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'CustomerOrderPosition',
+    'responseSchema' => 'CustomerOrderPosition',
     'summary' => 'Изменить позицию CustomerOrders',
     'source' => 'paths/documents/customerorders/customerorder-position-by-id.yaml',
   ),
@@ -16744,6 +19774,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateDemand',
     'method' => 'PUT',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}',
     'pathParameters' => 
     array (
@@ -16755,6 +19786,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Demand',
+    'responseSchema' => 'Demand',
     'summary' => 'Изменить Отгрузку',
     'source' => 'paths/documents/demands/demand-by-id.yaml',
   ),
@@ -16762,6 +19795,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateDemandMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16771,6 +19805,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-attribute-by-id.yaml',
   ),
@@ -16778,6 +19814,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateDemandMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Demands',
     'path' => 'entity/demand/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16787,6 +19824,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Отгрузки',
     'source' => 'paths/documents/demands/demand-metadata-state-by-id.yaml',
   ),
@@ -16794,6 +19833,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateDemandPosition',
     'method' => 'PUT',
+    'tag' => 'Demands',
     'path' => 'entity/demand/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -16806,6 +19846,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'DemandPosition',
+    'responseSchema' => 'DemandPosition',
     'summary' => 'Изменить позицию Отгрузки',
     'source' => 'paths/documents/demands/demand-position-by-id.yaml',
   ),
@@ -16813,6 +19855,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateDiscountRoundingById',
     'method' => 'PUT',
+    'tag' => 'Discounts',
     'path' => 'entity/discount/{id}',
     'pathParameters' => 
     array (
@@ -16822,6 +19865,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Discount',
+    'responseSchema' => 'Discount',
     'summary' => 'Изменить округление копеек',
     'source' => 'paths/dictionaries/discounts/discount-by-id.yaml',
   ),
@@ -16829,6 +19874,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEmissionOrder',
     'method' => 'PUT',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}',
     'pathParameters' => 
     array (
@@ -16840,6 +19886,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmissionOrder',
+    'responseSchema' => 'EmissionOrder',
     'summary' => 'Изменить Заказ кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-by-id.yaml',
   ),
@@ -16847,6 +19895,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEmissionOrderMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16856,6 +19905,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-metadata-state-by-id.yaml',
   ),
@@ -16863,6 +19914,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEmissionOrderPosition',
     'method' => 'PUT',
+    'tag' => 'EmissionOrders',
     'path' => 'entity/emissionorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -16875,6 +19927,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmissionOrderPosition',
+    'responseSchema' => 'EmissionOrderPosition',
     'summary' => 'Изменить позицию Заказа кодов маркировки',
     'source' => 'paths/documents/emissionorders/emissionorder-position-by-id.yaml',
   ),
@@ -16882,6 +19936,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEmployee',
     'method' => 'PUT',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}',
     'pathParameters' => 
     array (
@@ -16892,6 +19947,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Employee',
+    'responseSchema' => 'Employee',
     'summary' => 'Обновить сотрудника',
     'source' => 'paths/dictionaries/employees/employee-by-id.yaml',
   ),
@@ -16899,6 +19956,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEmployeeSecurity',
     'method' => 'PUT',
+    'tag' => 'Employees',
     'path' => 'entity/employee/{id}/security',
     'pathParameters' => 
     array (
@@ -16908,6 +19966,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'EmployeeSecurity',
+    'responseSchema' => 'EmployeeSecurity',
     'summary' => 'Изменить права сотрудника',
     'source' => 'paths/dictionaries/employees/employee-security.yaml',
   ),
@@ -16915,6 +19975,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEnter',
     'method' => 'PUT',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}',
     'pathParameters' => 
     array (
@@ -16925,6 +19986,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Enter',
+    'responseSchema' => 'Enter',
     'summary' => 'Изменить Оприходование',
     'source' => 'paths/documents/enters/enter-by-id.yaml',
   ),
@@ -16932,6 +19995,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEnterMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -16941,6 +20005,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Оприходований',
     'source' => 'paths/documents/enters/enter-metadata-attribute-by-id.yaml',
   ),
@@ -16948,6 +20014,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEnterMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Enters',
     'path' => 'entity/enter/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -16957,6 +20024,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Оприходования',
     'source' => 'paths/documents/enters/enter-metadata-state-by-id.yaml',
   ),
@@ -16964,6 +20033,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateEnterPosition',
     'method' => 'PUT',
+    'tag' => 'Enters',
     'path' => 'entity/enter/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -16975,6 +20045,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'EnterPosition',
+    'responseSchema' => 'EnterPosition',
     'summary' => 'Изменить позицию Оприходования',
     'source' => 'paths/documents/enters/enter-position-by-id.yaml',
   ),
@@ -16982,6 +20054,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateExpenseItem',
     'method' => 'PUT',
+    'tag' => 'ExpenseItems',
     'path' => 'entity/expenseitem/{id}',
     'pathParameters' => 
     array (
@@ -16992,6 +20065,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ExpenseItem',
+    'responseSchema' => 'ExpenseItem',
     'summary' => 'Обновить статью расходов',
     'source' => 'paths/dictionaries/expenseitems/expenseitem-by-id.yaml',
   ),
@@ -16999,6 +20074,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateFactureIn',
     'method' => 'PUT',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/{id}',
     'pathParameters' => 
     array (
@@ -17009,6 +20085,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureIn',
+    'responseSchema' => 'FactureIn',
     'summary' => 'Изменить Счет-фактуру полученный',
     'source' => 'paths/documents/factureins/facturein-by-id.yaml',
   ),
@@ -17016,6 +20094,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateFactureInMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17025,6 +20104,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-attribute-by-id.yaml',
   ),
@@ -17032,6 +20113,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateFactureInMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'FactureIns',
     'path' => 'entity/facturein/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17041,6 +20123,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Счета-фактуры полученного',
     'source' => 'paths/documents/factureins/facturein-metadata-state-by-id.yaml',
   ),
@@ -17048,6 +20132,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateFactureOut',
     'method' => 'PUT',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/{id}',
     'pathParameters' => 
     array (
@@ -17058,6 +20143,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'FactureOut',
+    'responseSchema' => 'FactureOut',
     'summary' => 'Изменить Счет-фактуру выданный',
     'source' => 'paths/documents/factureouts/factureout-by-id.yaml',
   ),
@@ -17065,6 +20152,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateFactureOutMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17074,6 +20162,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-attribute-by-id.yaml',
   ),
@@ -17081,6 +20171,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateFactureOutMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'FactureOuts',
     'path' => 'entity/factureout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17090,6 +20181,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Счета-фактуры выданного',
     'source' => 'paths/documents/factureouts/factureout-metadata-state-by-id.yaml',
   ),
@@ -17097,6 +20190,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateGroup',
     'method' => 'PUT',
+    'tag' => 'Groups',
     'path' => 'entity/group/{id}',
     'pathParameters' => 
     array (
@@ -17107,6 +20201,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Group',
+    'responseSchema' => 'Group',
     'summary' => 'Обновить группу',
     'source' => 'paths/dictionaries/groups/group-by-id.yaml',
   ),
@@ -17114,6 +20210,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInternalOrder',
     'method' => 'PUT',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}',
     'pathParameters' => 
     array (
@@ -17124,6 +20221,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrder',
+    'responseSchema' => 'InternalOrder',
     'summary' => 'Изменить InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-by-id.yaml',
   ),
@@ -17131,6 +20230,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInternalOrderMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17140,6 +20240,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-attribute-by-id.yaml',
   ),
@@ -17147,6 +20249,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInternalOrderMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17156,6 +20259,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-metadata-state-by-id.yaml',
   ),
@@ -17163,6 +20268,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInternalOrderPosition',
     'method' => 'PUT',
+    'tag' => 'InternalOrders',
     'path' => 'entity/internalorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17174,6 +20280,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InternalOrderPosition',
+    'responseSchema' => 'InternalOrderPosition',
     'summary' => 'Изменить позицию InternalOrder',
     'source' => 'paths/documents/internalorders/internalorder-position-by-id.yaml',
   ),
@@ -17181,6 +20289,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInventory',
     'method' => 'PUT',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}',
     'pathParameters' => 
     array (
@@ -17191,6 +20300,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Inventory',
+    'responseSchema' => 'Inventory',
     'summary' => 'Изменить Инвентаризацию',
     'source' => 'paths/documents/inventories/inventory-by-id.yaml',
   ),
@@ -17198,6 +20309,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInventoryMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17207,6 +20319,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Инвентаризаций',
     'source' => 'paths/documents/inventories/inventory-metadata-attribute-by-id.yaml',
   ),
@@ -17214,6 +20328,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInventoryMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17223,6 +20338,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-metadata-state-by-id.yaml',
   ),
@@ -17230,6 +20347,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInventoryPosition',
     'method' => 'PUT',
+    'tag' => 'Inventories',
     'path' => 'entity/inventory/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17241,6 +20359,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InventoryPosition',
+    'responseSchema' => 'InventoryPosition',
     'summary' => 'Изменить позицию Инвентаризации',
     'source' => 'paths/documents/inventories/inventory-position-by-id.yaml',
   ),
@@ -17248,6 +20368,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceIn',
     'method' => 'PUT',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}',
     'pathParameters' => 
     array (
@@ -17259,6 +20380,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceIn',
+    'responseSchema' => 'InvoiceIn',
     'summary' => 'Изменить Счет поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-by-id.yaml',
   ),
@@ -17266,6 +20389,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceInMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17275,6 +20399,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-attribute-by-id.yaml',
   ),
@@ -17282,6 +20408,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceInMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17291,6 +20418,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус InvoiceIn',
     'source' => 'paths/documents/invoiceins/invoicein-metadata-state-by-id.yaml',
   ),
@@ -17298,6 +20427,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceInPosition',
     'method' => 'PUT',
+    'tag' => 'InvoiceIns',
     'path' => 'entity/invoicein/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17310,6 +20440,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceInPosition',
+    'responseSchema' => 'InvoiceInPosition',
     'summary' => 'Изменить позицию Счета поставщику',
     'source' => 'paths/documents/invoiceins/invoicein-position-by-id.yaml',
   ),
@@ -17317,6 +20449,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceOut',
     'method' => 'PUT',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}',
     'pathParameters' => 
     array (
@@ -17328,6 +20461,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOut',
+    'responseSchema' => 'InvoiceOut',
     'summary' => 'Изменить Счет покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-by-id.yaml',
   ),
@@ -17335,6 +20470,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceOutMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17344,6 +20480,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-attribute-by-id.yaml',
   ),
@@ -17351,6 +20489,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceOutMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17360,6 +20499,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус InvoiceOut',
     'source' => 'paths/documents/invoiceouts/invoiceout-metadata-state-by-id.yaml',
   ),
@@ -17367,6 +20508,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateInvoiceOutPosition',
     'method' => 'PUT',
+    'tag' => 'InvoiceOuts',
     'path' => 'entity/invoiceout/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17379,6 +20521,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'InvoiceOutPosition',
+    'responseSchema' => 'InvoiceOutPosition',
     'summary' => 'Изменить позицию Счета покупателю',
     'source' => 'paths/documents/invoiceouts/invoiceout-position-by-id.yaml',
   ),
@@ -17386,6 +20530,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateLoss',
     'method' => 'PUT',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}',
     'pathParameters' => 
     array (
@@ -17397,6 +20542,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Loss',
+    'responseSchema' => 'Loss',
     'summary' => 'Изменить Списание',
     'source' => 'paths/documents/losses/loss-by-id.yaml',
   ),
@@ -17404,6 +20551,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateLossMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17413,6 +20561,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Списания',
     'source' => 'paths/documents/losses/loss-metadata-attribute-by-id.yaml',
   ),
@@ -17420,6 +20570,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateLossMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Losses',
     'path' => 'entity/loss/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17429,6 +20580,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Списания',
     'source' => 'paths/documents/losses/loss-metadata-state-by-id.yaml',
   ),
@@ -17436,6 +20589,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateLossPosition',
     'method' => 'PUT',
+    'tag' => 'Losses',
     'path' => 'entity/loss/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17448,6 +20602,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'LossPosition',
+    'responseSchema' => 'LossPosition',
     'summary' => 'Изменить позицию Списания',
     'source' => 'paths/documents/losses/loss-position-by-id.yaml',
   ),
@@ -17455,6 +20611,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateMove',
     'method' => 'PUT',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}',
     'pathParameters' => 
     array (
@@ -17466,6 +20623,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Move',
+    'responseSchema' => 'Move',
     'summary' => 'Изменить Перемещение',
     'source' => 'paths/documents/moves/move-by-id.yaml',
   ),
@@ -17473,6 +20632,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateMoveMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17482,6 +20642,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Перемещения',
     'source' => 'paths/documents/moves/move-metadata-attribute-by-id.yaml',
   ),
@@ -17489,6 +20651,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateMoveMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Moves',
     'path' => 'entity/move/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17498,6 +20661,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Перемещения',
     'source' => 'paths/documents/moves/move-metadata-state-by-id.yaml',
   ),
@@ -17505,6 +20670,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateMovePosition',
     'method' => 'PUT',
+    'tag' => 'Moves',
     'path' => 'entity/move/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17517,6 +20683,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'MovePosition',
+    'responseSchema' => 'MovePosition',
     'summary' => 'Изменить позицию Перемещения',
     'source' => 'paths/documents/moves/move-position-by-id.yaml',
   ),
@@ -17524,6 +20692,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateNotificationSettings',
     'method' => 'PUT',
+    'tag' => 'Notifications',
     'path' => 'notification/settings',
     'pathParameters' => 
     array (
@@ -17532,6 +20701,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'NotificationSettings',
+    'responseSchema' => 'NotificationSettings',
     'summary' => 'Изменить настройки уведомлений',
     'source' => 'paths/dictionaries/notifications/notification-settings.yaml',
   ),
@@ -17539,6 +20710,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateOrganization',
     'method' => 'PUT',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}',
     'pathParameters' => 
     array (
@@ -17549,6 +20721,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Organization',
+    'responseSchema' => 'Organization',
     'summary' => 'Обновить юрлицо',
     'source' => 'paths/dictionaries/organizations/organization-by-id.yaml',
   ),
@@ -17556,6 +20730,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateOrganizationAccount',
     'method' => 'PUT',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}/accounts/{accountId}',
     'pathParameters' => 
     array (
@@ -17567,6 +20742,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Account',
+    'responseSchema' => 'Account',
     'summary' => 'Обновить счёт юрлица',
     'source' => 'paths/dictionaries/organizations/organization-account-by-id.yaml',
   ),
@@ -17574,6 +20751,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateOrganizationAccounts',
     'method' => 'POST',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/{id}/accounts',
     'pathParameters' => 
     array (
@@ -17583,6 +20761,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'Account',
+    'responseSchema' => 'Account',
     'summary' => 'Изменить счета юрлица',
     'source' => 'paths/dictionaries/organizations/organization-accounts.yaml',
   ),
@@ -17590,6 +20770,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateOrganizationMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Organizations',
     'path' => 'entity/organization/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17599,6 +20780,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле юрлица',
     'source' => 'paths/dictionaries/organizations/organization-metadata-attribute-by-id.yaml',
   ),
@@ -17606,6 +20789,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePaymentIn',
     'method' => 'PUT',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/{id}',
     'pathParameters' => 
     array (
@@ -17616,6 +20800,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentIn',
+    'responseSchema' => 'PaymentIn',
     'summary' => 'Изменить PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-by-id.yaml',
   ),
@@ -17623,6 +20809,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePaymentInMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17632,6 +20819,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-attribute-by-id.yaml',
   ),
@@ -17639,6 +20828,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePaymentInMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'PaymentIns',
     'path' => 'entity/paymentin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17648,6 +20838,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус PaymentIn',
     'source' => 'paths/documents/paymentins/paymentin-metadata-state-by-id.yaml',
   ),
@@ -17655,6 +20847,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePaymentOut',
     'method' => 'PUT',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/{id}',
     'pathParameters' => 
     array (
@@ -17665,6 +20858,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PaymentOut',
+    'responseSchema' => 'PaymentOut',
     'summary' => 'Изменить PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-by-id.yaml',
   ),
@@ -17672,6 +20867,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePaymentOutMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17681,6 +20877,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-attribute-by-id.yaml',
   ),
@@ -17688,6 +20886,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePaymentOutMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'PaymentOuts',
     'path' => 'entity/paymentout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17697,6 +20896,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус PaymentOut',
     'source' => 'paths/documents/paymentouts/paymentout-metadata-state-by-id.yaml',
   ),
@@ -17704,6 +20905,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePersonalDiscount',
     'method' => 'PUT',
+    'tag' => 'Discounts',
     'path' => 'entity/personaldiscount/{id}',
     'pathParameters' => 
     array (
@@ -17713,6 +20915,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'PersonalDiscount',
+    'responseSchema' => 'PersonalDiscount',
     'summary' => 'Изменить персональную скидку',
     'source' => 'paths/dictionaries/discounts/personaldiscount-by-id.yaml',
   ),
@@ -17720,6 +20924,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePrepaymentReturnMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17729,6 +20934,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-attribute-by-id.yaml',
   ),
@@ -17736,6 +20943,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePrepaymentReturnMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'PrepaymentReturns',
     'path' => 'entity/prepaymentreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17745,6 +20953,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Возврата предоплаты',
     'source' => 'paths/documents/prepaymentreturns/prepaymentreturn-metadata-state-by-id.yaml',
   ),
@@ -17752,6 +20962,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessing',
     'method' => 'PUT',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}',
     'pathParameters' => 
     array (
@@ -17762,6 +20973,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Processing',
+    'responseSchema' => 'Processing',
     'summary' => 'Изменить Processing',
     'source' => 'paths/documents/processings/processing-by-id.yaml',
   ),
@@ -17769,6 +20982,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingMaterial',
     'method' => 'PUT',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/materials/{positionId}',
     'pathParameters' => 
     array (
@@ -17780,6 +20994,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingMaterial',
+    'responseSchema' => 'ProcessingMaterial',
     'summary' => 'Изменить материал Processing',
     'source' => 'paths/documents/processings/processing-material-by-id.yaml',
   ),
@@ -17787,6 +21003,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17796,6 +21013,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Processing',
     'source' => 'paths/documents/processings/processing-metadata-attribute-by-id.yaml',
   ),
@@ -17803,6 +21022,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Processings',
     'path' => 'entity/processing/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17812,6 +21032,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Processing',
     'source' => 'paths/documents/processings/processing-metadata-state-by-id.yaml',
   ),
@@ -17819,6 +21041,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingOrder',
     'method' => 'PUT',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}',
     'pathParameters' => 
     array (
@@ -17829,6 +21052,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrder',
+    'responseSchema' => 'ProcessingOrder',
     'summary' => 'Изменить ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-by-id.yaml',
   ),
@@ -17836,6 +21061,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingOrderMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17845,6 +21071,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-attribute-by-id.yaml',
   ),
@@ -17852,6 +21080,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingOrderMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -17861,6 +21090,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-metadata-state-by-id.yaml',
   ),
@@ -17868,6 +21099,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingOrderPosition',
     'method' => 'PUT',
+    'tag' => 'ProcessingOrders',
     'path' => 'entity/processingorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -17879,6 +21111,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingOrderPosition',
+    'responseSchema' => 'ProcessingOrderPosition',
     'summary' => 'Изменить позицию ProcessingOrder',
     'source' => 'paths/documents/processingorders/processingorder-position-by-id.yaml',
   ),
@@ -17886,6 +21120,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingPlan',
     'method' => 'PUT',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}',
     'pathParameters' => 
     array (
@@ -17896,6 +21131,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlan',
+    'responseSchema' => 'ProcessingPlan',
     'summary' => 'Изменить Техкарту',
     'source' => 'paths/dictionaries/processingplans/processingplan-by-id.yaml',
   ),
@@ -17903,6 +21140,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingPlanFolder',
     'method' => 'PUT',
+    'tag' => 'ProcessingPlanFolders',
     'path' => 'entity/processingplanfolder/{id}',
     'pathParameters' => 
     array (
@@ -17912,6 +21150,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanFolder',
+    'responseSchema' => 'ProcessingPlanFolder',
     'summary' => 'Изменить группу техкарт',
     'source' => 'paths/dictionaries/processingPlanFolders/processingplanfolders-by-id.yaml',
   ),
@@ -17919,6 +21159,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingPlanMaterial',
     'method' => 'PUT',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/materials/{positionId}',
     'pathParameters' => 
     array (
@@ -17930,6 +21171,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanMaterial',
+    'responseSchema' => 'ProcessingPlanMaterial',
     'summary' => 'Изменить материал Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-material-by-id.yaml',
   ),
@@ -17937,6 +21180,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingPlanMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -17946,6 +21190,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле ProcessingPlan',
     'source' => 'paths/dictionaries/processingplans/processingplan-metadata-attribute-by-id.yaml',
   ),
@@ -17953,6 +21199,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingPlanProduct',
     'method' => 'PUT',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/products/{positionId}',
     'pathParameters' => 
     array (
@@ -17964,6 +21211,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanProduct',
+    'responseSchema' => 'ProcessingPlanProduct',
     'summary' => 'Изменить продукт Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-product-by-id.yaml',
   ),
@@ -17971,6 +21220,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingPlanStage',
     'method' => 'PUT',
+    'tag' => 'ProcessingPlans',
     'path' => 'entity/processingplan/{id}/stages/{positionId}',
     'pathParameters' => 
     array (
@@ -17982,6 +21232,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingPlanStage',
+    'responseSchema' => 'ProcessingPlanStage',
     'summary' => 'Изменить отдельный этап Техкарты',
     'source' => 'paths/dictionaries/processingplans/processingplan-stage-by-id.yaml',
   ),
@@ -17989,6 +21241,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingProcess',
     'method' => 'PUT',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}',
     'pathParameters' => 
     array (
@@ -17999,6 +21252,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcess',
+    'responseSchema' => 'ProcessingProcess',
     'summary' => 'Обновить Техпроцесс',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-by-id.yaml',
   ),
@@ -18006,6 +21261,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingProcessPosition',
     'method' => 'PUT',
+    'tag' => 'ProcessingProcesses',
     'path' => 'entity/processingprocess/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18017,6 +21273,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProcessPosition',
+    'responseSchema' => 'ProcessingProcessPosition',
     'summary' => 'Изменить позицию Техпроцесса',
     'source' => 'paths/dictionaries/processingprocesses/processingprocess-position-by-id.yaml',
   ),
@@ -18024,6 +21282,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingProduct',
     'method' => 'PUT',
+    'tag' => 'Processings',
     'path' => 'entity/processing/{id}/products/{positionId}',
     'pathParameters' => 
     array (
@@ -18035,6 +21294,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingProduct',
+    'responseSchema' => 'ProcessingProduct',
     'summary' => 'Изменить продукт Processing',
     'source' => 'paths/documents/processings/processing-product-by-id.yaml',
   ),
@@ -18042,6 +21303,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProcessingStage',
     'method' => 'PUT',
+    'tag' => 'ProcessingStages',
     'path' => 'entity/processingstage/{id}',
     'pathParameters' => 
     array (
@@ -18052,6 +21314,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProcessingStage',
+    'responseSchema' => 'ProcessingStage',
     'summary' => 'Обновить Этап производства',
     'source' => 'paths/dictionaries/processingstages/processingstage-by-id.yaml',
   ),
@@ -18059,6 +21323,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProduct',
     'method' => 'PUT',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}',
     'pathParameters' => 
     array (
@@ -18069,6 +21334,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Product',
+    'responseSchema' => 'Product',
     'summary' => 'Обновить товар',
     'source' => 'paths/dictionaries/products/product-by-id.yaml',
   ),
@@ -18076,6 +21343,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProductFolder',
     'method' => 'PUT',
+    'tag' => 'ProductFolders',
     'path' => 'entity/productfolder/{id}',
     'pathParameters' => 
     array (
@@ -18086,6 +21354,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'ProductFolder',
+    'responseSchema' => 'ProductFolder',
     'summary' => 'Обновить группу товаров',
     'source' => 'paths/dictionaries/productFolders/productFolders-by-id.yaml',
   ),
@@ -18093,6 +21363,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProductStoreBalance',
     'method' => 'PUT',
+    'tag' => 'Products',
     'path' => 'entity/product/{id}/storebalances/{storeBalanceId}',
     'pathParameters' => 
     array (
@@ -18103,6 +21374,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreBalance',
+    'responseSchema' => 'StoreBalance',
     'summary' => 'Изменить НСО товара по складу',
     'source' => 'paths/dictionaries/products/product-storebalance-by-id.yaml',
   ),
@@ -18110,6 +21383,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProject',
     'method' => 'PUT',
+    'tag' => 'Projects',
     'path' => 'entity/project/{id}',
     'pathParameters' => 
     array (
@@ -18120,6 +21394,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Project',
+    'responseSchema' => 'Project',
     'summary' => 'Обновить проект',
     'source' => 'paths/dictionaries/projects/project-by-id.yaml',
   ),
@@ -18127,6 +21403,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateProjectMetadataAttribute',
     'method' => 'PUT',
+    'tag' => 'Projects',
     'path' => 'entity/project/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18136,6 +21413,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить доп. поле проекта',
     'source' => 'paths/dictionaries/projects/project-metadata-attribute-by-id.yaml',
   ),
@@ -18143,6 +21422,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseOrder',
     'method' => 'PUT',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}',
     'pathParameters' => 
     array (
@@ -18154,6 +21434,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrder',
+    'responseSchema' => 'PurchaseOrder',
     'summary' => 'Изменить PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-by-id.yaml',
   ),
@@ -18161,6 +21443,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseOrderMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18170,6 +21453,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-attribute-by-id.yaml',
   ),
@@ -18177,6 +21462,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseOrderMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18186,6 +21472,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-metadata-state-by-id.yaml',
   ),
@@ -18193,6 +21481,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseOrderNote',
     'method' => 'PUT',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -18203,6 +21492,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'EventNote',
+    'responseSchema' => 'EventNote',
     'summary' => 'Обновить Событие Заказа поставщику',
     'source' => 'paths/documents/purchaseorders/purchaseorder-note-by-id.yaml',
   ),
@@ -18210,6 +21501,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseOrderPosition',
     'method' => 'PUT',
+    'tag' => 'PurchaseOrders',
     'path' => 'entity/purchaseorder/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18222,6 +21514,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseOrderPosition',
+    'responseSchema' => 'PurchaseOrderPosition',
     'summary' => 'Изменить позицию PurchaseOrder',
     'source' => 'paths/documents/purchaseorders/purchaseorder-position-by-id.yaml',
   ),
@@ -18229,6 +21523,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseReturn',
     'method' => 'PUT',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}',
     'pathParameters' => 
     array (
@@ -18240,6 +21535,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturn',
+    'responseSchema' => 'PurchaseReturn',
     'summary' => 'Изменить Возврат поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-by-id.yaml',
   ),
@@ -18247,6 +21544,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseReturnMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18256,6 +21554,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-attribute-by-id.yaml',
   ),
@@ -18263,6 +21563,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseReturnMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18272,6 +21573,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-metadata-state-by-id.yaml',
   ),
@@ -18279,6 +21582,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updatePurchaseReturnPosition',
     'method' => 'PUT',
+    'tag' => 'PurchaseReturns',
     'path' => 'entity/purchasereturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18291,6 +21595,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'PurchaseReturnPosition',
+    'responseSchema' => 'PurchaseReturnPosition',
     'summary' => 'Изменить позицию Возврата поставщику',
     'source' => 'paths/documents/purchasereturns/purchasereturn-position-by-id.yaml',
   ),
@@ -18298,6 +21604,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDemand',
     'method' => 'PUT',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}',
     'pathParameters' => 
     array (
@@ -18309,6 +21616,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemand',
+    'responseSchema' => 'RetailDemand',
     'summary' => 'Изменить Розничную продажу',
     'source' => 'paths/documents/retaildemands/retaildemand-by-id.yaml',
   ),
@@ -18316,6 +21625,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDemandMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18325,6 +21635,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-attribute-by-id.yaml',
   ),
@@ -18332,6 +21644,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDemandMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18341,6 +21654,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-metadata-state-by-id.yaml',
   ),
@@ -18348,6 +21663,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDemandPosition',
     'method' => 'PUT',
+    'tag' => 'RetailDemands',
     'path' => 'entity/retaildemand/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18360,6 +21676,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDemandPosition',
+    'responseSchema' => 'RetailDemandPosition',
     'summary' => 'Изменить позицию Розничной продажи',
     'source' => 'paths/documents/retaildemands/retaildemand-position-by-id.yaml',
   ),
@@ -18367,6 +21685,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDrawerCashIn',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/{id}',
     'pathParameters' => 
     array (
@@ -18377,6 +21696,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashIn',
+    'responseSchema' => 'RetailDrawerCashIn',
     'summary' => 'Изменить Внесение денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-by-id.yaml',
   ),
@@ -18384,6 +21705,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDrawerCashInMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18393,6 +21715,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-attribute-by-id.yaml',
   ),
@@ -18400,6 +21724,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDrawerCashInMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashIns',
     'path' => 'entity/retaildrawercashin/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18409,6 +21734,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Внесений денег',
     'source' => 'paths/documents/retaildrawercashins/retaildrawercashin-metadata-state-by-id.yaml',
   ),
@@ -18416,6 +21743,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDrawerCashOut',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/{id}',
     'pathParameters' => 
     array (
@@ -18426,6 +21754,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailDrawerCashOut',
+    'responseSchema' => 'RetailDrawerCashOut',
     'summary' => 'Изменить Выплату денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-by-id.yaml',
   ),
@@ -18433,6 +21763,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDrawerCashOutMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18442,6 +21773,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-attribute-by-id.yaml',
   ),
@@ -18449,6 +21782,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailDrawerCashOutMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'RetailDrawerCashOuts',
     'path' => 'entity/retaildrawercashout/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18458,6 +21792,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Выплат денег',
     'source' => 'paths/documents/retaildrawercashouts/retaildrawercashout-metadata-state-by-id.yaml',
   ),
@@ -18465,6 +21801,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailSalesReturn',
     'method' => 'PUT',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}',
     'pathParameters' => 
     array (
@@ -18476,6 +21813,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturn',
+    'responseSchema' => 'RetailSalesReturn',
     'summary' => 'Изменить Розничный возврат',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-by-id.yaml',
   ),
@@ -18483,6 +21822,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailSalesReturnMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18492,6 +21832,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-attribute-by-id.yaml',
   ),
@@ -18499,6 +21841,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailSalesReturnMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18508,6 +21851,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-metadata-state-by-id.yaml',
   ),
@@ -18515,6 +21860,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailSalesReturnPosition',
     'method' => 'PUT',
+    'tag' => 'RetailSalesReturns',
     'path' => 'entity/retailsalesreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18527,6 +21873,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailSalesReturnPosition',
+    'responseSchema' => 'RetailSalesReturnPosition',
     'summary' => 'Изменить позицию Розничного возврата',
     'source' => 'paths/documents/retailsalesreturns/retailsalesreturn-position-by-id.yaml',
   ),
@@ -18534,6 +21882,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailShift',
     'method' => 'PUT',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/{id}',
     'pathParameters' => 
     array (
@@ -18544,6 +21893,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailShift',
+    'responseSchema' => 'RetailShift',
     'summary' => 'Изменить Розничную смену',
     'source' => 'paths/documents/retailshifts/retailshift-by-id.yaml',
   ),
@@ -18551,6 +21902,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailShiftMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'RetailShifts',
     'path' => 'entity/retailshift/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18560,6 +21912,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Розничной смены',
     'source' => 'paths/documents/retailshifts/retailshift-metadata-attribute-by-id.yaml',
   ),
@@ -18567,6 +21921,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateRetailStore',
     'method' => 'PUT',
+    'tag' => 'RetailStores',
     'path' => 'entity/retailstore/{id}',
     'pathParameters' => 
     array (
@@ -18577,6 +21932,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'RetailStore',
+    'responseSchema' => 'RetailStore',
     'summary' => 'Изменить точку продаж',
     'source' => 'paths/dictionaries/retailstores/retailstore-by-id.yaml',
   ),
@@ -18584,6 +21941,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSalesChannel',
     'method' => 'PUT',
+    'tag' => 'SalesChannels',
     'path' => 'entity/saleschannel/{id}',
     'pathParameters' => 
     array (
@@ -18594,6 +21952,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesChannel',
+    'responseSchema' => 'SalesChannel',
     'summary' => 'Обновить Канал продаж',
     'source' => 'paths/dictionaries/saleschannels/saleschannel-by-id.yaml',
   ),
@@ -18601,6 +21961,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSalesReturn',
     'method' => 'PUT',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}',
     'pathParameters' => 
     array (
@@ -18612,6 +21973,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturn',
+    'responseSchema' => 'SalesReturn',
     'summary' => 'Изменить Возврат покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-by-id.yaml',
   ),
@@ -18619,6 +21982,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSalesReturnMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18628,6 +21992,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-attribute-by-id.yaml',
   ),
@@ -18635,6 +22001,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSalesReturnMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18644,6 +22011,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-metadata-state-by-id.yaml',
   ),
@@ -18651,6 +22020,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSalesReturnPosition',
     'method' => 'PUT',
+    'tag' => 'SalesReturns',
     'path' => 'entity/salesreturn/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18663,6 +22033,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SalesReturnPosition',
+    'responseSchema' => 'SalesReturnPosition',
     'summary' => 'Изменить позицию Возврата покупателя',
     'source' => 'paths/documents/salesreturns/salesreturn-position-by-id.yaml',
   ),
@@ -18670,6 +22042,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateService',
     'method' => 'PUT',
+    'tag' => 'Services',
     'path' => 'entity/service/{id}',
     'pathParameters' => 
     array (
@@ -18680,6 +22053,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Service',
+    'responseSchema' => 'Service',
     'summary' => 'Обновить услугу',
     'source' => 'paths/dictionaries/services/service-by-id.yaml',
   ),
@@ -18687,6 +22062,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSpecialPriceDiscount',
     'method' => 'PUT',
+    'tag' => 'Discounts',
     'path' => 'entity/specialpricediscount/{id}',
     'pathParameters' => 
     array (
@@ -18696,6 +22072,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'SpecialPriceDiscount',
+    'responseSchema' => 'SpecialPriceDiscount',
     'summary' => 'Изменить специальную цену',
     'source' => 'paths/dictionaries/discounts/specialpricediscount-by-id.yaml',
   ),
@@ -18703,6 +22081,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateStore',
     'method' => 'PUT',
+    'tag' => 'Stores',
     'path' => 'entity/store/{id}',
     'pathParameters' => 
     array (
@@ -18713,6 +22092,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Store',
+    'responseSchema' => 'Store',
     'summary' => 'Изменить Склад',
     'source' => 'paths/dictionaries/stores/store-by-id.yaml',
   ),
@@ -18720,6 +22101,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateStoreSlot',
     'method' => 'PUT',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/slots/{id}',
     'pathParameters' => 
     array (
@@ -18730,6 +22112,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreSlot',
+    'responseSchema' => 'StoreSlot',
     'summary' => 'Изменить ячейку склада',
     'source' => 'paths/dictionaries/stores/store-slot-by-id.yaml',
   ),
@@ -18737,6 +22121,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateStoreZone',
     'method' => 'PUT',
+    'tag' => 'Stores',
     'path' => 'entity/store/{storeId}/zones/{id}',
     'pathParameters' => 
     array (
@@ -18747,6 +22132,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'StoreZone',
+    'responseSchema' => 'StoreZone',
     'summary' => 'Изменить зону склада',
     'source' => 'paths/dictionaries/stores/store-zone-by-id.yaml',
   ),
@@ -18754,6 +22141,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSupply',
     'method' => 'PUT',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}',
     'pathParameters' => 
     array (
@@ -18765,6 +22153,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Supply',
+    'responseSchema' => 'Supply',
     'summary' => 'Изменить Приемку',
     'source' => 'paths/documents/supplies/supply-by-id.yaml',
   ),
@@ -18772,6 +22162,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSupplyMetadataAttributeById',
     'method' => 'PUT',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/attributes/{id}',
     'pathParameters' => 
     array (
@@ -18781,6 +22172,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'AttributeMetaInfo',
+    'responseSchema' => 'AttributeMetaInfo',
     'summary' => 'Обновить отдельное доп. поле Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-attribute-by-id.yaml',
   ),
@@ -18788,6 +22181,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSupplyMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18797,6 +22191,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить отдельный статус Приемки',
     'source' => 'paths/documents/supplies/supply-metadata-state-by-id.yaml',
   ),
@@ -18804,6 +22200,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateSupplyPosition',
     'method' => 'PUT',
+    'tag' => 'Supplies',
     'path' => 'entity/supply/{id}/positions/{positionId}',
     'pathParameters' => 
     array (
@@ -18816,6 +22213,8 @@ final class OpenApiRouteCatalog
       1 => 'fields',
     ),
     'hasBody' => true,
+    'requestSchema' => 'SupplyPosition',
+    'responseSchema' => 'SupplyPosition',
     'summary' => 'Изменить позицию Приемки',
     'source' => 'paths/documents/supplies/supply-position-by-id.yaml',
   ),
@@ -18823,6 +22222,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateTask',
     'method' => 'PUT',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}',
     'pathParameters' => 
     array (
@@ -18833,6 +22233,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Task',
+    'responseSchema' => 'Task',
     'summary' => 'Обновить задачу',
     'source' => 'paths/dictionaries/tasks/task-by-id.yaml',
   ),
@@ -18840,6 +22242,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateTaskMetadataStateById',
     'method' => 'PUT',
+    'tag' => 'Tasks',
     'path' => 'entity/task/metadata/states/{id}',
     'pathParameters' => 
     array (
@@ -18849,6 +22252,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'State',
+    'responseSchema' => 'State',
     'summary' => 'Обновить тип задачи',
     'source' => 'paths/dictionaries/tasks/task-metadata-state-by-id.yaml',
   ),
@@ -18856,6 +22261,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateTaskNote',
     'method' => 'PUT',
+    'tag' => 'Tasks',
     'path' => 'entity/task/{id}/notes/{noteId}',
     'pathParameters' => 
     array (
@@ -18866,6 +22272,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaskNote',
+    'responseSchema' => 'TaskNote',
     'summary' => 'Обновить комментарий к Задаче',
     'source' => 'paths/dictionaries/tasks/task-note-by-id.yaml',
   ),
@@ -18873,6 +22281,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateTaxRate',
     'method' => 'PUT',
+    'tag' => 'TaxRates',
     'path' => 'entity/taxrate/{id}',
     'pathParameters' => 
     array (
@@ -18883,6 +22292,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'TaxRate',
+    'responseSchema' => 'TaxRate',
     'summary' => 'Обновить ставку НДС',
     'source' => 'paths/dictionaries/taxrates/taxrate-by-id.yaml',
   ),
@@ -18890,6 +22301,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateUom',
     'method' => 'PUT',
+    'tag' => 'Uoms',
     'path' => 'entity/uom/{id}',
     'pathParameters' => 
     array (
@@ -18900,6 +22312,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Uom',
+    'responseSchema' => 'Uom',
     'summary' => 'Обновить единицы измерения',
     'source' => 'paths/dictionaries/uoms/uom-by-id.yaml',
   ),
@@ -18907,6 +22321,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateUserSettings',
     'method' => 'PUT',
+    'tag' => 'UserSettings',
     'path' => 'context/usersettings',
     'pathParameters' => 
     array (
@@ -18915,6 +22330,8 @@ final class OpenApiRouteCatalog
     array (
     ),
     'hasBody' => true,
+    'requestSchema' => 'UserSettings',
+    'responseSchema' => 'UserSettings',
     'summary' => 'Изменить настройки пользователя',
     'source' => 'paths/dictionaries/usersettings/usersettings.yaml',
   ),
@@ -18922,6 +22339,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateVariant',
     'method' => 'PUT',
+    'tag' => 'Variants',
     'path' => 'entity/variant/{id}',
     'pathParameters' => 
     array (
@@ -18932,6 +22350,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Variant',
+    'responseSchema' => 'Variant',
     'summary' => 'Изменить Модификацию',
     'source' => 'paths/dictionaries/variants/variant-by-id.yaml',
   ),
@@ -18939,6 +22359,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateWebhook',
     'method' => 'PUT',
+    'tag' => 'Webhooks',
     'path' => 'entity/webhook/{id}',
     'pathParameters' => 
     array (
@@ -18949,6 +22370,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'Webhook',
+    'responseSchema' => 'Webhook',
     'summary' => 'Изменить вебхук',
     'source' => 'paths/dictionaries/webhooks/webhook-by-id.yaml',
   ),
@@ -18956,6 +22379,7 @@ final class OpenApiRouteCatalog
   array (
     'operationId' => 'updateWebhookStock',
     'method' => 'PUT',
+    'tag' => 'WebhookStocks',
     'path' => 'entity/webhookstock/{id}',
     'pathParameters' => 
     array (
@@ -18966,6 +22390,8 @@ final class OpenApiRouteCatalog
       0 => 'expand',
     ),
     'hasBody' => true,
+    'requestSchema' => 'WebhookStock',
+    'responseSchema' => 'WebhookStock',
     'summary' => 'Изменить вебхук на изменение остатков',
     'source' => 'paths/dictionaries/webhookstocks/webhookstock-by-id.yaml',
   ),
