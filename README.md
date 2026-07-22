@@ -6,7 +6,7 @@
 endpoints for the MoySklad JSON API:
 
 - Bearer auth, retry (429 / internal rate-limit code 1073 / 5xx), proactive rate-limit backoff via
-  `X-RateLimit-Remaining`, and a local Redis-based concurrency guard (`Redis::throttle`);
+  `X-RateLimit-Remaining`, local Redis-based rate/concurrency guards, and outgoing payload checks;
 - a two-state circuit breaker (auth / server) that stops hammering a dead or misconfigured account;
 - endpoints for products, bundles, product folders, counterparties and customer orders — all plain
   array in/out, no Eloquent, no app-specific DTOs;
@@ -41,8 +41,8 @@ domain models.
 
 - PHP `^8.3 || ^8.4`
 - Laravel components `^12.0 || ^13.0`
-- A Redis connection usable by `Illuminate\Support\Facades\Redis::throttle()` (used for the local
-  concurrency guard — see [Rate limiting](#rate-limiting)).
+- A Redis connection usable by `Illuminate\Support\Facades\Redis::throttle()` and `Redis::funnel()`
+  (used for local rate/concurrency guards — see [Rate limiting](#rate-limiting)).
 
 ## Installation
 
@@ -91,6 +91,7 @@ return [
 
     'connect_timeout' => (int) env('MOYSKLAD_CONNECT_TIMEOUT', 10),
     'timeout' => (int) env('MOYSKLAD_TIMEOUT', 30),
+    'allow_redirects' => (bool) env('MOYSKLAD_ALLOW_REDIRECTS', true),
 
     'retry' => [
         'max_attempts' => (int) env('MOYSKLAD_RETRY_MAX', 3),
@@ -107,6 +108,15 @@ return [
         'remaining_threshold' => (int) env('MOYSKLAD_RATE_LIMIT_THRESHOLD', 5),
         'redis_requests' => (int) env('MOYSKLAD_REDIS_REQUESTS', 45),
         'redis_window' => (int) env('MOYSKLAD_REDIS_WINDOW', 3),
+        'block_seconds' => (int) env('MOYSKLAD_REDIS_BLOCK_SECONDS', 5),
+        'account_concurrency' => (int) env('MOYSKLAD_ACCOUNT_CONCURRENCY', 20),
+        'user_concurrency' => (int) env('MOYSKLAD_USER_CONCURRENCY', 5),
+        'redis_key' => env('MOYSKLAD_REDIS_KEY', 'moysklad-client'),
+    ],
+
+    'payload' => [
+        'max_bytes' => (int) env('MOYSKLAD_PAYLOAD_MAX_BYTES', 20 * 1024 * 1024),
+        'max_array_items' => (int) env('MOYSKLAD_PAYLOAD_MAX_ARRAY_ITEMS', 1000),
     ],
 
     // Account-level defaults some consumers need for Organization/Store meta (e.g. when creating
@@ -186,17 +196,20 @@ $this->app->bind(MoySkladNotifierInterface::class, TelegramMoySkladNotifier::cla
 
 ## Rate limiting
 
-Two layers, both automatic:
+Three layers, all automatic:
 
 1. **Proactive**: if the response's `X-RateLimit-Remaining` header drops to
    `rate_limit.remaining_threshold` or below, the client sleeps for `X-Lognex-Retry-After`
    milliseconds before continuing — avoiding a 429 rather than reacting to one.
-2. **Local concurrency guard**: every request is wrapped in
-   `Redis::throttle('moysklad-client.rate_limit')->allow(rate_limit.redis_requests)->every(rate_limit.redis_window)`,
-   which limits how many requests this process (and any others sharing the same Redis) can fire
-   concurrently. **This requires a working Redis connection** usable by `Illuminate\Support\Facades\
-   Redis` — if your app doesn't run Redis, either add it or fork the client to swap this for a
-   different concurrency primitive before using this package in production.
+2. **Account request rate**: every request is wrapped in
+   `Redis::throttle(...)->allow(rate_limit.redis_requests)->every(rate_limit.redis_window)`, matching
+   MoySklad's default 45 requests / 3 seconds account limit.
+3. **Local concurrency guard**: each request also passes through two `Redis::funnel()` guards:
+   `rate_limit.account_concurrency` (default 20) and `rate_limit.user_concurrency` (default 5).
+
+The client validates outgoing JSON before sending it: arrays over `payload.max_array_items` and bodies
+over `payload.max_bytes` fail locally with `MoySkladException`. **All rate/concurrency guards require
+a working Redis connection** usable by `Illuminate\Support\Facades\Redis`.
 
 ## Queue job middleware
 

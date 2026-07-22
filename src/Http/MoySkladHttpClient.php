@@ -8,8 +8,8 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladApiDisabledException;
@@ -23,7 +23,8 @@ use PkmStudio\MoySkladClient\Traits\HidesTokensInLogs;
  *  - Bearer-авторизация и обязательный gzip;
  *  - retry при 429 / 1073 / 5xx с паузами через usleep;
  *  - превентивное торможение по X-RateLimit-Remaining;
- *  - защита от параллельных запросов нескольких воркеров через Redis::throttle;
+ *  - локальный rate/concurrency-limit через Redis;
+ *  - проверки payload перед отправкой;
  *  - безопасное логирование (токен маскируется);
  *  - оповещение об исходе через {@see MoySkladRequestSucceeded}/{@see MoySkladRequestFailed}
  *    (без слушателей по умолчанию — точка расширения для потребителя пакета).
@@ -36,11 +37,40 @@ class MoySkladHttpClient implements MoySkladClientInterface
     use HidesTokensInLogs;
 
     /** МойСклад-код ошибки "превышен лимит параллельных запросов". */
-    private const MS_ERROR_PARALLEL_LIMIT = 1073;
+    private const int MS_ERROR_PARALLEL_LIMIT = 1073;
+
+    private readonly MoySkladRateLimiter $rateLimiter;
+
+    private readonly MoySkladPayloadGuard $payloadGuard;
 
     public function __construct(
         private readonly MoySkladCircuitBreaker $circuit,
-    ) {}
+        ?MoySkladRateLimiter $rateLimiter = null,
+        ?MoySkladPayloadGuard $payloadGuard = null,
+    ) {
+        $this->rateLimiter = $rateLimiter ?? new MoySkladRateLimiter;
+        $this->payloadGuard = $payloadGuard ?? new MoySkladPayloadGuard;
+    }
+
+    /**
+     * Выполняет универсальный запрос к МойСклад API.
+     *
+     * @throws MoySkladException
+     */
+    public function send(MoySkladRequest $request): MoySkladResponse
+    {
+        try {
+            $response = $this->attemptRequest($request);
+        } catch (MoySkladException $e) {
+            Event::dispatch(new MoySkladRequestFailed($request->method, $request->uri, $e));
+
+            throw $e;
+        }
+
+        Event::dispatch(new MoySkladRequestSucceeded($request->method, $request->uri, $response->array()));
+
+        return $response;
+    }
 
     /**
      * Выполняет GET-запрос к МойСклад API.
@@ -50,7 +80,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function get(string $uri, array $query = []): array
     {
-        return $this->request('GET', $uri, ['query' => $query]);
+        return $this->send(MoySkladRequest::get($uri, $query))->array();
     }
 
     /**
@@ -61,7 +91,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function post(string $uri, array $data = []): array
     {
-        return $this->request('POST', $uri, ['json' => $data]);
+        return $this->send(MoySkladRequest::post($uri, $data))->array();
     }
 
     /**
@@ -72,7 +102,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function put(string $uri, array $data = []): array
     {
-        return $this->request('PUT', $uri, ['json' => $data]);
+        return $this->send(MoySkladRequest::put($uri, $data))->array();
     }
 
     /**
@@ -83,63 +113,37 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function patch(string $uri, array $data = []): array
     {
-        return $this->request('PATCH', $uri, ['json' => $data]);
+        return $this->send(MoySkladRequest::patch($uri, $data))->array();
     }
 
     /**
      * Выполняет DELETE-запрос к МойСклад API.
+     *
+     * @param  array<string, mixed>  $query
      */
-    public function delete(string $uri): void
+    public function delete(string $uri, array $query = []): void
     {
-        $this->request('DELETE', $uri);
+        $this->send(MoySkladRequest::delete($uri, $query));
     }
 
     /**
-     * Выполняет запрос к МойСклад API с retry/circuit-breaker/rate-limit защитой.
+     * Выполняет цикл retry/circuit-breaker/rate-limit для одного логического запроса.
      *
      * Шаги:
      * - Проверить circuit breaker перед каждой попыткой.
-     * - Отправить запрос через throttledSend (Redis-ограничение параллелизма).
+     * - Отправить запрос через MoySkladRateLimiter (Redis rate/concurrency limits).
      * - При 2xx — зафиксировать успех в circuit breaker и вернуть тело ответа.
      * - При 401 — открыть auth-предохранитель и бросить MoySkladApiDisabledException.
      * - При 429/1073 — ждать и повторить; при исчерпании попыток бросить исключение.
      * - При 5xx — считать ошибки; при достижении порога открыть server-предохранитель.
      * - При прочих 4xx — немедленно бросить исключение без retry.
      *
-     * @param  array<string, mixed>  $options
-     * @return array<string, mixed>
-     *
      * @throws MoySkladException
      */
-    private function request(string $method, string $uri, array $options = []): array
+    private function attemptRequest(MoySkladRequest $request): MoySkladResponse
     {
-        try {
-            $response = $this->attemptRequest($method, $uri, $options);
-        } catch (MoySkladException $e) {
-            Event::dispatch(new MoySkladRequestFailed($method, $uri, $e));
+        $this->payloadGuard->guard($request->json);
 
-            throw $e;
-        }
-
-        Event::dispatch(new MoySkladRequestSucceeded($method, $uri, $response));
-
-        return $response;
-    }
-
-    /**
-     * Выполняет цикл retry/circuit-breaker/rate-limit для одного логического запроса.
-     *
-     * Вынесено из request() отдельным методом, чтобы там остался единственный вход/выход из
-     * цикла — это даёт ровно одну точку диспатча {@see MoySkladRequestSucceeded}/
-     * {@see MoySkladRequestFailed} независимо от того, на какой попытке/статусе решился исход.
-     *
-     * @param  array<string, mixed>  $options
-     * @return array<string, mixed>
-     *
-     * @throws MoySkladException
-     */
-    private function attemptRequest(string $method, string $uri, array $options = []): array
-    {
         $maxAttempts = (int) config('moysklad-client.retry.max_attempts', 3);
         $sleepMs = (int) config('moysklad-client.retry.sleep_ms', 1000);
 
@@ -147,7 +151,8 @@ class MoySkladHttpClient implements MoySkladClientInterface
             $this->circuit->guard();
 
             try {
-                $response = $this->throttledSend($method, $uri, $options);
+                /** @var Response $response */
+                $response = $this->rateLimiter->run(fn () => $this->dispatch($request));
             } catch (MoySkladException $e) {
                 if ($attempt < $maxAttempts) {
                     usleep($sleepMs * 1_000);
@@ -162,7 +167,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
             if ($response->successful()) {
                 $this->circuit->recordSuccess();
 
-                return $response->json() ?? [];
+                return $this->toMoySkladResponse($response, $request->responseMode);
             }
 
             $status = $response->status();
@@ -177,13 +182,13 @@ class MoySkladHttpClient implements MoySkladClientInterface
 
             if ($status === 429 || $this->isMsError($response, self::MS_ERROR_PARALLEL_LIMIT)) {
                 if ($attempt < $maxAttempts) {
-                    usleep($sleepMs * 1_000);
+                    usleep($this->retryAfterMs($response, $sleepMs) * 1_000);
 
                     continue;
                 }
 
                 throw new MoySkladException(
-                    "МойСклад: rate limit, исчерпаны все попытки ({$maxAttempts}). {$method} {$uri}"
+                    "МойСклад: rate limit, исчерпаны все попытки ({$maxAttempts}). {$request->method} {$request->uri}"
                 );
             }
 
@@ -206,44 +211,14 @@ class MoySkladHttpClient implements MoySkladClientInterface
                 }
 
                 throw new MoySkladException(
-                    "МойСклад: ошибка сервера {$status}, исчерпаны все попытки ({$maxAttempts}). {$method} {$uri}"
+                    "МойСклад: ошибка сервера {$status}, исчерпаны все попытки ({$maxAttempts}). {$request->method} {$request->uri}"
                 );
             }
 
-            $this->throwFromResponse($response, $method, $uri, $options);
+            $this->throwFromResponse($response, $request);
         }
 
-        throw new MoySkladException("МойСклад: непредвиденный выход из цикла. {$method} {$uri}");
-    }
-
-    /**
-     * Оборачивает HTTP-вызов в Redis::throttle для ограничения параллельных запросов.
-     *
-     * Шаги:
-     * - Взять лимиты requests/window из конфига.
-     * - Ждать до 5 сек, пока освободится слот (block(5)).
-     * - При получении слота — выполнить send(); иначе — бросить MoySkladException.
-     *
-     * @param  array<string, mixed>  $options
-     */
-    private function throttledSend(string $method, string $uri, array $options): Response
-    {
-        $requests = (int) config('moysklad-client.rate_limit.redis_requests', 45);
-        $window = (int) config('moysklad-client.rate_limit.redis_window', 3);
-
-        /** @var Response $response */
-        $response = Redis::throttle('moysklad-client.rate_limit')
-            ->allow($requests)
-            ->every($window)
-            ->block(5)
-            ->then(
-                fn () => $this->send($method, $uri, $options),
-                fn () => throw new MoySkladException(
-                    "МойСклад: локальный rate-limit превышен (Redis throttle {$requests} req/{$window}s)."
-                ),
-            );
-
-        return $response;
+        throw new MoySkladException("МойСклад: непредвиденный выход из цикла. {$request->method} {$request->uri}");
     }
 
     /**
@@ -253,28 +228,45 @@ class MoySkladHttpClient implements MoySkladClientInterface
      * - Собрать полный URL из base_url + uri.
      * - Настроить HTTP-клиент: Bearer-токен, gzip, таймауты.
      * - Выполнить запрос методом match по HTTP-методу.
-     *
-     * @param  array<string, mixed>  $options
      */
-    private function send(string $method, string $uri, array $options): Response
+    private function dispatch(MoySkladRequest $request): Response
     {
-        $url = rtrim((string) config('moysklad-client.base_url'), '/').'/'.ltrim($uri, '/');
+        $url = rtrim((string) config('moysklad-client.base_url'), '/').'/'.ltrim($request->uri, '/');
 
         $pending = Http::withToken((string) config('moysklad-client.token'))
-            ->withHeaders([
+            ->withHeaders(array_merge([
                 'Accept' => 'application/json;charset=utf-8',
                 'Accept-Encoding' => 'gzip',
+            ], $request->headers))
+            ->withOptions([
+                'connect_timeout' => config('moysklad-client.connect_timeout', 3),
+                'allow_redirects' => (bool) config('moysklad-client.allow_redirects', true),
             ])
-            ->withOptions(['connect_timeout' => config('moysklad-client.connect_timeout', 3)])
             ->timeout((int) config('moysklad-client.timeout', 10));
 
-        return match ($method) {
-            'GET' => $pending->get($url, $options['query'] ?? []),
-            'POST' => $pending->post($url, $options['json'] ?? []),
-            'PUT' => $pending->put($url, $options['json'] ?? []),
-            'PATCH' => $pending->patch($url, $options['json'] ?? []),
-            'DELETE' => $pending->delete($url),
+        return match ($request->method) {
+            'GET' => $pending->get($url, $request->query),
+            'POST' => $pending->send('POST', $url, ['query' => $request->query, 'json' => $request->json]),
+            'PUT' => $pending->send('PUT', $url, ['query' => $request->query, 'json' => $request->json]),
+            'PATCH' => $pending->send('PATCH', $url, ['query' => $request->query, 'json' => $request->json]),
+            'DELETE' => $pending->send('DELETE', $url, ['query' => $request->query]),
         };
+    }
+
+    private function toMoySkladResponse(Response $response, MoySkladResponseMode $mode): MoySkladResponse
+    {
+        return new MoySkladResponse(
+            status: $response->status(),
+            headers: $response->headers(),
+            json: match ($mode) {
+                MoySkladResponseMode::Json => $response->json() ?? [],
+                MoySkladResponseMode::Empty,
+                MoySkladResponseMode::Binary,
+                MoySkladResponseMode::Redirect => [],
+            },
+            body: $response->body(),
+            mode: $mode,
+        );
     }
 
     /**
@@ -300,6 +292,13 @@ class MoySkladHttpClient implements MoySkladClientInterface
             $sleepUs = ($retryAfterMs > 0 ? $retryAfterMs : 1000) * 1_000;
             usleep($sleepUs);
         }
+    }
+
+    private function retryAfterMs(Response $response, int $fallbackMs): int
+    {
+        $retryAfter = (int) $response->header('X-Lognex-Retry-After');
+
+        return $retryAfter > 0 ? $retryAfter : $fallbackMs;
     }
 
     /**
@@ -328,11 +327,9 @@ class MoySkladHttpClient implements MoySkladClientInterface
      * - Залогировать контекст запроса и ответа через Log::error.
      * - Бросить MoySkladException с HTTP-статусом и текстом ошибки.
      *
-     * @param  array<string, mixed>  $options
-     *
      * @throws MoySkladException
      */
-    private function throwFromResponse(Response $response, string $method, string $uri, array $options = []): never
+    private function throwFromResponse(Response $response, MoySkladRequest $request): never
     {
         $errors = (array) $response->json('errors', []);
         $first = $errors[0] ?? [];
@@ -340,12 +337,12 @@ class MoySkladHttpClient implements MoySkladClientInterface
         $msCode = $first['code'] ?? null;
 
         Log::error('MoySkladClient: ошибка запроса.', $this->sanitizeForLog([
-            'method' => $method,
-            'uri' => $uri,
+            'method' => $request->method,
+            'uri' => $request->uri,
             'status' => $response->status(),
             'ms_code' => $msCode,
             'ms_error' => $message,
-            'payload' => $options['json'] ?? $options['query'] ?? [],
+            'payload' => $request->json !== [] ? $request->json : $request->query,
         ]));
 
         throw new MoySkladException(

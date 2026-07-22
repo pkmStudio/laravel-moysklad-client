@@ -19,6 +19,7 @@ return [
      */
     'connect_timeout' => (int) env('MOYSKLAD_CONNECT_TIMEOUT', 10),
     'timeout' => (int) env('MOYSKLAD_TIMEOUT', 30),
+    'allow_redirects' => (bool) env('MOYSKLAD_ALLOW_REDIRECTS', true),
 
     /*
      * Количество попыток при ошибках 429 / 1073 (внутренний код МойСклад "rate limit") / 5xx.
@@ -55,6 +56,20 @@ return [
         'remaining_threshold' => (int) env('MOYSKLAD_RATE_LIMIT_THRESHOLD', 5),
         'redis_requests' => (int) env('MOYSKLAD_REDIS_REQUESTS', 45),
         'redis_window' => (int) env('MOYSKLAD_REDIS_WINDOW', 3),
+        'block_seconds' => (int) env('MOYSKLAD_REDIS_BLOCK_SECONDS', 5),
+        'account_concurrency' => (int) env('MOYSKLAD_ACCOUNT_CONCURRENCY', 20),
+        'user_concurrency' => (int) env('MOYSKLAD_USER_CONCURRENCY', 5),
+        'redis_key' => env('MOYSKLAD_REDIS_KEY', 'moysklad-client'),
+    ],
+
+    /*
+     * Payload limits.
+     * МойСклад ограничивает тело одного запроса 20 МБ и массивы 1000 элементами.
+     * Проверяем это локально до отправки, чтобы не тратить rate-limit и получить понятную ошибку.
+     */
+    'payload' => [
+        'max_bytes' => (int) env('MOYSKLAD_PAYLOAD_MAX_BYTES', 20 * 1024 * 1024),
+        'max_array_items' => (int) env('MOYSKLAD_PAYLOAD_MAX_ARRAY_ITEMS', 1000),
     ],
 
     /*

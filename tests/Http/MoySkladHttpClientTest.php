@@ -4,47 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladApiDisabledException;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
-
-/**
- * Заменяет Redis::throttle() на фейковый builder, который всегда сразу отдаёт слот (или всегда
- * "отказывает", если $granted=false) — реальный Redis для этих тестов не нужен, интересует только
- * логика retry/circuit-breaker самого MoySkladHttpClient.
- */
-function fakeRedisThrottle(bool $granted = true): void
-{
-    $builder = new class($granted)
-    {
-        public function __construct(private readonly bool $granted) {}
-
-        public function allow($n)
-        {
-            return $this;
-        }
-
-        public function every($n)
-        {
-            return $this;
-        }
-
-        public function block($n)
-        {
-            return $this;
-        }
-
-        public function then(callable $success, callable $failure)
-        {
-            return $this->granted ? $success() : $failure();
-        }
-    };
-
-    Redis::shouldReceive('throttle')->andReturn($builder);
-}
 
 beforeEach(function () {
     Cache::flush();

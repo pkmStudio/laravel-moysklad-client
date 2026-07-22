@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Contracts;
 
+use PkmStudio\MoySkladClient\Http\MoySkladRequest;
+use PkmStudio\MoySkladClient\Http\MoySkladResponse;
+
 /**
  * Контракт HTTP-клиента для работы с API МойСклад.
  *
@@ -14,6 +17,11 @@ namespace PkmStudio\MoySkladClient\Contracts;
  */
 interface MoySkladClientInterface
 {
+    /**
+     * Выполняет универсальный запрос.
+     */
+    public function send(MoySkladRequest $request): MoySkladResponse;
+
     /**
      * Выполняет GET-запрос.
      *
@@ -48,6 +56,8 @@ interface MoySkladClientInterface
 
     /**
      * Выполняет DELETE-запрос.
+     *
+     * @param  array<string, mixed>  $query
      */
-    public function delete(string $uri): void;
+    public function delete(string $uri, array $query = []): void;
 }

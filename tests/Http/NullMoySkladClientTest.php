@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use PkmStudio\MoySkladClient\Http\NullMoySkladClient;
+use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
 beforeEach(function () {
     $this->client = new NullMoySkladClient;
@@ -18,3 +19,10 @@ it('returns an empty array for every read/write method without touching the netw
 it('does not throw on delete', function () {
     $this->client->delete('entity/product/1');
 })->throwsNoExceptions();
+
+it('returns an empty normalized response for universal send', function () {
+    $response = $this->client->send(MoySkladRequest::get('entity/product'));
+
+    expect($response->status)->toBe(204);
+    expect($response->array())->toBe([]);
+});

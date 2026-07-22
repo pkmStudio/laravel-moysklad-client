@@ -9,6 +9,8 @@ use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
+use PkmStudio\MoySkladClient\Http\MoySkladPayloadGuard;
+use PkmStudio\MoySkladClient\Http\MoySkladRateLimiter;
 use PkmStudio\MoySkladClient\Http\NullMoySkladClient;
 use PkmStudio\MoySkladClient\Notifications\NullMoySkladNotifier;
 
@@ -39,6 +41,8 @@ class MoySkladClientServiceProvider extends ServiceProvider
         $this->app->singleton(MoySkladHttpClient::class, static function ($app): MoySkladHttpClient {
             return new MoySkladHttpClient(
                 circuit: $app->make(MoySkladCircuitBreaker::class),
+                rateLimiter: $app->make(MoySkladRateLimiter::class),
+                payloadGuard: $app->make(MoySkladPayloadGuard::class),
             );
         });
 

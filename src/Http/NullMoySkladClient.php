@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Support\Facades\Log;
+use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 
 /**
@@ -15,37 +16,41 @@ use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
  */
 class NullMoySkladClient implements MoySkladClientInterface
 {
+    public function send(MoySkladRequest $request): MoySkladResponse
+    {
+        $this->log($request->method, $request->uri);
+
+        return new MoySkladResponse(
+            status: 204,
+            mode: $request->responseMode === MoySkladResponseMode::Json
+                ? MoySkladResponseMode::Empty
+                : $request->responseMode,
+        );
+    }
+
     public function get(string $uri, array $query = []): array
     {
-        $this->log('GET', $uri);
-
-        return [];
+        return $this->send(MoySkladRequest::get($uri, $query))->array();
     }
 
     public function post(string $uri, array $data = []): array
     {
-        $this->log('POST', $uri);
-
-        return [];
+        return $this->send(MoySkladRequest::post($uri, $data))->array();
     }
 
     public function put(string $uri, array $data = []): array
     {
-        $this->log('PUT', $uri);
-
-        return [];
+        return $this->send(MoySkladRequest::put($uri, $data))->array();
     }
 
     public function patch(string $uri, array $data = []): array
     {
-        $this->log('PATCH', $uri);
-
-        return [];
+        return $this->send(MoySkladRequest::patch($uri, $data))->array();
     }
 
-    public function delete(string $uri): void
+    public function delete(string $uri, array $query = []): void
     {
-        $this->log('DELETE', $uri);
+        $this->send(MoySkladRequest::delete($uri, $query));
     }
 
     private function log(string $method, string $uri): void

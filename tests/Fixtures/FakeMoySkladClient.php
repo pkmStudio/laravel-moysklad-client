@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Tests\Fixtures;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Http\MoySkladRequest;
+use PkmStudio\MoySkladClient\Http\MoySkladResponse;
 
 /**
  * Фейковый клиент МойСклад для тестов Endpoint-классов — не ходит в сеть, отвечает
@@ -28,36 +30,41 @@ final class FakeMoySkladClient implements MoySkladClientInterface
         $this->responses[$method.' '.$uri] = $response;
     }
 
+    public function send(MoySkladRequest $request): MoySkladResponse
+    {
+        $payload = $request->json !== [] ? $request->json : $request->query;
+
+        $this->calls[] = ['method' => $request->method, 'uri' => $request->uri, 'payload' => $payload];
+
+        return new MoySkladResponse(
+            status: 200,
+            json: $this->responses[$request->method.' '.$request->uri] ?? $payload,
+            mode: $request->responseMode,
+        );
+    }
+
     public function get(string $uri, array $query = []): array
     {
-        $this->calls[] = ['method' => 'GET', 'uri' => $uri, 'payload' => $query];
-
-        return $this->responses['GET '.$uri] ?? [];
+        return $this->send(MoySkladRequest::get($uri, $query))->array();
     }
 
     public function post(string $uri, array $data = []): array
     {
-        $this->calls[] = ['method' => 'POST', 'uri' => $uri, 'payload' => $data];
-
-        return $this->responses['POST '.$uri] ?? $data;
+        return $this->send(MoySkladRequest::post($uri, $data))->array();
     }
 
     public function put(string $uri, array $data = []): array
     {
-        $this->calls[] = ['method' => 'PUT', 'uri' => $uri, 'payload' => $data];
-
-        return $this->responses['PUT '.$uri] ?? $data;
+        return $this->send(MoySkladRequest::put($uri, $data))->array();
     }
 
     public function patch(string $uri, array $data = []): array
     {
-        $this->calls[] = ['method' => 'PATCH', 'uri' => $uri, 'payload' => $data];
-
-        return $this->responses['PATCH '.$uri] ?? $data;
+        return $this->send(MoySkladRequest::patch($uri, $data))->array();
     }
 
-    public function delete(string $uri): void
+    public function delete(string $uri, array $query = []): void
     {
-        $this->calls[] = ['method' => 'DELETE', 'uri' => $uri, 'payload' => []];
+        $this->send(MoySkladRequest::delete($uri, $query));
     }
 }
