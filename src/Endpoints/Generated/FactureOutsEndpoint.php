@@ -6,7 +6,6 @@ namespace PkmStudio\MoySkladClient\Endpoints\Generated;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
 use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\MoySkladFilter;
 
 /**
  * Endpoint группы `FactureOuts` из Remap 1.2.
@@ -396,12 +395,12 @@ final readonly class FactureOutsEndpoint extends AbstractGeneratedEndpoint
      * @param int $limit Query-параметр `limit`.
      * @param int $offset Query-параметр `offset`.
      * @param string|null $search Query-параметр `search`.
-     * @param string|MoySkladFilter|null $filter Query-параметр `filter`.
+     * @param string|\Stringable|null $filter Query-параметр `filter`.
      * @param string|null $expand Query-параметр `expand`.
      * @param string|null $order Query-параметр `order`.
      * @return FactureOutListDto
      */
-    public function getFactureOuts(int $limit = 1000, int $offset = 0, ?string $search = null, string|MoySkladFilter|null $filter = null, ?string $expand = null, ?string $order = null): \PkmStudio\MoySkladClient\DTOs\Generated\FactureOutListDto
+    public function getFactureOuts(int $limit = 1000, int $offset = 0, ?string $search = null, string|\Stringable|null $filter = null, ?string $expand = null, ?string $order = null): \PkmStudio\MoySkladClient\DTOs\Generated\FactureOutListDto
     {
         $response = $this->operation(
             'getFactureOuts',

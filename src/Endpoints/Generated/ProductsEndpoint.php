@@ -6,7 +6,6 @@ namespace PkmStudio\MoySkladClient\Endpoints\Generated;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
 use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\MoySkladFilter;
 
 /**
  * Endpoint группы `Products` из Remap 1.2.
@@ -484,13 +483,13 @@ final readonly class ProductsEndpoint extends AbstractGeneratedEndpoint
      * @param int $limit Query-параметр `limit`.
      * @param int $offset Query-параметр `offset`.
      * @param string|null $search Query-параметр `search`.
-     * @param string|MoySkladFilter|null $filter Query-параметр `filter`.
+     * @param string|\Stringable|null $filter Query-параметр `filter`.
      * @param string|null $expand Query-параметр `expand`.
      * @param string|null $order Query-параметр `order`.
      * @param string|null $fields Query-параметр `fields`.
      * @return ProductListDto
      */
-    public function getProducts(int $limit = 1000, int $offset = 0, ?string $search = null, string|MoySkladFilter|null $filter = null, ?string $expand = null, ?string $order = null, ?string $fields = null): \PkmStudio\MoySkladClient\DTOs\Generated\ProductListDto
+    public function getProducts(int $limit = 1000, int $offset = 0, ?string $search = null, string|\Stringable|null $filter = null, ?string $expand = null, ?string $order = null, ?string $fields = null): \PkmStudio\MoySkladClient\DTOs\Generated\ProductListDto
     {
         $response = $this->operation(
             'getProducts',

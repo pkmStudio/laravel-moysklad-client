@@ -116,7 +116,6 @@ namespace PkmStudio\\MoySkladClient\\Endpoints\\Generated;
 
 use PkmStudio\\MoySkladClient\\Contracts\\MoySkladDtoInterface;
 use PkmStudio\\MoySkladClient\\DTOs\\MoySkladDtoCollection;
-use PkmStudio\\MoySkladClient\\Filters\\MoySkladFilter;
 
 /**
  * Endpoint группы `{$tag}` из Remap 1.2.
@@ -282,7 +281,7 @@ function methodParameters(array $operation): string
         $parameters[] = match ($parameter) {
             'limit' => 'int $limit = 1000',
             'offset' => 'int $offset = 0',
-            'filter' => 'string|MoySkladFilter|null $filter = null',
+            'filter' => 'string|\\Stringable|null $filter = null',
             default => '?string $'.$variable.' = null',
         };
     }
@@ -339,7 +338,7 @@ function parameterDocs(array $operation): string
     foreach ($operation['queryParameters'] as $parameter) {
         $type = match ($parameter) {
             'limit', 'offset' => 'int',
-            'filter' => 'string|MoySkladFilter|null',
+            'filter' => 'string|\\Stringable|null',
             default => 'string|null',
         };
 

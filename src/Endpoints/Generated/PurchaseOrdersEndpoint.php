@@ -6,7 +6,6 @@ namespace PkmStudio\MoySkladClient\Endpoints\Generated;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
 use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\MoySkladFilter;
 
 /**
  * Endpoint группы `PurchaseOrders` из Remap 1.2.

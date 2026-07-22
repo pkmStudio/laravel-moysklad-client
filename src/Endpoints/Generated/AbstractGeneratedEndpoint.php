@@ -8,7 +8,6 @@ use PkmStudio\MoySkladClient\Api\RemapApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
 use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\MoySkladFilter;
 
 abstract readonly class AbstractGeneratedEndpoint
 {
@@ -58,7 +57,7 @@ abstract readonly class AbstractGeneratedEndpoint
     private function query(array $query): array
     {
         return array_filter(array_map(
-            static fn (mixed $value): mixed => $value instanceof MoySkladFilter ? (string) $value : $value,
+            static fn (mixed $value): mixed => $value instanceof \Stringable ? (string) $value : $value,
             $query,
         ), static fn (mixed $value): bool => $value !== null && $value !== '');
     }

@@ -6,7 +6,6 @@ namespace PkmStudio\MoySkladClient\Endpoints\Generated;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
 use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\MoySkladFilter;
 
 /**
  * Endpoint группы `SalePlatforms` из Remap 1.2.
@@ -49,10 +48,10 @@ final readonly class SalePlatformsEndpoint extends AbstractGeneratedEndpoint
      * @param int $limit Query-параметр `limit`.
      * @param int $offset Query-параметр `offset`.
      * @param string|null $search Query-параметр `search`.
-     * @param string|MoySkladFilter|null $filter Query-параметр `filter`.
+     * @param string|\Stringable|null $filter Query-параметр `filter`.
      * @return SalePlatformListDto
      */
-    public function getSalePlatforms(int $limit = 1000, int $offset = 0, ?string $search = null, string|MoySkladFilter|null $filter = null): \PkmStudio\MoySkladClient\DTOs\Generated\SalePlatformListDto
+    public function getSalePlatforms(int $limit = 1000, int $offset = 0, ?string $search = null, string|\Stringable|null $filter = null): \PkmStudio\MoySkladClient\DTOs\Generated\SalePlatformListDto
     {
         $response = $this->operation(
             'getSalePlatforms',

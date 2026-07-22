@@ -6,7 +6,6 @@ namespace PkmStudio\MoySkladClient\Endpoints\Generated;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
 use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\MoySkladFilter;
 
 /**
  * Endpoint группы `ProductFolders` из Remap 1.2.
@@ -151,12 +150,12 @@ final readonly class ProductFoldersEndpoint extends AbstractGeneratedEndpoint
      * @param int $limit Query-параметр `limit`.
      * @param int $offset Query-параметр `offset`.
      * @param string|null $search Query-параметр `search`.
-     * @param string|MoySkladFilter|null $filter Query-параметр `filter`.
+     * @param string|\Stringable|null $filter Query-параметр `filter`.
      * @param string|null $expand Query-параметр `expand`.
      * @param string|null $order Query-параметр `order`.
      * @return ProductFolderListDto
      */
-    public function getProductFolders(int $limit = 1000, int $offset = 0, ?string $search = null, string|MoySkladFilter|null $filter = null, ?string $expand = null, ?string $order = null): \PkmStudio\MoySkladClient\DTOs\Generated\ProductFolderListDto
+    public function getProductFolders(int $limit = 1000, int $offset = 0, ?string $search = null, string|\Stringable|null $filter = null, ?string $expand = null, ?string $order = null): \PkmStudio\MoySkladClient\DTOs\Generated\ProductFolderListDto
     {
         $response = $this->operation(
             'getProductFolders',
