@@ -12,6 +12,7 @@ use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CustomerOrderEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\ProductEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\ProductFolderEndpoint;
+use PkmStudio\MoySkladClient\Generated\GeneratedEndpointAccessors;
 
 /**
  * Главный вход в пакет `pkmstudio/moysklad-client`.
@@ -22,6 +23,8 @@ use PkmStudio\MoySkladClient\Endpoints\ProductFolderEndpoint;
  */
 class MoySkladClientSdk
 {
+    use GeneratedEndpointAccessors;
+
     public function __construct(
         private readonly MoySkladClientInterface $client,
     ) {}
