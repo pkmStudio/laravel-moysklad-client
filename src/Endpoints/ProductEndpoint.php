@@ -11,6 +11,8 @@ use PkmStudio\MoySkladClient\Traits\BuildsMeta;
 
 /**
  * Endpoint работы с товарами (`product`) в МойСклад.
+ *
+ * @deprecated Используйте PkmStudio\MoySkladClient\Api\ProductsApi и DTOs/*.
  */
 class ProductEndpoint
 {

@@ -21,6 +21,7 @@ final readonly class MoySkladResponse
         public array $json = [],
         public string $body = '',
         public MoySkladResponseMode $mode = MoySkladResponseMode::Json,
+        public bool $fromCache = false,
     ) {}
 
     /**

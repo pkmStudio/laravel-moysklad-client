@@ -8,8 +8,8 @@ for the MoySklad JSON API:
 - Bearer auth, retry (429 / internal rate-limit code 1073 / 5xx), proactive rate-limit backoff via
   `X-RateLimit-Remaining`, local Redis-based rate/concurrency guards, and outgoing payload checks;
 - a two-state circuit breaker (auth / server) that stops hammering a dead or misconfigured account;
-- endpoints for products, bundles, product folders, counterparties and customer orders, with legacy
-  array compatibility while the public API moves to package DTOs;
+- SDK-style APIs with package DTOs, plus deprecated legacy endpoints for products, bundles, product
+  folders, counterparties and customer orders while existing consumers migrate;
 - a queue job middleware that releases a job (instead of failing it) while the circuit is open;
 - a `NullMoySkladClient` no-op implementation for dev/test environments without a real token;
 - `MoySkladRequestSucceeded`/`MoySkladRequestFailed` events after every request, with no listeners
@@ -119,6 +119,17 @@ return [
         'max_array_items' => (int) env('MOYSKLAD_PAYLOAD_MAX_ARRAY_ITEMS', 1000),
     ],
 
+    'cache' => [
+        'enabled' => (bool) env('MOYSKLAD_CACHE_ENABLED', false),
+        'store' => env('MOYSKLAD_CACHE_STORE'),
+        'prefix' => env('MOYSKLAD_CACHE_PREFIX', 'moysklad-client'),
+        'default_ttl' => (int) env('MOYSKLAD_CACHE_TTL', 300),
+        'ttl' => [
+            'entity/product/metadata' => 3600,
+            'entity/product' => 300,
+        ],
+    ],
+
     // Account-level defaults some consumers need for Organization/Store meta (e.g. when creating
     // customer orders). Not used by the client/endpoints themselves. No hardcoded default —
     // each application must set its own account's UUIDs.
@@ -131,20 +142,20 @@ return [
 
 ```php
 use PkmStudio\MoySkladClient\Facade\MoySkladClient;
+use PkmStudio\MoySkladClient\DTOs\ProductDto;
 
-$product = MoySkladClient::products()->findByArticle('ABC-123');
-
-MoySkladClient::products()->create([
-    'name' => 'Brake pad set ABC-123',
-    'article' => 'ABC-123',
-    'externalCode' => 'nomenclature:42',
-]);
+$product = MoySkladClient::productsApi()->createProduct(new ProductDto(
+    name: 'Brake pad set ABC-123',
+    article: 'ABC-123',
+    externalCode: 'nomenclature:42',
+));
 ```
 
 Or inject `MoySkladClientSdk` directly instead of the facade:
 
 ```php
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
+use PkmStudio\MoySkladClient\DTOs\ProductDto;
 
 final readonly class NomenclatureSyncService
 {
@@ -154,13 +165,33 @@ final readonly class NomenclatureSyncService
 
     public function sync(Nomenclature $nomenclature): void
     {
-        $existing = $this->moySklad->products()->findByExternalCode("nomenclature:{$nomenclature->id}");
-        // ... map $nomenclature to a payload yourself, then create()/updateById() ...
+        $products = $this->moySklad->productsApi()->getProducts(
+            filter: "externalCode=nomenclature:{$nomenclature->id}",
+        );
+
+        $created = $this->moySklad->productsApi()->createProduct(new ProductDto(
+            name: $nomenclature->name,
+            externalCode: "nomenclature:{$nomenclature->id}",
+        ));
     }
 }
 ```
 
-### Available endpoints
+### SDK-style APIs
+
+| API | Entity | Notable methods |
+|---|---|---|
+| `productsApi()` | `product` | `getProducts`, `getProductById`, `createProduct`, `createProductsBatch`, `updateProduct`, `deleteProduct`, `deleteProductsBatch`, `getMetadata` |
+
+SDK-style APIs mirror the official `moysklad/remap-1.2-php-sdk` method names, but expose this
+package's `DTOs/*` classes instead of `Model/*` to avoid confusion with Eloquent models. All calls run
+through this package's Laravel transport, config, events, Redis rate/concurrency guards, retry, circuit
+breaker and optional GET cache.
+
+### Legacy endpoints
+
+Legacy endpoint accessors and low-level `get/post/put/patch/delete` shortcuts are marked
+`@deprecated`. They remain temporarily to avoid breaking existing consumers.
 
 | Endpoint | Entity | Notable methods |
 |---|---|---|
@@ -173,6 +204,13 @@ final readonly class NomenclatureSyncService
 The current hand-written endpoints still expose legacy array-compatible methods. New full-coverage
 endpoints should be DTO-first: package DTOs for request/response shapes, with arrays kept only as the
 wire format inside the transport.
+
+## Optional cache
+
+GET cache is disabled by default. When `moysklad-client.cache.enabled` is true, only successful JSON
+`GET` responses are cached. Cache keys include token hash, method, URI, query and response mode.
+`POST`, `PUT`, `PATCH` and `DELETE` invalidate entity-level tags when the selected Laravel cache store
+supports tags; stores without tags keep working but cannot invalidate related GET cache automatically.
 
 ## Circuit breaker
 

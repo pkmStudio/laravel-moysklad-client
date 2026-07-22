@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PkmStudio\MoySkladClient\Dto;
+namespace PkmStudio\MoySkladClient\DTOs;
 
 use Countable;
 use IteratorAggregate;

@@ -73,6 +73,26 @@ return [
     ],
 
     /*
+     * Optional GET cache.
+     * По умолчанию выключен: SDK-style методы должны отражать актуальное состояние API.
+     * При включении кешируются только успешные GET JSON-ответы; write-запросы инвалидируют
+     * entity-level tags там, где выбранный Laravel cache store поддерживает tags.
+     */
+    'cache' => [
+        'enabled' => (bool) env('MOYSKLAD_CACHE_ENABLED', false),
+        'store' => env('MOYSKLAD_CACHE_STORE'),
+        'prefix' => env('MOYSKLAD_CACHE_PREFIX', 'moysklad-client'),
+        'default_ttl' => (int) env('MOYSKLAD_CACHE_TTL', 300),
+        'ttl' => [
+            'entity/country' => 86400,
+            'entity/currency' => 86400,
+            'entity/uom' => 86400,
+            'entity/product/metadata' => 3600,
+            'entity/product' => 300,
+        ],
+    ],
+
+    /*
      * Справочники аккаунта (статичные UUID организации/склада в МойСклад).
      * Не используются самим клиентом/эндпоинтами пакета — это account-level defaults для
      * потребителей пакета, которым нужна Organization/Store meta (например, при создании

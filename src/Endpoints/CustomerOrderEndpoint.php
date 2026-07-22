@@ -17,6 +17,8 @@ use PkmStudio\MoySkladClient\Traits\BuildsMeta;
  * Статусы заказа (`state`) в МойСклад настраиваются на уровне аккаунта и у каждого бизнеса свои —
  * поэтому в отличие от dan-center здесь нет отдельного enum статусов: имя статуса передаётся
  * простой строкой, а какие строки допустимы — решает потребитель пакета.
+ *
+ * @deprecated Используйте SDK-style Api/* классы и DTOs/*.
  */
 class CustomerOrderEndpoint
 {

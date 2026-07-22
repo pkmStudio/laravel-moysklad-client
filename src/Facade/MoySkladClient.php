@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Facade;
 
 use Illuminate\Support\Facades\Facade;
+use PkmStudio\MoySkladClient\Api\ProductsApi;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CustomerOrderEndpoint;
@@ -15,7 +16,12 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
 /**
  * Фасад для доступа к endpoint-объектам пакета `pkmstudio/moysklad-client`.
  *
+ * Legacy accessors `products()`, `bundles()`, `productFolders()`, `counterparties()`
+ * и `customerOrders()` временно оставлены для совместимости и помечены deprecated
+ * в `MoySkladClientSdk`.
+ *
  * @method static CustomerOrderEndpoint customerOrders()
+ * @method static ProductsApi productsApi()
  * @method static ProductEndpoint products()
  * @method static BundleEndpoint bundles()
  * @method static ProductFolderEndpoint productFolders()

@@ -27,6 +27,8 @@ interface MoySkladClientInterface
      *
      * @param  array<string, mixed>  $query
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function get(string $uri, array $query = []): array;
 
@@ -35,6 +37,8 @@ interface MoySkladClientInterface
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function post(string $uri, array $data = []): array;
 
@@ -43,6 +47,8 @@ interface MoySkladClientInterface
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function put(string $uri, array $data = []): array;
 
@@ -51,6 +57,8 @@ interface MoySkladClientInterface
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function patch(string $uri, array $data = []): array;
 
@@ -58,6 +66,8 @@ interface MoySkladClientInterface
      * Выполняет DELETE-запрос.
      *
      * @param  array<string, mixed>  $query
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function delete(string $uri, array $query = []): void;
 }

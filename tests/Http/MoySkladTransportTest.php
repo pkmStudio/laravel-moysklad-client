@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
-use PkmStudio\MoySkladClient\Dto\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
@@ -65,6 +65,38 @@ it('keeps raw body for binary response mode', function () {
     expect($response->array())->toBe([]);
     expect($response->body)->toBe('file-bytes');
     expect($response->mode)->toBe(MoySkladResponseMode::Binary);
+});
+
+it('serves cached successful json get responses when optional cache is enabled', function () {
+    config(['moysklad-client.cache.enabled' => true]);
+    fakeRedisThrottle();
+    Http::fake(['*' => Http::response(['id' => 'p-1'], 200)]);
+
+    $first = $this->client->send(MoySkladRequest::get('entity/product/p-1'));
+    $second = $this->client->send(MoySkladRequest::get('entity/product/p-1'));
+
+    expect($first->fromCache)->toBeFalse();
+    expect($second->fromCache)->toBeTrue();
+    expect($second->json)->toBe(['id' => 'p-1']);
+
+    Http::assertSentCount(1);
+});
+
+it('invalidates cached entity get responses after write requests when the cache store supports tags', function () {
+    config(['moysklad-client.cache.enabled' => true]);
+    fakeRedisThrottle();
+    Http::fakeSequence()
+        ->push(['id' => 'p-1', 'name' => 'before'], 200)
+        ->push(['id' => 'p-1', 'name' => 'updated'], 200)
+        ->push(['id' => 'p-1', 'name' => 'after'], 200);
+
+    $this->client->get('entity/product/p-1');
+    $this->client->put('entity/product/p-1', ['name' => 'updated']);
+    $fresh = $this->client->get('entity/product/p-1');
+
+    expect($fresh)->toBe(['id' => 'p-1', 'name' => 'after']);
+
+    Http::assertSentCount(3);
 });
 
 it('rejects payload arrays with more than the configured maximum number of items', function () {

@@ -1,6 +1,6 @@
 {
     "name": "pkmstudio/moysklad-client",
-    "description": "Generic HTTP client for the MoySklad (МойСклад) JSON API v1.2: retry, circuit breaker, proactive + Redis rate-limit, and array-in/array-out endpoints for products, bundles, product folders, counterparties and customer orders.",
+    "description": "Laravel-friendly SDK client for the MoySklad (МойСклад) JSON API v1.2: DTO APIs, retry, circuit breaker, proactive + Redis rate-limit, and optional GET cache.",
     "type": "library",
     "license": "MIT",
     "require": {

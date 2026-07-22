@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Tests\Fixtures;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
-use PkmStudio\MoySkladClient\Dto\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 use PkmStudio\MoySkladClient\Http\MoySkladResponse;
 
@@ -45,26 +45,41 @@ final class FakeMoySkladClient implements MoySkladClientInterface
         );
     }
 
+    /**
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     */
     public function get(string $uri, array $query = []): array
     {
         return $this->send(MoySkladRequest::get($uri, $query))->array();
     }
 
+    /**
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     */
     public function post(string $uri, array $data = []): array
     {
         return $this->send(MoySkladRequest::post($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
+    /**
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     */
     public function put(string $uri, array $data = []): array
     {
         return $this->send(MoySkladRequest::put($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
+    /**
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     */
     public function patch(string $uri, array $data = []): array
     {
         return $this->send(MoySkladRequest::patch($uri, RawMoySkladPayload::fromArray($data)))->array();
     }
 
+    /**
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     */
     public function delete(string $uri, array $query = []): void
     {
         $this->send(MoySkladRequest::delete($uri, $query));

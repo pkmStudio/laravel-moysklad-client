@@ -14,6 +14,8 @@ use PkmStudio\MoySkladClient\Traits\BuildsMeta;
  * Endpoint для работы с группами товаров (`productFolder`) в МойСклад.
  *
  * Используется для привязки товара к группе, например, по имени категории/типа.
+ *
+ * @deprecated Используйте SDK-style Api/* классы и DTOs/*.
  */
 class ProductFolderEndpoint
 {

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
-use PkmStudio\MoySkladClient\Dto\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded;
@@ -44,13 +44,17 @@ class MoySkladHttpClient implements MoySkladClientInterface
 
     private readonly MoySkladPayloadGuard $payloadGuard;
 
+    private readonly MoySkladCacheRepository $cache;
+
     public function __construct(
         private readonly MoySkladCircuitBreaker $circuit,
         ?MoySkladRateLimiter $rateLimiter = null,
         ?MoySkladPayloadGuard $payloadGuard = null,
+        ?MoySkladCacheRepository $cache = null,
     ) {
         $this->rateLimiter = $rateLimiter ?? new MoySkladRateLimiter;
         $this->payloadGuard = $payloadGuard ?? new MoySkladPayloadGuard;
+        $this->cache = $cache ?? new MoySkladCacheRepository;
     }
 
     /**
@@ -60,6 +64,12 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     public function send(MoySkladRequest $request): MoySkladResponse
     {
+        if ($cached = $this->cache->get($request)) {
+            Event::dispatch(new MoySkladRequestSucceeded($request->method, $request->uri, $cached->array()));
+
+            return $cached;
+        }
+
         try {
             $response = $this->attemptRequest($request);
         } catch (MoySkladException $e) {
@@ -67,6 +77,9 @@ class MoySkladHttpClient implements MoySkladClientInterface
 
             throw $e;
         }
+
+        $this->cache->put($request, $response);
+        $this->cache->invalidateFor($request);
 
         Event::dispatch(new MoySkladRequestSucceeded($request->method, $request->uri, $response->array()));
 
@@ -78,6 +91,8 @@ class MoySkladHttpClient implements MoySkladClientInterface
      *
      * @param  array<string, mixed>  $query
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function get(string $uri, array $query = []): array
     {
@@ -89,6 +104,8 @@ class MoySkladHttpClient implements MoySkladClientInterface
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function post(string $uri, array $data = []): array
     {
@@ -100,6 +117,8 @@ class MoySkladHttpClient implements MoySkladClientInterface
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function put(string $uri, array $data = []): array
     {
@@ -111,6 +130,8 @@ class MoySkladHttpClient implements MoySkladClientInterface
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function patch(string $uri, array $data = []): array
     {
@@ -121,6 +142,8 @@ class MoySkladHttpClient implements MoySkladClientInterface
      * Выполняет DELETE-запрос к МойСклад API.
      *
      * @param  array<string, mixed>  $query
+     *
+     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
      */
     public function delete(string $uri, array $query = []): void
     {

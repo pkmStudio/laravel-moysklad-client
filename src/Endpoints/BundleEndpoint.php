@@ -10,6 +10,8 @@ use PkmStudio\MoySkladClient\Enums\EntityType;
 
 /**
  * Endpoint работы с комплектами (`bundle`) в МойСклад.
+ *
+ * @deprecated Используйте SDK-style Api/* классы и DTOs/*.
  */
 final readonly class BundleEndpoint
 {

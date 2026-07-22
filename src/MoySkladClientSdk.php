@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient;
 
+use PkmStudio\MoySkladClient\Api\ProductsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
@@ -26,6 +27,8 @@ class MoySkladClientSdk
 
     /**
      * Возвращает endpoint для работы с заказами покупателя.
+     *
+     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function customerOrders(): CustomerOrderEndpoint
     {
@@ -34,6 +37,8 @@ class MoySkladClientSdk
 
     /**
      * Возвращает endpoint для работы с товарами.
+     *
+     * @deprecated Используйте productsApi().
      */
     public function products(): ProductEndpoint
     {
@@ -41,7 +46,17 @@ class MoySkladClientSdk
     }
 
     /**
+     * Возвращает SDK-style API для работы с товарами.
+     */
+    public function productsApi(): ProductsApi
+    {
+        return new ProductsApi($this->client);
+    }
+
+    /**
      * Возвращает endpoint для работы с комплектами.
+     *
+     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function bundles(): BundleEndpoint
     {
@@ -50,6 +65,8 @@ class MoySkladClientSdk
 
     /**
      * Возвращает endpoint для работы с группами товаров.
+     *
+     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function productFolders(): ProductFolderEndpoint
     {
@@ -58,6 +75,8 @@ class MoySkladClientSdk
 
     /**
      * Возвращает endpoint для работы с контрагентами.
+     *
+     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function counterparties(): CounterpartyEndpoint
     {

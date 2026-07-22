@@ -8,6 +8,7 @@ use Illuminate\Support\ServiceProvider;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
+use PkmStudio\MoySkladClient\Http\MoySkladCacheRepository;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
 use PkmStudio\MoySkladClient\Http\MoySkladPayloadGuard;
 use PkmStudio\MoySkladClient\Http\MoySkladRateLimiter;
@@ -43,6 +44,7 @@ class MoySkladClientServiceProvider extends ServiceProvider
                 circuit: $app->make(MoySkladCircuitBreaker::class),
                 rateLimiter: $app->make(MoySkladRateLimiter::class),
                 payloadGuard: $app->make(MoySkladPayloadGuard::class),
+                cache: $app->make(MoySkladCacheRepository::class),
             );
         });
 
