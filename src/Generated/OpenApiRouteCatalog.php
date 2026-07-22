@@ -38,7 +38,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Активировать сотрудника',
@@ -55,7 +54,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Выданному отчету комиссионера',
@@ -72,7 +70,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к контрагенту',
@@ -89,7 +86,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Оприходованию',
@@ -106,7 +102,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Инвентаризации',
@@ -123,7 +118,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Счету поставщику',
@@ -140,7 +134,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Счету покупателю',
@@ -174,7 +167,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к перемещению',
@@ -191,7 +183,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к входящему платежу',
@@ -208,7 +199,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы',
@@ -225,7 +215,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к техоперации',
@@ -242,7 +231,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Заказу на производство',
@@ -259,7 +247,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к товару',
@@ -276,7 +263,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить изображения к товару',
@@ -293,7 +279,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к возврату поставщику',
@@ -310,7 +295,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к внесению денег',
@@ -327,7 +311,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к выплате денег',
@@ -344,7 +327,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к услуге',
@@ -361,7 +343,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить файлы к Приемке',
@@ -441,8 +422,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Добавить компонент Комплекта',
@@ -706,8 +686,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Полученного отчета комиссионера',
@@ -724,8 +703,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Полученного отчета комиссионера',
@@ -742,8 +720,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать позиции возврата на склад комиссионера',
@@ -837,8 +814,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Выданного отчета комиссионера',
@@ -855,8 +831,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Выданного отчета комиссионера',
@@ -999,7 +974,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать счёт контрагента',
@@ -1016,7 +990,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать контактное лицо контрагента',
@@ -1033,7 +1006,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать событие контрагента',
@@ -1130,7 +1102,6 @@ final class OpenApiRouteCatalog
     'queryParameters' => 
     array (
       0 => 'expand',
-      1 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать элемент пользовательского справочника',
@@ -1224,7 +1195,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить Событие Заказа покупателя',
@@ -1241,8 +1211,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Заказа покупателя',
@@ -1259,8 +1228,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Заказа покупателя',
@@ -1324,8 +1292,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Отгрузки',
@@ -1342,8 +1309,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Отгрузки',
@@ -1392,8 +1358,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Заказа кодов маркировки',
@@ -1410,8 +1375,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Заказа кодов маркировки',
@@ -1537,8 +1501,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Оприходования',
@@ -1555,8 +1518,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Оприходования',
@@ -1852,8 +1814,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Внутреннего заказа',
@@ -1870,8 +1831,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Внутреннего заказа',
@@ -1965,8 +1925,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Инвентаризации',
@@ -1983,8 +1942,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Инвентаризации',
@@ -2048,8 +2006,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать позицию Счета поставщику',
@@ -2066,8 +2023,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать позиции Счета поставщику',
@@ -2131,8 +2087,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать позицию Счета покупателю',
@@ -2149,8 +2104,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать позиции Счета покупателю',
@@ -2214,8 +2168,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Списания',
@@ -2232,8 +2185,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Списания',
@@ -2297,8 +2249,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Перемещения',
@@ -2315,8 +2266,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Перемещения',
@@ -2688,8 +2638,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать материалы Processing',
@@ -2828,8 +2777,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить позицию ProcessingOrder',
@@ -2846,8 +2794,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое изменение позиций Заказа на производство',
@@ -2926,8 +2873,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать материал Техкарты',
@@ -2959,8 +2905,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать продукт Техкарты',
@@ -2993,8 +2938,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Техпроцесса',
@@ -3011,8 +2955,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Техпроцесса',
@@ -3045,8 +2988,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать продукты Processing',
@@ -3143,7 +3085,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать НСО товара для склада',
@@ -3315,7 +3256,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Добавить Событие Заказа поставщику',
@@ -3332,8 +3272,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Заказа поставщику',
@@ -3350,8 +3289,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Заказа поставщику',
@@ -3445,8 +3383,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Возврата поставщику',
@@ -3463,8 +3400,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Возврата поставщику',
@@ -3543,8 +3479,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Розничной продажи',
@@ -3561,8 +3496,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Розничной продажи',
@@ -3764,8 +3698,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Розничного возврата',
@@ -3782,8 +3715,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Розничного возврата',
@@ -3974,8 +3906,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Возврата покупателя',
@@ -3992,8 +3923,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Возврата покупателя',
@@ -4213,8 +4143,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Создать и обновить позицию Приемки',
@@ -4231,8 +4160,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Массовое создание и обновление позиций Приемки',
@@ -4295,7 +4223,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать комментарий Задачи',
@@ -4312,7 +4239,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Создать комментарии Задачи',
@@ -4488,7 +4414,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Деактивировать сотрудника',
@@ -4505,7 +4430,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить накопительную скидку',
@@ -4537,7 +4461,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить бонусную программу',
@@ -4569,7 +4492,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить бонусную операцию',
@@ -4601,7 +4523,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Комплект',
@@ -4619,7 +4540,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить компонент',
@@ -4636,7 +4556,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление компонентов Комплекта',
@@ -4668,7 +4587,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить CashIn',
@@ -4700,7 +4618,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле CashIn',
@@ -4717,7 +4634,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус CashIn',
@@ -4734,7 +4650,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить CashOut',
@@ -4766,7 +4681,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле CashOut',
@@ -4783,7 +4697,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус CashOut',
@@ -4800,7 +4713,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить CommissionReportIn',
@@ -4832,7 +4744,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле CommissionReportIn',
@@ -4849,7 +4760,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус CommissionReportIn',
@@ -4867,9 +4777,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию CommissionReportIn',
@@ -4886,7 +4794,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций CommissionReportIn',
@@ -4904,9 +4811,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию возврата на склад комиссионера',
@@ -4923,7 +4828,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций возврата на склад комиссионера',
@@ -4940,7 +4844,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить CommissionReportOut',
@@ -4973,7 +4876,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Выданного отчета комиссионера',
@@ -4990,7 +4892,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле CommissionReportOut',
@@ -5007,7 +4908,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус CommissionReportOut',
@@ -5025,9 +4925,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию CommissionReportOut',
@@ -5044,7 +4942,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций CommissionReportOut',
@@ -5061,7 +4958,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить партию',
@@ -5078,7 +4974,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить доп. поле партии',
@@ -5110,7 +5005,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить договор',
@@ -5127,7 +5021,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить доп. поле договора',
@@ -5144,7 +5037,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Contract',
@@ -5191,7 +5083,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить контрагента',
@@ -5209,7 +5100,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить счёт контрагента',
@@ -5227,7 +5117,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить контактное лицо контрагента',
@@ -5245,7 +5134,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл контрагента',
@@ -5263,7 +5151,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить событие контрагента',
@@ -5295,7 +5182,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить страну',
@@ -5327,7 +5213,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить валюту',
@@ -5344,7 +5229,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить пользовательский справочник',
@@ -5378,7 +5262,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить CustomerOrders',
@@ -5410,7 +5293,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле CustomerOrder',
@@ -5427,7 +5309,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус CustomerOrder',
@@ -5445,7 +5326,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Событие Заказа покупателя',
@@ -5463,9 +5343,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию CustomerOrders',
@@ -5482,7 +5360,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций CustomerOrders',
@@ -5499,7 +5376,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Отгрузку',
@@ -5531,7 +5407,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Отгрузки',
@@ -5548,7 +5423,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Отгрузки',
@@ -5566,9 +5440,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Отгрузки',
@@ -5585,7 +5457,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Отгрузки',
@@ -5602,7 +5473,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Заказа кодов маркировки',
@@ -5619,7 +5489,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить сотрудника',
@@ -5651,7 +5520,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Оприходование',
@@ -5684,7 +5552,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Оприходования',
@@ -5701,7 +5568,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Оприходований',
@@ -5718,7 +5584,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Оприходования',
@@ -5736,8 +5601,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Оприходования',
@@ -5754,7 +5617,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Оприходования',
@@ -5771,7 +5633,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить статью расходов',
@@ -5803,7 +5664,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Счет-фактуру полученный',
@@ -5820,7 +5680,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Счета-фактуры полученного',
@@ -5837,7 +5696,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Счета-фактуры полученного',
@@ -5869,7 +5727,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Счет-фактуру выданный',
@@ -5886,7 +5743,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Счета-фактуры выданного',
@@ -5903,7 +5759,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Счета-фактуры выданного',
@@ -5935,7 +5790,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить группу',
@@ -5952,7 +5806,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить InternalOrder',
@@ -5984,7 +5837,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле InternalOrder',
@@ -6001,7 +5853,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус InternalOrder',
@@ -6019,9 +5870,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию InternalOrder',
@@ -6038,7 +5887,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций InternalOrder',
@@ -6070,7 +5918,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Инвентаризацию',
@@ -6088,7 +5935,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Инвентаризации',
@@ -6105,7 +5951,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Инвентаризаций',
@@ -6122,7 +5967,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Инвентаризации',
@@ -6140,8 +5984,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Инвентаризации',
@@ -6158,7 +6000,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Инвентаризации',
@@ -6175,7 +6016,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Счет поставщику',
@@ -6208,7 +6048,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Счета поставщику',
@@ -6225,7 +6064,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле InvoiceIn',
@@ -6242,7 +6080,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус InvoiceIn',
@@ -6260,9 +6097,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Счета поставщику',
@@ -6279,7 +6114,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Счета поставщику',
@@ -6296,7 +6130,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Счет покупателю',
@@ -6329,7 +6162,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Счета покупателю',
@@ -6346,7 +6178,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле InvoiceOut',
@@ -6363,7 +6194,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус InvoiceOut',
@@ -6381,9 +6211,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Счета покупателю',
@@ -6400,7 +6228,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Счета покупателю',
@@ -6417,7 +6244,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Списание',
@@ -6449,7 +6275,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Списания',
@@ -6466,7 +6291,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Списания',
@@ -6484,9 +6308,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Списания',
@@ -6503,7 +6325,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Списания',
@@ -6520,7 +6341,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Перемещение',
@@ -6553,7 +6373,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл перемещения',
@@ -6570,7 +6389,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Перемещения',
@@ -6587,7 +6405,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Перемещения',
@@ -6605,9 +6422,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Перемещения',
@@ -6624,7 +6439,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Перемещения',
@@ -6641,7 +6455,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить юрлицо',
@@ -6659,7 +6472,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить счёт юрлица',
@@ -6676,7 +6488,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Удалить счета юрлица',
@@ -6693,7 +6504,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле юрлица',
@@ -6725,7 +6535,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить PaymentIn',
@@ -6758,7 +6567,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл входящего платежа',
@@ -6775,7 +6583,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле PaymentIn',
@@ -6792,7 +6599,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус PaymentIn',
@@ -6809,7 +6615,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить PaymentOut',
@@ -6842,7 +6647,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл',
@@ -6859,7 +6663,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле PaymentOut',
@@ -6876,7 +6679,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус PaymentOut',
@@ -6893,7 +6695,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить персональную скидку',
@@ -6910,7 +6711,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Возврат предоплаты',
@@ -6927,7 +6727,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Возврата предоплаты',
@@ -6944,7 +6743,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Возврата предоплаты',
@@ -6961,7 +6759,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Processing',
@@ -6994,7 +6791,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл техоперации',
@@ -7012,8 +6808,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить материал Processing',
@@ -7030,7 +6824,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление материалов Processing',
@@ -7047,7 +6840,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Processing',
@@ -7064,7 +6856,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Processing',
@@ -7081,7 +6872,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить ProcessingOrder',
@@ -7114,7 +6904,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Заказа на производство',
@@ -7131,7 +6920,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле ProcessingOrder',
@@ -7148,7 +6936,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус ProcessingOrder',
@@ -7166,8 +6953,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию ProcessingOrder',
@@ -7184,7 +6969,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций ProcessingOrder',
@@ -7201,7 +6985,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Техкарту',
@@ -7218,7 +7001,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить группу техкарт',
@@ -7251,8 +7033,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить материал Техкарты',
@@ -7269,7 +7049,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление материалов Техкарты',
@@ -7286,7 +7065,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле ProcessingPlan',
@@ -7304,8 +7082,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить продукт Техкарты',
@@ -7322,7 +7098,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление продуктов Техкарты',
@@ -7354,7 +7129,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Техпроцесс',
@@ -7372,8 +7146,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Техпроцесса',
@@ -7390,7 +7162,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Техпроцесса',
@@ -7423,8 +7194,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить продукт Processing',
@@ -7441,7 +7210,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление продуктов Processing',
@@ -7458,7 +7226,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Этап производства',
@@ -7490,7 +7257,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить товар',
@@ -7508,7 +7274,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл товара',
@@ -7525,7 +7290,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить группу товаров',
@@ -7558,7 +7322,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить изображение товара',
@@ -7575,7 +7338,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление изображений товара',
@@ -7593,7 +7355,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить НСО товара по складу',
@@ -7610,7 +7371,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление НСО товара по складам',
@@ -7642,7 +7402,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить проект',
@@ -7659,7 +7418,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить доп. поле проекта',
@@ -7691,7 +7449,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить PurchaseOrder',
@@ -7723,7 +7480,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле PurchaseOrder',
@@ -7740,7 +7496,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус PurchaseOrder',
@@ -7758,7 +7513,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Событие Заказа поставщику',
@@ -7776,9 +7530,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию PurchaseOrder',
@@ -7795,7 +7547,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций PurchaseOrder',
@@ -7812,7 +7563,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Возврат поставщику',
@@ -7845,7 +7595,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл возврата поставщику',
@@ -7862,7 +7611,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Возврата поставщику',
@@ -7879,7 +7627,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Возврата поставщику',
@@ -7897,9 +7644,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Возврата поставщику',
@@ -7916,7 +7661,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Возврата поставщику',
@@ -7933,7 +7677,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Розничную продажу',
@@ -7965,7 +7708,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Розничной продажи',
@@ -7982,7 +7724,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Розничной продажи',
@@ -8000,9 +7741,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Розничной продажи',
@@ -8019,7 +7758,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Розничной продажи',
@@ -8036,7 +7774,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Внесение денег',
@@ -8069,7 +7806,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл внесения денег',
@@ -8086,7 +7822,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Внесений денег',
@@ -8103,7 +7838,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Внесений денег',
@@ -8120,7 +7854,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Выплату денег',
@@ -8153,7 +7886,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл выплаты денег',
@@ -8170,7 +7902,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Выплат денег',
@@ -8187,7 +7918,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Выплат денег',
@@ -8204,7 +7934,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Розничный возврат',
@@ -8221,7 +7950,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Розничного возврата',
@@ -8238,7 +7966,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Розничного возврата',
@@ -8256,9 +7983,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Розничного возврата',
@@ -8275,7 +8000,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Розничного возврата',
@@ -8292,7 +8016,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Розничную смену',
@@ -8324,7 +8047,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Розничной смены',
@@ -8341,7 +8063,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить точку продаж',
@@ -8373,7 +8094,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Канал продаж',
@@ -8405,7 +8125,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Возврат покупателя',
@@ -8437,7 +8156,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Возврата покупателя',
@@ -8454,7 +8172,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Возврата покупателя',
@@ -8472,9 +8189,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Возврата покупателя',
@@ -8491,7 +8206,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Возврата покупателя',
@@ -8508,7 +8222,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить услугу',
@@ -8526,7 +8239,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл услуги',
@@ -8558,7 +8270,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить специальную цену',
@@ -8575,7 +8286,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Склад',
@@ -8673,7 +8383,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Приемку',
@@ -8706,7 +8415,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить файл Приемки',
@@ -8723,7 +8431,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельное доп. поле Приемки',
@@ -8740,7 +8447,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить отдельный статус Приемки',
@@ -8758,9 +8464,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Удалить позицию Приемки',
@@ -8777,7 +8481,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Массовое удаление позиций Приемки',
@@ -8794,7 +8497,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить задачу',
@@ -8811,7 +8513,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить тип задачи',
@@ -8829,7 +8530,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить комментарий к Задаче',
@@ -8846,7 +8546,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Удалить комментарии к Задаче',
@@ -8878,7 +8577,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить ставку НДС',
@@ -8910,7 +8608,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить единицу измерения',
@@ -8942,7 +8639,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить Модификацию',
@@ -8974,7 +8670,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить вебхук',
@@ -8991,7 +8686,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Удалить вебхук на изменение остатков',
@@ -9038,7 +8732,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить накопительную скидку по ID',
@@ -9091,8 +8784,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить бонусную программу по ID',
@@ -9130,8 +8822,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить бонусную операцию по ID',
@@ -9169,8 +8860,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Комплект',
@@ -9188,8 +8878,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить компонент',
@@ -9212,7 +8901,6 @@ final class OpenApiRouteCatalog
       3 => 'filter',
       4 => 'expand',
       5 => 'order',
-      6 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить компоненты Комплекта',
@@ -9250,8 +8938,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить CashIn',
@@ -9319,7 +9006,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле CashIn',
@@ -9336,7 +9022,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус CashIn',
@@ -9368,8 +9053,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить CashOut',
@@ -9437,7 +9121,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле CashOut',
@@ -9454,7 +9137,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус CashOut',
@@ -9487,8 +9169,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Кассира',
@@ -9527,8 +9208,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить CommissionReportIn по ID',
@@ -9596,7 +9276,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле CommissionReportIn',
@@ -9613,7 +9292,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус CommissionReportIn',
@@ -9631,9 +9309,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию CommissionReportIn',
@@ -9650,10 +9326,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции CommissionReportIn',
@@ -9671,9 +9346,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию возврата на склад комиссионера',
@@ -9690,10 +9363,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции возврата на склад комиссионера',
@@ -9710,8 +9382,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить CommissionReportOut по ID',
@@ -9728,9 +9399,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Выданного отчета комиссионера',
@@ -9798,7 +9468,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле CommissionReportOut',
@@ -9815,7 +9484,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус CommissionReportOut',
@@ -9833,9 +9501,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию CommissionReportOut',
@@ -9852,10 +9518,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции CommissionReportOut',
@@ -9902,8 +9567,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить партию по ID',
@@ -9935,7 +9599,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить доп. поле партии по ID',
@@ -9988,8 +9651,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить договор по ID',
@@ -10021,7 +9683,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить доп. поле договора по ID',
@@ -10053,7 +9714,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Отдельный статус Contracts',
@@ -10113,7 +9773,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить счёт контрагента по ID',
@@ -10130,9 +9789,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить счета контрагента',
@@ -10149,8 +9807,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить контрагента по ID',
@@ -10168,7 +9825,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить контактное лицо контрагента по ID',
@@ -10185,9 +9841,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить контактные лица контрагента',
@@ -10204,9 +9859,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы контрагента',
@@ -10240,7 +9894,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить событие контрагента по ID',
@@ -10257,9 +9910,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить события контрагента',
@@ -10297,8 +9949,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить страну по id',
@@ -10336,8 +9987,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить валюту по ID',
@@ -10373,7 +10023,6 @@ final class OpenApiRouteCatalog
     'queryParameters' => 
     array (
       0 => 'expand',
-      1 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить элементы пользовательского справочника',
@@ -10390,8 +10039,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Метаданные пользовательского справочника',
@@ -10408,9 +10056,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить CustomerOrders',
@@ -10479,7 +10126,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле CustomerOrder',
@@ -10496,7 +10142,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус CustomerOrder',
@@ -10514,7 +10159,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить Событие Заказа покупателя по ID',
@@ -10531,10 +10175,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить список Событий Заказа покупателя',
@@ -10552,10 +10195,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию CustomerOrders',
@@ -10572,11 +10213,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции CustomerOrders',
@@ -10623,9 +10263,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Отгрузку',
@@ -10694,7 +10333,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Отгрузки',
@@ -10711,7 +10349,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Отгрузки',
@@ -10729,10 +10366,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Отгрузки',
@@ -10749,11 +10384,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Отгрузки',
@@ -10803,9 +10437,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Заказ кодов маркировки',
@@ -10856,7 +10489,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Заказа кодов маркировки',
@@ -10874,10 +10506,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Заказа кодов маркировки',
@@ -10894,11 +10524,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Заказа кодов маркировки',
@@ -10915,8 +10544,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить сотрудника по ID',
@@ -10948,7 +10576,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить права сотрудника',
@@ -10986,8 +10613,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Оприходование',
@@ -11004,9 +10630,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Оприходования',
@@ -11075,7 +10700,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Оприходований',
@@ -11092,7 +10716,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Оприходования',
@@ -11110,9 +10733,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Оприходования',
@@ -11129,10 +10750,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Оприходования',
@@ -11164,8 +10784,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить статью расходов по ID',
@@ -11203,8 +10822,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Счет-фактуру полученный',
@@ -11237,7 +10855,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Счета-фактуры полученного',
@@ -11271,7 +10888,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Счета-фактуры полученного',
@@ -11324,8 +10940,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Счет-фактуру выданный',
@@ -11358,7 +10973,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Счета-фактуры выданного',
@@ -11392,7 +11006,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Счета-фактуры выданного',
@@ -11445,8 +11058,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить группу по ID',
@@ -11484,8 +11096,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить InternalOrder',
@@ -11553,7 +11164,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле InternalOrder',
@@ -11570,7 +11180,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус InternalOrder',
@@ -11588,9 +11197,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию InternalOrder',
@@ -11607,10 +11214,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции InternalOrder',
@@ -11642,8 +11248,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Инвентаризацию с указанным id',
@@ -11660,9 +11265,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Инвентаризации',
@@ -11731,7 +11335,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Инвентаризаций',
@@ -11748,7 +11351,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Инвентаризации',
@@ -11766,9 +11368,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Инвентаризации',
@@ -11785,10 +11385,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Инвентаризации',
@@ -11820,9 +11419,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Счет поставщику',
@@ -11840,7 +11438,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл Счета поставщику',
@@ -11857,9 +11454,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Счета поставщику',
@@ -11928,7 +11524,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле InvoiceIn',
@@ -11945,7 +11540,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус InvoiceIn',
@@ -11963,10 +11557,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Счета поставщику',
@@ -11983,11 +11575,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Счета поставщику',
@@ -12019,9 +11610,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Счет покупателю',
@@ -12039,7 +11629,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл Счета покупателю',
@@ -12056,9 +11645,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Счета покупателю',
@@ -12127,7 +11715,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле InvoiceOut',
@@ -12144,7 +11731,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус InvoiceOut',
@@ -12162,10 +11748,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Счета покупателю',
@@ -12182,11 +11766,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Счета покупателю',
@@ -12218,9 +11801,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Списание',
@@ -12289,7 +11871,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Списания',
@@ -12306,7 +11887,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Списания',
@@ -12324,10 +11904,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Списания',
@@ -12344,11 +11922,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Списания',
@@ -12417,9 +11994,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Перемещение',
@@ -12436,9 +12012,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы перемещения',
@@ -12507,7 +12082,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Перемещения',
@@ -12524,7 +12098,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Перемещения',
@@ -12542,10 +12115,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Перемещения',
@@ -12562,12 +12133,11 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'search',
-      4 => 'expand',
-      5 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'search',
+      3 => 'expand',
+      4 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Перемещения',
@@ -12615,8 +12185,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить счёт юрлица по ID',
@@ -12633,9 +12202,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить счета юрлица',
@@ -12652,8 +12220,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить юрлицо по ID',
@@ -12686,7 +12253,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить доп. поле юрлица по ID',
@@ -12741,8 +12307,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить PaymentIn',
@@ -12760,7 +12325,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл Входящего платежа',
@@ -12777,9 +12341,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы входящего платежа',
@@ -12847,7 +12410,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле PaymentIn',
@@ -12864,7 +12426,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус PaymentIn',
@@ -12896,8 +12457,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить PaymentOut',
@@ -12915,7 +12475,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл',
@@ -12932,9 +12491,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы',
@@ -13002,7 +12560,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле PaymentOut',
@@ -13019,7 +12576,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус PaymentOut',
@@ -13051,7 +12607,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить персональную скидку по ID',
@@ -13068,9 +12623,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Возврат предоплаты',
@@ -13139,7 +12693,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Возврата предоплаты',
@@ -13156,7 +12709,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Возврата предоплаты',
@@ -13174,10 +12726,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Возврата предоплаты',
@@ -13194,11 +12744,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Возврата предоплаты',
@@ -13215,7 +12764,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить тип цены по ID',
@@ -13247,8 +12795,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Processing',
@@ -13266,7 +12813,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл техоперации',
@@ -13283,9 +12829,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы техоперации',
@@ -13303,9 +12848,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить материал Processing',
@@ -13322,10 +12865,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить материалы Processing',
@@ -13374,7 +12916,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Processing',
@@ -13391,7 +12932,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Processing',
@@ -13408,8 +12948,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить ProcessingOrder',
@@ -13427,7 +12966,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл Заказа на производство',
@@ -13444,9 +12982,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Заказа на производство',
@@ -13514,7 +13051,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле ProcessingOrder',
@@ -13531,7 +13067,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус ProcessingOrder',
@@ -13549,9 +13084,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию ProcessingOrder',
@@ -13568,10 +13101,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции ProcessingOrder',
@@ -13603,8 +13135,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Техкарту',
@@ -13621,7 +13152,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить группу техкарт',
@@ -13671,9 +13201,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить материал Техкарты',
@@ -13690,10 +13218,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить материалы Техкарты',
@@ -13743,7 +13270,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Техкарты',
@@ -13761,9 +13287,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить продукт Техкарты',
@@ -13780,10 +13304,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить продукты Техкарты',
@@ -13801,9 +13324,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить отдельный этап Техкарты',
@@ -13820,10 +13341,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить этапы Техкарты',
@@ -13861,8 +13381,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Техпроцесс по ID',
@@ -13880,9 +13399,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Техпроцесса',
@@ -13899,10 +13416,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Техпроцесса',
@@ -13940,9 +13456,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить продукт Processing',
@@ -13959,10 +13473,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить продукты Processing',
@@ -13979,8 +13492,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Этап производства по ID',
@@ -14051,9 +13563,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить товар по ID',
@@ -14070,9 +13581,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы товара',
@@ -14089,8 +13599,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить группу товаров по ID',
@@ -14128,10 +13637,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить изображения товара',
@@ -14149,7 +13657,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить НСО товара по складу',
@@ -14166,9 +13673,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить НСО товара по складам',
@@ -14224,8 +13730,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить проект по ID',
@@ -14257,7 +13762,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить доп. поле проекта по ID',
@@ -14310,9 +13814,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить PurchaseOrder',
@@ -14381,7 +13884,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле PurchaseOrder',
@@ -14398,7 +13900,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус PurchaseOrder',
@@ -14416,7 +13917,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить Событие Заказа поставщику по ID',
@@ -14433,10 +13933,9 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить список Событий Заказа поставщику',
@@ -14454,10 +13953,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию PurchaseOrder',
@@ -14474,11 +13971,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции PurchaseOrder',
@@ -14510,9 +14006,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Возврат поставщику',
@@ -14529,9 +14024,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы возврата поставщику',
@@ -14601,7 +14095,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Возврата поставщику',
@@ -14618,7 +14111,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Возврата поставщику',
@@ -14636,10 +14128,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Возврата поставщику',
@@ -14656,11 +14146,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Возврата поставщику',
@@ -14692,8 +14181,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить регион по ID',
@@ -14731,9 +14219,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Розничную продажу',
@@ -14802,7 +14289,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Розничной продажи',
@@ -14819,7 +14305,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Розничной продажи',
@@ -14837,10 +14322,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Розничной продажи',
@@ -14857,11 +14340,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Розничной продажи',
@@ -14893,8 +14375,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Внесение денег',
@@ -14911,9 +14392,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы внесения денег',
@@ -14982,7 +14462,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Внесений денег',
@@ -14999,7 +14478,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Внесений денег',
@@ -15031,8 +14509,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Выплату денег',
@@ -15050,7 +14527,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить файл выплаты денег',
@@ -15067,9 +14543,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы выплаты денег',
@@ -15138,7 +14613,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Выплат денег',
@@ -15155,7 +14629,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Выплат денег',
@@ -15187,9 +14660,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Розничный возврат',
@@ -15238,7 +14710,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Розничного возврата',
@@ -15255,7 +14726,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Розничного возврата',
@@ -15273,10 +14743,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Розничного возврата',
@@ -15293,11 +14761,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Розничного возврата',
@@ -15349,8 +14816,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Розничную смену',
@@ -15399,7 +14865,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Розничной смены',
@@ -15434,8 +14899,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить точку продаж',
@@ -15548,7 +15012,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить Площадку для продаж по ID',
@@ -15584,8 +15047,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Канал продаж по ID',
@@ -15623,9 +15085,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Возврат покупателя',
@@ -15694,7 +15155,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Возврата покупателя',
@@ -15711,7 +15171,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Возврата покупателя',
@@ -15729,10 +15188,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Возврата покупателя',
@@ -15749,11 +15206,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Возврата покупателя',
@@ -15785,8 +15241,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить услугу по ID',
@@ -15803,9 +15258,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы услуги',
@@ -15843,7 +15297,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить специальную цену по ID',
@@ -15860,8 +15313,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить Склад',
@@ -15911,7 +15363,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Склада',
@@ -16030,9 +15481,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Приемку',
@@ -16049,9 +15499,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить файлы Приемки',
@@ -16121,7 +15570,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельное доп. поле Приемки',
@@ -16138,7 +15586,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Отдельный статус Приемки',
@@ -16156,10 +15603,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позицию Приемки',
@@ -16176,11 +15621,10 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
-      3 => 'expand',
-      4 => 'fields',
+      0 => 'limit',
+      1 => 'offset',
+      2 => 'expand',
+      3 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить позиции Приемки',
@@ -16212,8 +15656,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить задачу по ID',
@@ -16246,7 +15689,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить комментарий к Задаче по ID',
@@ -16263,9 +15705,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'limit',
-      2 => 'offset',
+      0 => 'limit',
+      1 => 'offset',
     ),
     'hasBody' => false,
     'summary' => 'Получить комментарии Задачи',
@@ -16302,8 +15743,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить ставку НДС по ID',
@@ -16341,7 +15781,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить Серийный номер',
@@ -16378,8 +15817,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить единицу измерения по ID',
@@ -16432,9 +15870,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => false,
     'summary' => 'Получить Модификацию',
@@ -16451,7 +15888,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Получить Характеристику модификаций',
@@ -16520,8 +15956,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить вебхук по ID',
@@ -16538,8 +15973,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => false,
     'summary' => 'Получить вебхук на изменение остатков по ID',
@@ -16599,7 +16033,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Запрос на печать этикеток и ценников',
@@ -16616,7 +16049,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Пересчитать расчетный остаток в Инвентаризации',
@@ -16633,7 +16065,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Сбросить пароль сотрудника',
@@ -16650,7 +16081,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить накопительную скидку',
@@ -16682,8 +16112,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить бонусную программу',
@@ -16700,8 +16129,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить бонусную операцию',
@@ -16718,8 +16146,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Комплект',
@@ -16737,8 +16164,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить компонент',
@@ -16755,8 +16181,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить CashIn',
@@ -16773,7 +16198,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле CashIn',
@@ -16790,7 +16214,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус CashIn',
@@ -16807,8 +16230,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить CashOut',
@@ -16825,7 +16247,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле CashOut',
@@ -16842,7 +16263,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус CashOut',
@@ -16859,8 +16279,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить CommissionReportIn',
@@ -16877,7 +16296,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле CommissionReportIn',
@@ -16894,7 +16312,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус CommissionReportIn',
@@ -16912,9 +16329,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию CommissionReportIn',
@@ -16932,9 +16347,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию возврата на склад комиссионера',
@@ -16951,8 +16364,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить CommissionReportOut',
@@ -16969,7 +16381,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле CommissionReportOut',
@@ -16986,7 +16397,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус CommissionReportOut',
@@ -17004,9 +16414,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию CommissionReportOut',
@@ -17038,8 +16446,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить партию',
@@ -17056,7 +16463,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить доп. поле партии',
@@ -17073,8 +16479,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить договор',
@@ -17091,7 +16496,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить доп. поле договора',
@@ -17108,7 +16512,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => false,
     'summary' => 'Обновить отдельный статус Contract',
@@ -17125,8 +16528,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить контрагента',
@@ -17144,7 +16546,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить счёт контрагента',
@@ -17162,7 +16563,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить контактное лицо контрагента',
@@ -17180,7 +16580,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить событие контрагента',
@@ -17197,8 +16596,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить страну',
@@ -17215,8 +16613,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить валюту',
@@ -17234,7 +16631,6 @@ final class OpenApiRouteCatalog
     'queryParameters' => 
     array (
       0 => 'expand',
-      1 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить пользовательский справочник',
@@ -17269,9 +16665,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить CustomerOrders',
@@ -17288,7 +16683,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле CustomerOrder',
@@ -17305,7 +16699,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус CustomerOrder',
@@ -17323,7 +16716,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить Событие Заказа покупателя',
@@ -17341,10 +16733,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию CustomerOrders',
@@ -17361,9 +16751,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Отгрузку',
@@ -17380,7 +16769,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Отгрузки',
@@ -17397,7 +16785,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Отгрузки',
@@ -17415,10 +16802,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Отгрузки',
@@ -17435,7 +16820,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить округление копеек',
@@ -17452,9 +16836,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Заказ кодов маркировки',
@@ -17471,7 +16854,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Заказа кодов маркировки',
@@ -17489,10 +16871,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Заказа кодов маркировки',
@@ -17509,8 +16889,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить сотрудника',
@@ -17527,7 +16906,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить права сотрудника',
@@ -17544,8 +16922,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Оприходование',
@@ -17562,7 +16939,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Оприходований',
@@ -17579,7 +16955,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Оприходования',
@@ -17597,9 +16972,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Оприходования',
@@ -17616,8 +16989,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить статью расходов',
@@ -17634,8 +17006,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Счет-фактуру полученный',
@@ -17652,7 +17023,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Счета-фактуры полученного',
@@ -17669,7 +17039,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Счета-фактуры полученного',
@@ -17686,8 +17055,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Счет-фактуру выданный',
@@ -17704,7 +17072,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Счета-фактуры выданного',
@@ -17721,7 +17088,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Счета-фактуры выданного',
@@ -17738,8 +17104,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить группу',
@@ -17756,8 +17121,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить InternalOrder',
@@ -17774,7 +17138,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле InternalOrder',
@@ -17791,7 +17154,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус InternalOrder',
@@ -17809,9 +17171,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию InternalOrder',
@@ -17828,8 +17188,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Инвентаризацию',
@@ -17846,7 +17205,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Инвентаризаций',
@@ -17863,7 +17221,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Инвентаризации',
@@ -17881,9 +17238,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Инвентаризации',
@@ -17900,9 +17255,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Счет поставщику',
@@ -17919,7 +17273,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле InvoiceIn',
@@ -17936,7 +17289,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус InvoiceIn',
@@ -17954,10 +17306,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Счета поставщику',
@@ -17974,9 +17324,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Счет покупателю',
@@ -17993,7 +17342,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле InvoiceOut',
@@ -18010,7 +17358,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус InvoiceOut',
@@ -18028,10 +17375,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Счета покупателю',
@@ -18048,9 +17393,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Списание',
@@ -18067,7 +17411,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Списания',
@@ -18084,7 +17427,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Списания',
@@ -18102,10 +17444,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Списания',
@@ -18122,9 +17462,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Перемещение',
@@ -18141,7 +17480,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Перемещения',
@@ -18158,7 +17496,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Перемещения',
@@ -18176,10 +17513,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Перемещения',
@@ -18211,8 +17546,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить юрлицо',
@@ -18230,8 +17564,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить счёт юрлица',
@@ -18248,7 +17581,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить счета юрлица',
@@ -18265,7 +17597,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле юрлица',
@@ -18282,8 +17613,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить PaymentIn',
@@ -18300,7 +17630,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле PaymentIn',
@@ -18317,7 +17646,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус PaymentIn',
@@ -18334,8 +17662,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить PaymentOut',
@@ -18352,7 +17679,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле PaymentOut',
@@ -18369,7 +17695,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус PaymentOut',
@@ -18386,7 +17711,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить персональную скидку',
@@ -18403,7 +17727,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Возврата предоплаты',
@@ -18420,7 +17743,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Возврата предоплаты',
@@ -18437,8 +17759,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Processing',
@@ -18456,9 +17777,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить материал Processing',
@@ -18475,7 +17794,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Processing',
@@ -18492,7 +17810,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Processing',
@@ -18509,8 +17826,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить ProcessingOrder',
@@ -18527,7 +17843,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле ProcessingOrder',
@@ -18544,7 +17859,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус ProcessingOrder',
@@ -18562,9 +17876,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию ProcessingOrder',
@@ -18581,8 +17893,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Техкарту',
@@ -18599,7 +17910,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить группу техкарт',
@@ -18617,9 +17927,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить материал Техкарты',
@@ -18636,7 +17944,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле ProcessingPlan',
@@ -18654,9 +17961,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить продукт Техкарты',
@@ -18674,9 +17979,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить отдельный этап Техкарты',
@@ -18693,8 +17996,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить Техпроцесс',
@@ -18712,9 +18014,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'positionId',
-      2 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Техпроцесса',
@@ -18732,9 +18032,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'positionId',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить продукт Processing',
@@ -18751,8 +18049,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить Этап производства',
@@ -18769,8 +18066,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить товар',
@@ -18787,8 +18083,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить группу товаров',
@@ -18806,7 +18101,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить НСО товара по складу',
@@ -18823,8 +18117,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить проект',
@@ -18841,7 +18134,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить доп. поле проекта',
@@ -18858,9 +18150,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить PurchaseOrder',
@@ -18877,7 +18168,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле PurchaseOrder',
@@ -18894,7 +18184,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус PurchaseOrder',
@@ -18912,7 +18201,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить Событие Заказа поставщику',
@@ -18930,10 +18218,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию PurchaseOrder',
@@ -18950,9 +18236,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Возврат поставщику',
@@ -18969,7 +18254,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Возврата поставщику',
@@ -18986,7 +18270,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Возврата поставщику',
@@ -19004,10 +18287,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Возврата поставщику',
@@ -19024,9 +18305,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Розничную продажу',
@@ -19043,7 +18323,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Розничной продажи',
@@ -19060,7 +18339,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Розничной продажи',
@@ -19078,10 +18356,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Розничной продажи',
@@ -19098,8 +18374,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Внесение денег',
@@ -19116,7 +18391,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Внесений денег',
@@ -19133,7 +18407,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Внесений денег',
@@ -19150,8 +18423,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Выплату денег',
@@ -19168,7 +18440,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Выплат денег',
@@ -19185,7 +18456,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Выплат денег',
@@ -19202,9 +18472,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Розничный возврат',
@@ -19221,7 +18490,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Розничного возврата',
@@ -19238,7 +18506,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Розничного возврата',
@@ -19256,10 +18523,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Розничного возврата',
@@ -19276,8 +18541,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Розничную смену',
@@ -19294,7 +18558,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Розничной смены',
@@ -19311,8 +18574,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить точку продаж',
@@ -19329,8 +18591,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить Канал продаж',
@@ -19347,9 +18608,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Возврат покупателя',
@@ -19366,7 +18626,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Возврата покупателя',
@@ -19383,7 +18642,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Возврата покупателя',
@@ -19401,10 +18659,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Возврата покупателя',
@@ -19421,8 +18677,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить услугу',
@@ -19439,7 +18694,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Изменить специальную цену',
@@ -19456,8 +18710,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Склад',
@@ -19508,9 +18761,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Приемку',
@@ -19527,7 +18779,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельное доп. поле Приемки',
@@ -19544,7 +18795,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить отдельный статус Приемки',
@@ -19562,10 +18812,8 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
-      2 => 'fields',
-      3 => 'positionId',
+      0 => 'expand',
+      1 => 'fields',
     ),
     'hasBody' => true,
     'summary' => 'Изменить позицию Приемки',
@@ -19582,8 +18830,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить задачу',
@@ -19600,7 +18847,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить тип задачи',
@@ -19618,7 +18864,6 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
     ),
     'hasBody' => true,
     'summary' => 'Обновить комментарий к Задаче',
@@ -19635,8 +18880,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить ставку НДС',
@@ -19653,8 +18897,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Обновить единицы измерения',
@@ -19686,8 +18929,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить Модификацию',
@@ -19704,8 +18946,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить вебхук',
@@ -19722,8 +18963,7 @@ final class OpenApiRouteCatalog
     ),
     'queryParameters' => 
     array (
-      0 => 'entityId',
-      1 => 'expand',
+      0 => 'expand',
     ),
     'hasBody' => true,
     'summary' => 'Изменить вебхук на изменение остатков',

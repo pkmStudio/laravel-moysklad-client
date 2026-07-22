@@ -6,6 +6,7 @@ $specRoot = $argv[1] ?? '/home/user/projects/api-remap-1.2-openapi-specification
 $target = $argv[2] ?? __DIR__.'/../src/Generated/OpenApiRouteCatalog.php';
 
 $openapi = $specRoot.'/openapi.yaml';
+$parametersFile = $specRoot.'/components/parameters.yaml';
 
 if (! is_file($openapi)) {
     fwrite(STDERR, "OpenAPI file not found: {$openapi}\n");
@@ -13,6 +14,7 @@ if (! is_file($openapi)) {
 }
 
 $routes = [];
+$parameters = parseParameters($parametersFile);
 $lines = file($openapi, FILE_IGNORE_NEW_LINES);
 $count = count($lines);
 
@@ -48,7 +50,7 @@ for ($i = 0; $i < $count; $i++) {
         exit(1);
     }
 
-    foreach (parsePathFile($pathFile) as $method => $operation) {
+    foreach (parsePathFile($pathFile, $parameters) as $method => $operation) {
         $operationId = $operation['operationId'] ?? null;
 
         if (! is_string($operationId) || $operationId === '') {
@@ -137,9 +139,10 @@ file_put_contents($target, $contents);
 printf("Generated %d operations into %s\n", count($routes), $target);
 
 /**
+ * @param  array<string, array{name: string, in: string}>  $parameters
  * @return array<string, array{operationId?: string, queryParameters: array<int, string>, hasBody: bool, summary: string|null}>
  */
-function parsePathFile(string $pathFile): array
+function parsePathFile(string $pathFile, array $parameters): array
 {
     $operations = [];
     $lines = file($pathFile, FILE_IGNORE_NEW_LINES);
@@ -174,8 +177,8 @@ function parsePathFile(string $pathFile): array
         if (preg_match('/^\s+- \$ref:\s*[\'"]?.*components\/parameters\.yaml#\/([^\'"]+)[\'"]?\s*$/', $line, $match)) {
             $parameter = trim($match[1]);
 
-            if (! in_array($parameter, ['AcceptHeader', 'AcceptEncoding', 'ContentTypeHeader'], true)) {
-                $operations[$method]['queryParameters'][] = $parameter;
+            if (($parameters[$parameter]['in'] ?? null) === 'query') {
+                $operations[$method]['queryParameters'][] = $parameters[$parameter]['name'];
             }
             continue;
         }
@@ -190,6 +193,42 @@ function parsePathFile(string $pathFile): array
     }
 
     return $operations;
+}
+
+/**
+ * @return array<string, array{name: string, in: string}>
+ */
+function parseParameters(string $parametersFile): array
+{
+    if (! is_file($parametersFile)) {
+        return [];
+    }
+
+    $parameters = [];
+    $current = null;
+
+    foreach (file($parametersFile, FILE_IGNORE_NEW_LINES) as $line) {
+        if (preg_match('/^([A-Za-z0-9_]+):\s*$/', $line, $match)) {
+            $current = $match[1];
+            $parameters[$current] = ['name' => $current, 'in' => ''];
+            continue;
+        }
+
+        if ($current === null) {
+            continue;
+        }
+
+        if (preg_match('/^\s+name:\s*(.+?)\s*$/', $line, $match)) {
+            $parameters[$current]['name'] = trim($match[1], '"\'');
+            continue;
+        }
+
+        if (preg_match('/^\s+in:\s*(.+?)\s*$/', $line, $match)) {
+            $parameters[$current]['in'] = trim($match[1], '"\'');
+        }
+    }
+
+    return $parameters;
 }
 
 /**
