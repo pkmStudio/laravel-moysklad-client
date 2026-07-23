@@ -98,7 +98,7 @@ it('supports store metadata attribute routes', function () {
     ]);
 
     $metadata = $this->api->getStoreMetadata();
-    $attributes = $this->api->getStoreMetadataAttributes();
+    $attributes = $this->api->getStoreMetadataAttribute();
     $created = $this->api->createStoreMetadataAttribute(new AttributeMetaInfoDto(name: 'Класс', type: 'string'));
     $found = $this->api->getStoreMetadataAttributeById('attr-1');
 
@@ -107,6 +107,17 @@ it('supports store metadata attribute routes', function () {
     expect($attributes)->toBeInstanceOf(AttributeMetaInfoListDto::class);
     expect($created)->toBeInstanceOf(AttributeMetaInfoDto::class);
     expect($found->rows->all()[0])->toBeInstanceOf(AttributeMetaInfoDto::class);
+});
+
+it('keeps the plural store metadata attributes method as a compatibility alias', function () {
+    $this->client->willRespond('GET', 'entity/store/metadata/attributes', [
+        'rows' => [['id' => 'attr-1', 'name' => 'Класс']],
+    ]);
+
+    $attributes = $this->api->getStoreMetadataAttributes();
+
+    expect($attributes)->toBeInstanceOf(AttributeMetaInfoListDto::class);
+    expect($attributes->rows->all()[0])->toBeInstanceOf(AttributeMetaInfoDto::class);
 });
 
 it('supports store zones routes', function () {
