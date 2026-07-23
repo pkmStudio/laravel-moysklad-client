@@ -176,6 +176,18 @@ interface MoySkladDtoInterface
 - параметров;
 - request/response DTO names.
 
+## Route Manifest
+
+Committed manifest маршрутов лежит в `resources/remap-1.2/routes.php` и строится командой:
+
+```bash
+php bin/build-remap-route-manifest.php /home/user/projects/api-remap-1.2-openapi-specification
+```
+
+Manifest индексирован по `operationId` и хранит method, path, group, path/query params, request/response schema и response mode. Доступ из кода идет через `MoySkladRouteRegistryInterface`; это точка для debug tooling, coverage tests и будущих generic helpers.
+
+Manifest не заменяет ручные DTO-first API-классы. Публичный SDK по-прежнему должен состоять из явных group API methods и явных DTO.
+
 Но код официального SDK напрямую не импортируется как зависимость, потому что нам нужен Laravel-friendly transport.
 
 ## Порядок добавления новых роутов

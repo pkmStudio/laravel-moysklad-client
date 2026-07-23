@@ -242,14 +242,22 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
    - `MoySkladCacheRepositoryInterface`
    - `MoySkladPayloadSerializerInterface`
    - `MoySkladFilterInterface`
-2. Далее добавить `MoySkladRouteRegistryInterface` вместе с route manifest.
+2. `MoySkladRouteRegistryInterface` и route manifest добавлены.
 3. Затем добавить `MoySkladApiFactoryInterface`.
 4. Затем добавлять group API interfaces вместе с каждой новой группой.
 5. Для уже сделанных групп добавить interfaces отдельными коммитами, не смешивая с новыми route groups.
 
 ## Route manifest
 
-Нужен committed manifest, построенный из OpenAPI:
+Committed manifest построен из OpenAPI и лежит в `resources/remap-1.2/routes.php`.
+
+Пересборка:
+
+```bash
+php bin/build-remap-route-manifest.php /home/user/projects/api-remap-1.2-openapi-specification
+```
+
+Manifest хранит:
 
 - `operationId`
 - HTTP method
@@ -261,16 +269,12 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 - response mode
 - group
 
-Варианты реализации:
+Текущие проверки:
 
-- `resources/remap-1.2/routes.php` как PHP array.
-- Или `resources/remap-1.2/routes.json`, если удобнее сравнивать с OpenAPI.
-
-Требования:
-
-- manifest не должен быть публичной заменой ручных API-классов;
-- manifest нужен для проверки полноты, debug и будущих generic helpers;
-- тест должен падать, если OpenAPI добавила/удалила `operationId`, а manifest не обновили.
+- `resources/remap-1.2/routes.php` содержит `1141` операций.
+- `MoySkladRouteRegistryInterface` дает доступ к operation/group lookup.
+- `tests/OpenApi/RouteManifestTest.php` падает, если локальная OpenAPI-спецификация добавила/удалила `operationId` или изменила method/path/group.
+- manifest не является публичной заменой ручных API-классов; он нужен для проверки полноты, debug и будущих generic helpers.
 
 ## DTO policy
 
@@ -330,12 +334,20 @@ DTO должны быть настоящими, а не пустыми загл�
 
 ### Блок 2. Route manifest и тест полноты
 
-1. Добавить script/command для чтения локальной OpenAPI-спецификации.
-2. Сформировать committed manifest.
-3. Добавить тест:
-   - OpenAPI operations count = manifest operations count.
-   - Уже реализованные groups закрыты по `operationId`.
-   - Не начатые groups явно перечислены в `plan.md`/manifest status.
+Выполнено:
+
+- Добавлен `bin/build-remap-route-manifest.php`.
+- Сформирован committed manifest `resources/remap-1.2/routes.php`.
+- Добавлен `MoySkladRouteRegistryInterface` и default registry.
+- Добавлен тест:
+  - OpenAPI operations count = manifest operations count.
+  - manifest method/path/group совпадают с локальной OpenAPI-спецификацией.
+  - route registry возвращает операции по `operationId` и группе.
+
+Осталось в следующих блоках:
+
+1. Использовать manifest для выбора следующей незакрытой группы.
+2. Добавить статус групп в manifest или отдельный coverage report, если понадобится автоматическая отчетность.
 
 ### Блок 3. Оставшиеся простые справочники
 
