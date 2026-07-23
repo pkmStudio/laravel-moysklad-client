@@ -15,6 +15,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\EmployeesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ExpenseItems\ExpenseItemsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Labels\LabelsApi;
@@ -61,6 +62,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/usersettings' => UserSettingsApi::class,
         'dictionaries/consignments' => ConsignmentsApi::class,
         'dictionaries/contracts' => ContractsApi::class,
+        'dictionaries/employees' => EmployeesApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,

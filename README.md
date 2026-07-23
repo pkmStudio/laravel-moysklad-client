@@ -179,6 +179,7 @@ final readonly class NomenclatureSyncService
 | `userSettingsApi()` | `context/usersettings` | настройки пользователя |
 | `consignmentsApi()` | `consignment` | партии, metadata attributes, CRUD, batch create/delete |
 | `contractsApi()` | `contract` | договоры, metadata attributes/states, CRUD, batch create/delete |
+| `employeesApi()` | `employee` | сотрудники, доступы, права, роли, CRUD, batch create/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |

@@ -17,6 +17,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\EmployeesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ExpenseItems\ExpenseItemsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Labels\LabelsApi;
@@ -228,6 +229,14 @@ class MoySkladClientSdk
     public function contractsApi(): ContractsApi
     {
         return new ContractsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с сотрудниками.
+     */
+    public function employeesApi(): EmployeesApi
+    {
+        return new EmployeesApi($this->client);
     }
 
     /**
