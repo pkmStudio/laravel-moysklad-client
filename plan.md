@@ -1,0 +1,513 @@
+# План полной поддержки API МойСклад Remap 1.2
+
+Дата актуализации: 2026-07-23.
+
+## Цель
+
+Сделать `pkmstudio/moysklad-client` полным Laravel-friendly SDK для МойСклад Remap 1.2.
+
+Источник истины для полноты: локальная OpenAPI-спецификация:
+
+- `/home/user/projects/api-remap-1.2-openapi-specification`
+
+Официальная PHP SDK используется только как справочник по naming/style там, где она покрывает группу:
+
+- `/home/user/projects/php-remap-1.2-sdk`
+
+Важно: локальная PHP SDK не равна полной OpenAPI-спецификации.
+
+- В OpenAPI найдено `1141` уникальных `operationId`.
+- В PHP SDK docs найден `361` endpoint-метод.
+- Все `361` метода PHP SDK есть в OpenAPI.
+- В OpenAPI есть еще `780` операций, которых нет в PHP SDK.
+- Значит полноту SDK нужно мерить по OpenAPI, а не по PHP SDK.
+
+## Текущий статус проекта
+
+Новый DTO-first слой находится в `src/Api`, `src/DTOs`, `src/Filters`.
+
+Текущие числа:
+
+- `src/Api`: 10 API-классов.
+- Публичных методов нового API-слоя: 136.
+- Совпадений с `operationId` OpenAPI: 131.
+- Ручных DTO: 48.
+- Filter builders: 10.
+
+Legacy слой `src/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
+
+## Уже реализовано
+
+Полностью закрыто по `operationId` OpenAPI:
+
+- `dictionaries/products`
+- `dictionaries/productFolders`
+- `dictionaries/bundles`
+- `dictionaries/currencies`
+- `dictionaries/uoms`
+- `dictionaries/countries`
+- `dictionaries/regions`
+- `dictionaries/counterparties`
+- `dictionaries/organizations`
+
+Почти закрыто:
+
+- `dictionaries/stores`: 22 из 23 `operationId`.
+  - Не хватает точного метода `getStoreMetadataAttribute`.
+  - Маршрут уже покрыт методом `getStoreMetadataAttributes`, но имя нужно привести к OpenAPI.
+
+Текущие API accessors:
+
+- `productsApi()`
+- `productFoldersApi()`
+- `bundlesApi()`
+- `currenciesApi()`
+- `uomsApi()`
+- `countriesApi()`
+- `regionsApi()`
+- `storesApi()`
+- `counterpartiesApi()`
+- `organizationsApi()`
+
+Текущая проверка после последнего кода:
+
+- `./vendor/bin/pest tests/Api` -> 68 тестов, 237 assertions.
+- `./vendor/bin/pest` -> 126 тестов, 345 assertions.
+
+## Матрица покрытия OpenAPI
+
+Колонка "Сейчас" показывает точные совпадения наших публичных методов с `operationId` OpenAPI.
+
+| Группа OpenAPI | Операций | Сейчас | Статус |
+|---|---:|---:|---|
+| `common/metadata` | 2 | 1 | частично |
+| `dictionaries/assortments` | 4 | 0 | не начато |
+| `dictionaries/bonusprograms` | 6 | 0 | не начато |
+| `dictionaries/bonustransactions` | 6 | 0 | не начато |
+| `dictionaries/bundles` | 13 | 13 | закрыто |
+| `dictionaries/cashiers` | 2 | 0 | не начато |
+| `dictionaries/companysettings` | 4 | 0 | не начато |
+| `dictionaries/consignments` | 13 | 0 | не начато |
+| `dictionaries/contracts` | 16 | 0 | не начато |
+| `dictionaries/counterparties` | 26 | 26 | закрыто |
+| `dictionaries/countries` | 7 | 7 | закрыто |
+| `dictionaries/currencies` | 7 | 7 | закрыто |
+| `dictionaries/customentities` | 9 | 0 | не начато |
+| `dictionaries/discounts` | 14 | 0 | не начато |
+| `dictionaries/employees` | 17 | 0 | не начато |
+| `dictionaries/expenseitems` | 7 | 0 | не начато |
+| `dictionaries/groups` | 5 | 0 | не начато |
+| `dictionaries/labels` | 1 | 0 | не начато |
+| `dictionaries/notifications` | 2 | 0 | не начато |
+| `dictionaries/organizations` | 19 | 19 | закрыто |
+| `dictionaries/pricetypes` | 4 | 0 | не начато |
+| `dictionaries/processingPlanFolders` | 8 | 0 | не начато |
+| `dictionaries/processingplans` | 28 | 0 | не начато |
+| `dictionaries/processingprocesses` | 14 | 0 | не начато |
+| `dictionaries/processingstages` | 7 | 0 | не начато |
+| `dictionaries/productFolders` | 7 | 7 | закрыто |
+| `dictionaries/products` | 20 | 20 | закрыто |
+| `dictionaries/projects` | 13 | 0 | не начато |
+| `dictionaries/regions` | 2 | 2 | закрыто |
+| `dictionaries/retailstores` | 9 | 0 | не начато |
+| `dictionaries/saleplatforms` | 2 | 0 | не начато |
+| `dictionaries/saleschannels` | 7 | 0 | не начато |
+| `dictionaries/services` | 10 | 0 | не начато |
+| `dictionaries/stores` | 23 | 22 | частично |
+| `dictionaries/tasks` | 19 | 0 | не начато |
+| `dictionaries/taxrates` | 7 | 0 | не начато |
+| `dictionaries/things` | 2 | 0 | не начато |
+| `dictionaries/uoms` | 7 | 7 | закрыто |
+| `dictionaries/usersettings` | 2 | 0 | не начато |
+| `dictionaries/variants` | 11 | 0 | не начато |
+| `dictionaries/webhooks` | 7 | 0 | не начато |
+| `dictionaries/webhookstocks` | 7 | 0 | не начато |
+| `documents/cashins` | 19 | 0 | не начато |
+| `documents/cashouts` | 19 | 0 | не начато |
+| `documents/commissionreportins` | 31 | 0 | не начато |
+| `documents/commissionreportouts` | 28 | 0 | не начато |
+| `documents/customerorders` | 31 | 0 | не начато |
+| `documents/demands` | 24 | 0 | не начато |
+| `documents/emissionorders` | 14 | 0 | не начато |
+| `documents/enters` | 29 | 0 | не начато |
+| `documents/factureins` | 19 | 0 | не начато |
+| `documents/factureouts` | 19 | 0 | не начато |
+| `documents/internalorders` | 26 | 0 | не начато |
+| `documents/inventories` | 30 | 0 | не начато |
+| `documents/invoiceins` | 28 | 0 | не начато |
+| `documents/invoiceouts` | 28 | 0 | не начато |
+| `documents/losses` | 24 | 0 | не начато |
+| `documents/moves` | 27 | 0 | не начато |
+| `documents/paymentins` | 23 | 0 | не начато |
+| `documents/paymentouts` | 23 | 0 | не начато |
+| `documents/prepaymentreturns` | 16 | 0 | не начато |
+| `documents/prepayments` | 1 | 0 | не начато |
+| `documents/processingorders` | 30 | 0 | не начато |
+| `documents/processings` | 35 | 0 | не начато |
+| `documents/productiontasks` | 2 | 0 | не начато |
+| `documents/purchaseorders` | 31 | 0 | не начато |
+| `documents/purchasereturns` | 29 | 0 | не начато |
+| `documents/retaildemands` | 25 | 0 | не начато |
+| `documents/retaildrawercashins` | 22 | 0 | не начато |
+| `documents/retaildrawercashouts` | 23 | 0 | не начато |
+| `documents/retailsalesreturns` | 23 | 0 | не начато |
+| `documents/retailshifts` | 13 | 0 | не начато |
+| `documents/salesreturns` | 24 | 0 | не начато |
+| `documents/supplies` | 29 | 0 | не начато |
+
+## Архитектурный принцип
+
+Не возвращаться к публичному "пустому generated DTO" подходу.
+
+Для каждой группы идем итеративно:
+
+1. Берем OpenAPI path group.
+2. Читаем schemas, requestBody, response schemas, parameters.
+3. Сверяем docs для фильтров и особенностей поведения.
+4. Делаем явные DTO с полями из схемы.
+5. Делаем filter builder для документированных фильтруемых полей.
+6. Делаем API-класс с методами по `operationId`.
+7. Добавляем accessor в `MoySkladClientSdk` и facade.
+8. Добавляем тесты на method/path/query/body/DTO hydration.
+9. Прогоняем `tests/Api` и полный `vendor/bin/pest`.
+10. Делаем отдельный коммит на русском.
+
+## Интерфейсы и extension points
+
+Сейчас есть интерфейсы:
+
+- `MoySkladClientInterface`
+- `MoySkladDtoInterface`
+- `MoySkladNotifierInterface`
+
+Этого мало для полноценного расширяемого SDK. Нужно добавить интерфейсы там, где пользователь пакета реально может подменять поведение.
+
+### Нужно добавить
+
+1. `MoySkladApiInterface`
+   - Маркерный интерфейс для всех `Api/*Api` классов.
+   - Нужен для типизации registry/factory и пользовательских decorators.
+
+2. Интерфейсы для крупных API-групп
+   - Например `ProductsApiInterface`, `CounterpartiesApiInterface`, `OrganizationsApiInterface`.
+   - Не обязательно делать их для всех 74 групп сразу вручную.
+   - Правило: когда группа реализуется, вместе с ней добавляется ее interface.
+   - API-класс должен `implements XxxApiInterface`.
+
+3. `MoySkladApiFactoryInterface`
+   - Создает API-группы из `MoySkladClientInterface`.
+   - Позволит пользователю пакета заменить конкретную группу на decorator или расширение.
+
+4. `MoySkladRouteRegistryInterface`
+   - Доступ к route manifest по `operationId`.
+   - Нужен для тестов полноты, debug tooling и будущего generic client.
+
+5. `MoySkladQueryBuilderInterface`
+   - Общий контракт для query/filter builders.
+   - Filter classes могут остаться конкретными, но общий контракт позволит принимать расширения.
+
+6. `MoySkladDtoFactoryInterface`
+   - Гидратация DTO по class-string или schema key.
+   - Полезно для пользовательских DTO/decorators, если стандартный DTO нужно заменить.
+
+7. `MoySkladPayloadSerializerInterface`
+   - Сериализация DTO/collections/raw payload в массив.
+   - Сейчас эта логика размазана между DTO и transport; интерфейс даст понятную точку расширения.
+
+8. `MoySkladRateLimiterInterface`
+   - Для замены Redis-based rate limiter на другую реализацию в нестандартной инфраструктуре.
+
+9. `MoySkladCircuitBreakerInterface`
+   - Для замены default breaker или подключения внешнего breaker/health system.
+
+10. `MoySkladCacheRepositoryInterface`
+    - Для замены cache storage/strategy без переписывания transport.
+
+11. `MoySkladPaginatorInterface`
+    - Для generic list routes и stream/iterate сценариев.
+
+12. `MoySkladBatchExecutorInterface`
+    - Для chunking batch payloads по 1000 элементов, retry частичных ошибок и единых batch сценариев.
+
+### Где интерфейсы не нужны
+
+- На каждый DTO отдельный interface не нужен.
+  - Достаточно `MoySkladDtoInterface`.
+  - Иначе будет много бесполезных контрактов без реальной расширяемости.
+- На каждый filter builder отдельный interface не нужен.
+  - Достаточно общего `MoySkladQueryBuilderInterface`/`MoySkladFilterInterface`.
+- На каждую маленькую value object модель отдельный interface не нужен.
+
+### Рекомендуемый порядок внедрения интерфейсов
+
+1. Сначала ввести инфраструктурные интерфейсы:
+   - `MoySkladRateLimiterInterface`
+   - `MoySkladCircuitBreakerInterface`
+   - `MoySkladCacheRepositoryInterface`
+   - `MoySkladPayloadSerializerInterface`
+   - `MoySkladRouteRegistryInterface`
+2. Затем добавить `MoySkladApiFactoryInterface`.
+3. Затем добавлять group API interfaces вместе с каждой новой группой.
+4. Для уже сделанных групп добавить interfaces отдельными коммитами, не смешивая с новыми route groups.
+
+## Route manifest
+
+Нужен committed manifest, построенный из OpenAPI:
+
+- `operationId`
+- HTTP method
+- path
+- path params
+- query params
+- request DTO/schema
+- response DTO/schema
+- response mode
+- group
+
+Варианты реализации:
+
+- `resources/remap-1.2/routes.php` как PHP array.
+- Или `resources/remap-1.2/routes.json`, если удобнее сравнивать с OpenAPI.
+
+Требования:
+
+- manifest не должен быть публичной заменой ручных API-классов;
+- manifest нужен для проверки полноты, debug и будущих generic helpers;
+- тест должен падать, если OpenAPI добавила/удалила `operationId`, а manifest не обновили.
+
+## DTO policy
+
+DTO должны быть настоящими, а не пустыми заглушками.
+
+Правила:
+
+- Основные поля из OpenAPI schema становятся readonly constructor properties.
+- Неизвестные/новые поля сохраняются в `additionalProperties`, чтобы SDK не ломался при расширении API.
+- Вложенные сущности типизируются отдельными DTO, когда они уже реализованы или критичны для UX.
+- Сложные вложенные графы, которые еще не реализованы, временно остаются `array`, но с PHPDoc.
+- List DTO содержат `MetaListDto` и `MoySkladDtoCollection<T>`.
+- Batch responses возвращают typed collections, где это возможно.
+- Ошибки batch/delete должны иметь отдельные DTO, а не теряться в массиве.
+
+## Filter policy
+
+Для каждой группы нужен `XxxFilter`.
+
+Правила:
+
+- Явные методы только для полей, у которых фильтрация описана в docs.
+- `where(string $field, string $operator, string|int|float|bool $value)` остается для редких условий.
+- Нужны helper-методы для типовых сравнений дат:
+  - `updatedAfter`
+  - `updatedBefore`
+  - `createdAfter`
+  - `createdBefore`
+- Нужно добавить экранирование значений filter, если в значении есть спецсимволы Remap.
+- Нужно добавить общий контракт `MoySkladFilterInterface extends Stringable`.
+
+## Порядок следующих работ
+
+### Блок 0. Быстрые исправления текущего слоя
+
+1. Добавить `StoresApi::getStoreMetadataAttribute()` как alias к текущему `getStoreMetadataAttributes()`.
+2. Проверить `StoresApi::getStoreMetadataAttributeById()` по OpenAPI: сейчас возвращается `AttributeMetaInfoListDto`, потому что так было прочитано из схемы; нужно еще раз сверить актуальную схему и docs.
+3. Добавить тест полноты для уже закрытых групп: OpenAPI `operationId` группы должен совпадать с методами API-класса.
+4. Обновить README, если после alias изменится таблица методов.
+
+### Блок 1. Интерфейсы инфраструктуры
+
+1. `MoySkladRateLimiterInterface`.
+2. `MoySkladCircuitBreakerInterface`.
+3. `MoySkladCacheRepositoryInterface`.
+4. `MoySkladPayloadSerializerInterface`.
+5. `MoySkladFilterInterface`.
+6. Тесты на binding в service provider.
+
+### Блок 2. Route manifest и тест полноты
+
+1. Добавить script/command для чтения локальной OpenAPI-спецификации.
+2. Сформировать committed manifest.
+3. Добавить тест:
+   - OpenAPI operations count = manifest operations count.
+   - Уже реализованные groups закрыты по `operationId`.
+   - Не начатые groups явно перечислены в `plan.md`/manifest status.
+
+### Блок 3. Оставшиеся простые справочники
+
+Приоритет: закрыть справочники без сложных позиций документов.
+
+1. `dictionaries/services` - 10 операций.
+2. `dictionaries/variants` - 11 операций.
+3. `dictionaries/assortments` - 4 операции.
+4. `dictionaries/groups` - 5 операций.
+5. `dictionaries/pricetypes` - 4 операции.
+6. `dictionaries/companysettings` - 4 операции.
+7. `dictionaries/things` - 2 операции.
+8. `dictionaries/cashiers` - 2 операции.
+9. `dictionaries/bonusprograms` - 6 операций.
+10. `dictionaries/bonustransactions` - 6 операций.
+11. `dictionaries/discounts` - 14 операций.
+12. `dictionaries/retailstores` - 9 операций.
+13. `dictionaries/customentities` - 9 операций.
+14. `dictionaries/webhooks` - 7 операций.
+15. `dictionaries/webhookstocks` - 7 операций.
+16. `dictionaries/taxrates` - 7 операций.
+17. `dictionaries/saleschannels` - 7 операций.
+18. `dictionaries/expenseitems` - 7 операций.
+19. `dictionaries/saleplatforms` - 2 операции.
+20. `dictionaries/labels` - 1 операция.
+21. `dictionaries/notifications` - 2 операции.
+22. `dictionaries/usersettings` - 2 операции.
+
+Критерий готовности каждой группы:
+
+- API class.
+- Interface для API class.
+- DTO/list DTO.
+- Filter, если есть фильтруемые поля.
+- Accessor в SDK/facade.
+- Route tests.
+- DTO hydration tests.
+- Коммит на русском.
+
+### Блок 4. Сотрудники и права
+
+1. `dictionaries/employees` - 17 операций.
+2. Security DTO.
+3. Role DTO.
+4. Activate/deactivate/reset password operations.
+5. Проверить, какие методы требуют нестандартные payload/response.
+
+### Блок 5. Договоры, проекты, задачи и производство
+
+1. `dictionaries/contracts` - 16 операций.
+2. `dictionaries/projects` - 13 операций.
+3. `dictionaries/tasks` - 19 операций.
+4. `dictionaries/processingPlanFolders` - 8 операций.
+5. `dictionaries/processingplans` - 28 операций.
+6. `dictionaries/processingprocesses` - 14 операций.
+7. `dictionaries/processingstages` - 7 операций.
+
+### Блок 6. Документы первой очереди
+
+Начать с документов, которые уже есть в legacy/business сценариях.
+
+1. `documents/customerorders` - 31 операция.
+2. `documents/purchaseorders` - 31 операция.
+3. `documents/internalorders` - 26 операций.
+4. `documents/demands` - 24 операции.
+5. `documents/supplies` - 29 операций.
+
+Для каждого документа почти всегда нужны:
+
+- основной DTO документа;
+- list DTO;
+- metadata DTO;
+- state DTO/metadata state operations;
+- positions DTO/list;
+- files, если есть;
+- template method, если есть;
+- batch create/update/delete;
+- filter builder.
+
+### Блок 7. Остальные документы
+
+1. `documents/cashins` - 19 операций.
+2. `documents/cashouts` - 19 операций.
+3. `documents/paymentins` - 23 операции.
+4. `documents/paymentouts` - 23 операции.
+5. `documents/invoiceins` - 28 операций.
+6. `documents/invoiceouts` - 28 операций.
+7. `documents/commissionreportins` - 31 операция.
+8. `documents/commissionreportouts` - 28 операций.
+9. `documents/enters` - 29 операций.
+10. `documents/moves` - 27 операций.
+11. `documents/losses` - 24 операции.
+12. `documents/inventories` - 30 операций.
+13. `documents/purchasereturns` - 29 операций.
+14. `documents/salesreturns` - 24 операции.
+15. `documents/retaildemands` - 25 операций.
+16. `documents/retaildrawercashins` - 22 операции.
+17. `documents/retaildrawercashouts` - 23 операции.
+18. `documents/retailsalesreturns` - 23 операции.
+19. `documents/retailshifts` - 13 операций.
+20. `documents/factureins` - 19 операций.
+21. `documents/factureouts` - 19 операций.
+22. `documents/prepaymentreturns` - 16 операций.
+23. `documents/prepayments` - 1 операция.
+24. `documents/emissionorders` - 14 операций.
+25. `documents/processingorders` - 30 операций.
+26. `documents/processings` - 35 операций.
+27. `documents/productiontasks` - 2 операции.
+
+## Транспорт и ограничения API
+
+Уже реализовано в текущем пакете:
+
+- `MoySkladRequest` / `MoySkladResponse`.
+- `MoySkladResponseMode`.
+- Retry для `429`, внутреннего кода `1073` и `5xx`.
+- Circuit breaker для auth/server.
+- Redis rate/concurrency guards.
+- Payload guard: max bytes и max array items.
+- Optional GET cache.
+- Events.
+- Null client.
+
+Нужно проверить и усилить:
+
+- Единый paginator/iterator для всех list routes.
+- Общий batch executor с chunking по 1000.
+- Query builder с валидацией:
+  - `expand` depth <= 3;
+  - `fields` single value;
+  - `limit <= 100` при `expand/fields`, где это требуется документацией.
+- File download/redirect сценарии.
+- File upload payload convenience.
+- Единая обработка batch row errors.
+
+## Документация
+
+README уже переведен на русский и обновлен под текущие `*Api()` accessors.
+
+Нужно добавить позже:
+
+- полный список API-групп после route manifest;
+- migration guide с legacy endpoints на DTO API;
+- cookbook:
+  - создать товар;
+  - найти товар по артикулу через filter;
+  - создать контрагента со счетом;
+  - создать заказ покупателя с позициями;
+  - загрузить файл;
+  - пройти все страницы list route;
+  - выполнить batch create/update/delete.
+
+## Definition of Done для полного SDK
+
+SDK можно считать полным, когда:
+
+1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Api`.
+2. Для каждой группы есть accessor в `MoySkladClientSdk` и facade PHPDoc.
+3. Для request/response body есть явные DTO или обоснованный shared/raw DTO.
+4. Для каждой группы с фильтрами есть filter builder.
+5. Route manifest test подтверждает отсутствие пропущенных операций.
+6. Все API route tests проходят.
+7. Legacy endpoints остаются совместимыми или имеют documented migration path.
+8. README и migration guide отражают фактическое покрытие.
+
+## Коммит-политика
+
+- Коммиты делать по группам или инфраструктурным блокам.
+- Сообщения коммитов писать на русском.
+- Не смешивать в одном коммите новую API-группу, README и инфраструктурные refactor.
+- После каждой группы запускать:
+  - `./vendor/bin/pest tests/Api`
+  - `./vendor/bin/pest`
+
+## Источники
+
+- OpenAPI specification: `/home/user/projects/api-remap-1.2-openapi-specification`
+- Документация Remap 1.2: `/home/user/projects/api-remap-1.2-doc`
+- PHP SDK reference: `/home/user/projects/php-remap-1.2-sdk`
+- Официальная документация: https://dev.moysklad.ru/doc/api/remap/1.2/
