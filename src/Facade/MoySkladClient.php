@@ -16,6 +16,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CustomerOrderEndpoint;
@@ -39,6 +40,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static CountriesApi countriesApi()
  * @method static RegionsApi regionsApi()
  * @method static ServicesApi servicesApi()
+ * @method static VariantsApi variantsApi()
  * @method static StoresApi storesApi()
  * @method static CounterpartiesApi counterpartiesApi()
  * @method static OrganizationsApi organizationsApi()

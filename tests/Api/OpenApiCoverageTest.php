@@ -13,6 +13,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
 
 /**
  * @return array<string, class-string>
@@ -28,6 +29,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/countries' => CountriesApi::class,
         'dictionaries/regions' => RegionsApi::class,
         'dictionaries/services' => ServicesApi::class,
+        'dictionaries/variants' => VariantsApi::class,
         'dictionaries/stores' => StoresApi::class,
         'dictionaries/counterparties' => CounterpartiesApi::class,
         'dictionaries/organizations' => OrganizationsApi::class,

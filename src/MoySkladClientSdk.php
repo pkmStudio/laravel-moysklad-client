@@ -15,6 +15,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
@@ -117,6 +118,14 @@ class MoySkladClientSdk
     public function servicesApi(): ServicesApi
     {
         return new ServicesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с модификациями товаров.
+     */
+    public function variantsApi(): VariantsApi
+    {
+        return new VariantsApi($this->client);
     }
 
     /**
