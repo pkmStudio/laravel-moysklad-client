@@ -9,6 +9,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
+use PkmStudio\MoySkladClient\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
@@ -32,6 +33,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/countries' => CountriesApi::class,
         'dictionaries/regions' => RegionsApi::class,
         'dictionaries/groups' => GroupsApi::class,
+        'dictionaries/pricetypes' => PriceTypesApi::class,
         'dictionaries/services' => ServicesApi::class,
         'dictionaries/variants' => VariantsApi::class,
         'dictionaries/stores' => StoresApi::class,

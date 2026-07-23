@@ -12,6 +12,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
+use PkmStudio\MoySkladClient\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
@@ -43,6 +44,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static CountriesApi countriesApi()
  * @method static RegionsApi regionsApi()
  * @method static GroupsApi groupsApi()
+ * @method static PriceTypesApi priceTypesApi()
  * @method static ServicesApi servicesApi()
  * @method static VariantsApi variantsApi()
  * @method static StoresApi storesApi()

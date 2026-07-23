@@ -170,6 +170,7 @@ final readonly class NomenclatureSyncService
 | `countriesApi()` | `country` | страны, CRUD, batch операции |
 | `regionsApi()` | `region` | регионы, read-only routes из OpenAPI |
 | `groupsApi()` | `group` | отделы, CRUD |
+| `priceTypesApi()` | `pricetype` | типы цен, цена по умолчанию, batch create/update |
 | `servicesApi()` | `service` | услуги, batch операции, файлы |
 | `variantsApi()` | `variant` | модификации товаров, metadata характеристик, batch операции |
 | `storesApi()` | `store` | склады, metadata attributes, зоны, ячейки |
