@@ -172,6 +172,7 @@ final readonly class NomenclatureSyncService
 | `webhookStocksApi()` | `webhookstock` | вебхуки на изменение остатков, CRUD, batch create/update/delete |
 | `taxRatesApi()` | `taxrate` | ставки НДС, CRUD, batch create/delete |
 | `salesChannelsApi()` | `saleschannel` | каналы продаж, CRUD, batch create/delete |
+| `expenseItemsApi()` | `expenseitem` | статьи расходов, CRUD, batch create/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |

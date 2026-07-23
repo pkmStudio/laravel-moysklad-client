@@ -16,6 +16,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ExpenseItems\ExpenseItemsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
@@ -59,6 +60,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static WebhookStocksApi webhookStocksApi()
  * @method static TaxRatesApi taxRatesApi()
  * @method static SalesChannelsApi salesChannelsApi()
+ * @method static ExpenseItemsApi expenseItemsApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()

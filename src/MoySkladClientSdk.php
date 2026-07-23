@@ -15,6 +15,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ExpenseItems\ExpenseItemsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
@@ -165,6 +166,14 @@ class MoySkladClientSdk
     public function salesChannelsApi(): SalesChannelsApi
     {
         return new SalesChannelsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы со статьями расходов.
+     */
+    public function expenseItemsApi(): ExpenseItemsApi
+    {
+        return new ExpenseItemsApi($this->client);
     }
 
     /**
