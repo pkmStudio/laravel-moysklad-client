@@ -28,6 +28,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\CounterpartyEndpoint;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\CustomerOrderEndpoint;
@@ -51,6 +52,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static BonusTransactionsApi bonusTransactionsApi()
  * @method static CurrenciesApi currenciesApi()
  * @method static DiscountsApi discountsApi()
+ * @method static WebhooksApi webhooksApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()

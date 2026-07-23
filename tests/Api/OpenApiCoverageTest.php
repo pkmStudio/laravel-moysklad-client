@@ -25,6 +25,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
 
 /**
  * @return array<string, class-string>
@@ -39,6 +40,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/bonusprograms' => BonusProgramsApi::class,
         'dictionaries/bonustransactions' => BonusTransactionsApi::class,
         'dictionaries/discounts' => DiscountsApi::class,
+        'dictionaries/webhooks' => WebhooksApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,

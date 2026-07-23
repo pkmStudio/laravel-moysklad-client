@@ -27,6 +27,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\CounterpartyEndpoint;
@@ -129,6 +130,14 @@ class MoySkladClientSdk
     public function discountsApi(): DiscountsApi
     {
         return new DiscountsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с вебхуками.
+     */
+    public function webhooksApi(): WebhooksApi
+    {
+        return new WebhooksApi($this->client);
     }
 
     /**

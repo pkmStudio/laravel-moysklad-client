@@ -168,6 +168,7 @@ final readonly class NomenclatureSyncService
 | `bonusProgramsApi()` | `bonusprogram` | бонусные программы, CRUD, batch delete |
 | `bonusTransactionsApi()` | `bonustransaction` | бонусные операции, CRUD, batch create/update/delete |
 | `discountsApi()` | `discount` | список скидок, округление, персональные/накопительные скидки, специальные цены |
+| `webhooksApi()` | `webhook` | вебхуки, CRUD, batch create/update/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
