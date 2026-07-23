@@ -20,6 +20,7 @@ enum EntityType: string
     case Webhook = 'webhook';
     case WebhookStock = 'webhookstock';
     case TaxRate = 'taxrate';
+    case SalesChannel = 'saleschannel';
     case PersonalDiscount = 'personaldiscount';
     case AccumulationDiscount = 'accumulationdiscount';
     case SpecialPriceDiscount = 'specialpricediscount';

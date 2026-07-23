@@ -22,6 +22,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\SalesChannels\SalesChannelsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
@@ -156,6 +157,14 @@ class MoySkladClientSdk
     public function taxRatesApi(): TaxRatesApi
     {
         return new TaxRatesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с каналами продаж.
+     */
+    public function salesChannelsApi(): SalesChannelsApi
+    {
+        return new SalesChannelsApi($this->client);
     }
 
     /**
