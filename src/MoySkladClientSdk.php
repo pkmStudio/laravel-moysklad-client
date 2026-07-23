@@ -11,6 +11,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Consignments\ConsignmentsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Contracts\ContractsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
@@ -219,6 +220,14 @@ class MoySkladClientSdk
     public function consignmentsApi(): ConsignmentsApi
     {
         return new ConsignmentsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с договорами.
+     */
+    public function contractsApi(): ContractsApi
+    {
+        return new ContractsApi($this->client);
     }
 
     /**

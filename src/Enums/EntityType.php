@@ -24,6 +24,7 @@ enum EntityType: string
     case ExpenseItem = 'expenseitem';
     case SalePlatform = 'saleplatform';
     case Consignment = 'consignment';
+    case Contract = 'contract';
     case PersonalDiscount = 'personaldiscount';
     case AccumulationDiscount = 'accumulationdiscount';
     case SpecialPriceDiscount = 'specialpricediscount';
