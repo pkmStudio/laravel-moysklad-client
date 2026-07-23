@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
+use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
@@ -34,6 +35,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/regions' => RegionsApi::class,
         'dictionaries/groups' => GroupsApi::class,
         'dictionaries/pricetypes' => PriceTypesApi::class,
+        'dictionaries/companysettings' => CompanySettingsApi::class,
         'dictionaries/services' => ServicesApi::class,
         'dictionaries/variants' => VariantsApi::class,
         'dictionaries/stores' => StoresApi::class,

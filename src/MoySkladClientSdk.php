@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient;
 
 use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
@@ -137,6 +138,14 @@ class MoySkladClientSdk
     public function priceTypesApi(): PriceTypesApi
     {
         return new PriceTypesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с настройками компании.
+     */
+    public function companySettingsApi(): CompanySettingsApi
+    {
+        return new CompanySettingsApi($this->client);
     }
 
     /**
