@@ -16,7 +16,7 @@ final readonly class ProductListDto implements MoySkladDtoInterface
      * @param  array<string, mixed>  $additionalProperties
      */
     public function __construct(
-        public ?MetaDto $meta = null,
+        public ?MetaListDto $meta = null,
         public MoySkladDtoCollection $rows = new MoySkladDtoCollection,
         private array $additionalProperties = [],
     ) {}
@@ -24,7 +24,7 @@ final readonly class ProductListDto implements MoySkladDtoInterface
     public static function fromArray(array $data): static
     {
         return new static(
-            meta: isset($data['meta']) && is_array($data['meta']) ? MetaDto::fromArray($data['meta']) : null,
+            meta: isset($data['meta']) && is_array($data['meta']) ? MetaListDto::fromArray($data['meta']) : null,
             rows: MoySkladDtoCollection::fromRows(
                 ProductDto::class,
                 isset($data['rows']) && is_array($data['rows']) ? $data['rows'] : [],

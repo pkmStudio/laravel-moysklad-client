@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient;
 
-use PkmStudio\MoySkladClient\Api\RemapApi;
 use PkmStudio\MoySkladClient\Api\ProductsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
@@ -12,7 +11,6 @@ use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CustomerOrderEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\ProductEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\ProductFolderEndpoint;
-use PkmStudio\MoySkladClient\Generated\GeneratedEndpointAccessors;
 
 /**
  * Главный вход в пакет `pkmstudio/moysklad-client`.
@@ -23,8 +21,6 @@ use PkmStudio\MoySkladClient\Generated\GeneratedEndpointAccessors;
  */
 class MoySkladClientSdk
 {
-    use GeneratedEndpointAccessors;
-
     public function __construct(
         private readonly MoySkladClientInterface $client,
     ) {}
@@ -55,14 +51,6 @@ class MoySkladClientSdk
     public function productsApi(): ProductsApi
     {
         return new ProductsApi($this->client);
-    }
-
-    /**
-     * Возвращает универсальный API для всех маршрутов Remap 1.2 из OpenAPI-спецификации.
-     */
-    public function remapApi(): RemapApi
-    {
-        return new RemapApi($this->client);
     }
 
     /**
