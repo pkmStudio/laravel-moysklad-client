@@ -1,53 +1,30 @@
 # pkmstudio/moysklad-client
 
-> Generic Laravel client for the MoySklad (МойСклад) JSON API v1.2 — transport only, no business logic.
+Laravel-friendly клиент для JSON API МойСклад Remap 1.2: надежный transport, DTO-first SDK-слой и временные legacy endpoints для обратной совместимости.
 
-`pkmstudio/moysklad-client` gives Laravel apps a hardened HTTP client and a DTO-ready endpoint layer
-for the MoySklad JSON API:
+Пакет дает Laravel-приложению:
 
-- Bearer auth, retry (429 / internal rate-limit code 1073 / 5xx), proactive rate-limit backoff via
-  `X-RateLimit-Remaining`, local Redis-based rate/concurrency guards, and outgoing payload checks;
-- a two-state circuit breaker (auth / server) that stops hammering a dead or misconfigured account;
-- SDK-style APIs with package DTOs, plus deprecated legacy endpoints for products, bundles, product
-  folders, counterparties and customer orders while existing consumers migrate;
-- a queue job middleware that releases a job (instead of failing it) while the circuit is open;
-- a `NullMoySkladClient` no-op implementation for dev/test environments without a real token;
-- `MoySkladRequestSucceeded`/`MoySkladRequestFailed` events after every request, with no listeners
-  bound by default — a ready-made extension point for the consuming app.
+- bearer-авторизацию, retry для `429`, внутреннего rate-limit кода `1073` и `5xx`;
+- proactive backoff по `X-RateLimit-Remaining` и `X-Lognex-Retry-After`;
+- Redis-based rate/concurrency guards через `Redis::throttle()` и `Redis::funnel()`;
+- circuit breaker для проблем авторизации и серверных ошибок;
+- DTO-first `Api/*Api` классы, которые проходят через Laravel transport пакета;
+- deprecated legacy endpoints для старых array-based сценариев;
+- `NullMoySkladClient` для dev/test окружений без реального токена;
+- события `MoySkladRequestSucceeded` и `MoySkladRequestFailed` после каждого реального запроса;
+- middleware для queue jobs, который откладывает задачу, пока circuit breaker открыт.
 
-The package never imports anything from a consuming application's `App\...` namespace. Business logic
-— mapping your own models to MoySklad DTOs, deciding what to sync and when — belongs in your app,
-built on top of this client. See `plan-moysklad.md` in the `dan-vehicles` repo for the design rationale
-and the `Warehouse/MoySklad` feature that consumes this package.
+Пакет не содержит бизнес-логики конкретного приложения. Маппинг Eloquent-моделей в DTO МойСклад, правила синхронизации, upsert-стратегии и доменные решения должны жить в приложении-потребителе поверх этого SDK.
 
-## Why this package
-
-This client was extracted from a larger, single-app MoySklad integration where transport code
-(HTTP client, circuit breaker, endpoints) and business code (mapping a specific `Nomenclature` model
-to a product payload, deciding delete vs. archive) were tangled together in the same namespace. This
-package keeps only the transport/endpoint layer, which has zero knowledge of any specific application's
-domain models.
-
-**Not included on purpose:**
-
-- Business-specific "Resource" orchestration (e.g. "sync this Eloquent model to MoySklad and record
-  the result") — write this in your app against the endpoints below.
-- Order-status (`state`) as a fixed enum — MoySklad account workflow states are configured per
-  account, so `CustomerOrderEndpoint::findStateByName()` takes a plain string.
-- A notification implementation (Telegram/Slack/...) — bind your own `MoySkladNotifierInterface`
-  implementation; the package ships a no-op default.
-
-## Requirements
+## Требования
 
 - PHP `^8.3 || ^8.4`
 - Laravel components `^12.0 || ^13.0`
-- A Redis connection usable by `Illuminate\Support\Facades\Redis::throttle()` and `Redis::funnel()`
-  (used for local rate/concurrency guards — see [Rate limiting](#rate-limiting)).
+- Redis connection, совместимый с `Illuminate\Support\Facades\Redis::throttle()` и `Redis::funnel()`
 
-## Installation
+## Установка
 
-Before Packagist or a first stable tag, add the repository as a Composer VCS or path repository in
-the consuming Laravel app:
+До публикации стабильного тега подключите пакет как VCS repository:
 
 ```json
 {
@@ -60,7 +37,7 @@ the consuming Laravel app:
 }
 ```
 
-For local development with a sibling package:
+Для локальной разработки рядом с приложением:
 
 ```json
 {
@@ -73,19 +50,18 @@ For local development with a sibling package:
 }
 ```
 
-Publish the config:
+Опубликуйте config:
 
 ```bash
 php artisan vendor:publish --tag=moysklad-client-config
 ```
 
-## Configuration
+## Конфигурация
 
 ```php
 // config/moysklad-client.php
 return [
-    'enabled' => env('MOYSKLAD_ENABLED', true),   // false -> NullMoySkladClient, no network calls
-
+    'enabled' => env('MOYSKLAD_ENABLED', true),
     'token' => env('MOYSKLAD_TOKEN'),
     'base_url' => env('MOYSKLAD_BASE_URL', 'https://api.moysklad.ru/api/remap/1.2'),
 
@@ -130,32 +106,34 @@ return [
         ],
     ],
 
-    // Account-level defaults some consumers need for Organization/Store meta (e.g. when creating
-    // customer orders). Not used by the client/endpoints themselves. No hardcoded default —
-    // each application must set its own account's UUIDs.
     'organization_id' => env('MOYSKLAD_ORGANIZATION_ID'),
     'store_id' => env('MOYSKLAD_STORE_ID'),
 ];
 ```
 
-## Usage
+Если `enabled=false`, контейнер отдаст `NullMoySkladClient`: сетевые запросы не выполняются, read/write методы возвращают пустые ответы.
+
+## Использование
+
+Через facade:
 
 ```php
-use PkmStudio\MoySkladClient\Facade\MoySkladClient;
 use PkmStudio\MoySkladClient\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Facade\MoySkladClient;
 
 $product = MoySkladClient::productsApi()->createProduct(new ProductDto(
-    name: 'Brake pad set ABC-123',
+    name: 'Комплект колодок ABC-123',
     article: 'ABC-123',
     externalCode: 'nomenclature:42',
 ));
 ```
 
-Or inject `MoySkladClientSdk` directly instead of the facade:
+Через dependency injection:
 
 ```php
-use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Filters\ProductFilter;
+use PkmStudio\MoySkladClient\MoySkladClientSdk;
 
 final readonly class NomenclatureSyncService
 {
@@ -166,10 +144,10 @@ final readonly class NomenclatureSyncService
     public function sync(Nomenclature $nomenclature): void
     {
         $products = $this->moySklad->productsApi()->getProducts(
-            filter: "externalCode=nomenclature:{$nomenclature->id}",
+            filter: ProductFilter::make()->externalCode("nomenclature:{$nomenclature->id}"),
         );
 
-        $created = $this->moySklad->productsApi()->createProduct(new ProductDto(
+        $this->moySklad->productsApi()->createProduct(new ProductDto(
             name: $nomenclature->name,
             externalCode: "nomenclature:{$nomenclature->id}",
         ));
@@ -177,23 +155,41 @@ final readonly class NomenclatureSyncService
 }
 ```
 
-### SDK-style APIs
+## DTO-first API
 
-| API | Entity | Notable methods |
+Новый слой находится в `PkmStudio\MoySkladClient\Api`. Имена методов ориентированы на официальную SDK, но вместо `Model/*` используются DTO пакета, чтобы не путать их с Eloquent-моделями приложения.
+
+| Accessor | Entity | Покрытие |
 |---|---|---|
-| `productsApi()` | `product` | `getProducts`, `getProductById`, `createProduct`, `createProductsBatch`, `updateProduct`, `deleteProduct`, `deleteProductsBatch`, `getMetadata` |
+| `productsApi()` | `product` | товары, metadata, изображения, файлы, остатки по складам |
+| `productFoldersApi()` | `productfolder` | группы товаров, batch create/update, batch delete |
+| `bundlesApi()` | `bundle` | комплекты, batch операции, компоненты комплекта |
+| `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
+| `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
+| `countriesApi()` | `country` | страны, CRUD, batch операции |
+| `regionsApi()` | `region` | регионы, read-only routes из OpenAPI |
+| `storesApi()` | `store` | склады, metadata attributes, зоны, ячейки |
+| `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
+| `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
 
-SDK-style APIs mirror the official `moysklad/remap-1.2-php-sdk` method names, but expose this
-package's `DTOs/*` classes instead of `Model/*` to avoid confusion with Eloquent models. All calls run
-through this package's Laravel transport, config, events, Redis rate/concurrency guards, retry, circuit
-breaker and optional GET cache.
+Фильтры находятся в `PkmStudio\MoySkladClient\Filters`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
 
-### Legacy endpoints
+```php
+use PkmStudio\MoySkladClient\Filters\CounterpartyFilter;
 
-Legacy endpoint accessors and low-level `get/post/put/patch/delete` shortcuts are marked
-`@deprecated`. They remain temporarily to avoid breaking existing consumers.
+$counterparties = MoySkladClient::counterpartiesApi()->getCounterparties(
+    filter: CounterpartyFilter::make()
+        ->name('ООО Радуга')
+        ->inn('125152124152')
+        ->archived(false),
+);
+```
 
-| Endpoint | Entity | Notable methods |
+## Legacy endpoints
+
+Старые endpoint accessors и низкоуровневые `get/post/put/patch/delete` методы помечены `@deprecated`. Они временно оставлены, чтобы не сломать существующие интеграции.
+
+| Accessor | Entity | Методы |
 |---|---|---|
 | `products()` | `product` | `findByArticle`, `findByExternalCode`, `create`, `updateById`, `archiveById`, `deleteById`, `productMeta` |
 | `bundles()` | `bundle` | `findById`, `findByArticle`, `create`, `updateById`, `archiveById`, `deleteById` |
@@ -201,33 +197,24 @@ Legacy endpoint accessors and low-level `get/post/put/patch/delete` shortcuts ar
 | `counterparties()` | `counterparty` | `findByName` |
 | `customerOrders()` | `customerorder` | `iterateByPeriod`, `getPositions`, `findByExternalCode`, `create`, `findStateByName`, `updateState` |
 
-The current hand-written endpoints still expose legacy array-compatible methods. New full-coverage
-endpoints should be DTO-first: package DTOs for request/response shapes, with arrays kept only as the
-wire format inside the transport.
+Целевой путь миграции: новые сценарии писать через `*Api()` и DTO, legacy endpoints постепенно переписывать поверх DTO API или удалить после миграции потребителей.
 
-## Optional cache
+## Cache
 
-GET cache is disabled by default. When `moysklad-client.cache.enabled` is true, only successful JSON
-`GET` responses are cached. Cache keys include token hash, method, URI, query and response mode.
-`POST`, `PUT`, `PATCH` and `DELETE` invalidate entity-level tags when the selected Laravel cache store
-supports tags; stores without tags keep working but cannot invalidate related GET cache automatically.
+GET cache выключен по умолчанию. Если `moysklad-client.cache.enabled=true`, кешируются только успешные JSON `GET` ответы. Ключ включает hash токена, HTTP method, URI, query и response mode.
+
+`POST`, `PUT`, `PATCH` и `DELETE` инвалидируют entity-level tags, если выбранный Laravel cache store поддерживает tags. Store без tags продолжит работать, но автоматической инвалидации связанных GET cache entries не будет.
 
 ## Circuit breaker
 
-Two independent breakers protect the account and your queue workers from hammering a dead API:
+Два независимых breaker защищают аккаунт и queue workers:
 
-- **auth**: opens on a 401 response (bad/revoked token), blocks for `circuit.auth_ttl` seconds.
-- **server**: opens after `circuit.server_threshold` consecutive 5xx responses, blocks for
-  `circuit.server_ttl` seconds.
+- `auth`: открывается на `401`, блокирует запросы на `circuit.auth_ttl` секунд;
+- `server`: открывается после `circuit.server_threshold` последовательных `5xx`, блокирует на `circuit.server_ttl` секунд.
 
-While either breaker is open, every call throws `MoySkladApiDisabledException` immediately (`guard()`
-runs before every attempt) — no further HTTP calls are made until the TTL expires.
+Пока breaker открыт, вызов сразу выбрасывает `MoySkladApiDisabledException`, без HTTP-запроса к МойСклад.
 
-### Notifications
-
-`MoySkladCircuitBreaker` calls `MoySkladNotifierInterface::notify()` when a breaker opens. The package
-binds a no-op `NullMoySkladNotifier` by default; override the binding in your own service provider to
-wire up Telegram/Slack/email:
+`MoySkladCircuitBreaker` вызывает `MoySkladNotifierInterface::notify()` при открытии breaker. По умолчанию привязан no-op `NullMoySkladNotifier`; приложение может заменить binding на Telegram, Slack, email или другой notifier.
 
 ```php
 $this->app->bind(MoySkladNotifierInterface::class, TelegramMoySkladNotifier::class);
@@ -235,56 +222,45 @@ $this->app->bind(MoySkladNotifierInterface::class, TelegramMoySkladNotifier::cla
 
 ## Rate limiting
 
-Three layers, all automatic:
+Пакет использует три уровня защиты:
 
-1. **Proactive**: if the response's `X-RateLimit-Remaining` header drops to
-   `rate_limit.remaining_threshold` or below, the client sleeps for `X-Lognex-Retry-After`
-   milliseconds before continuing — avoiding a 429 rather than reacting to one.
-2. **Account request rate**: every request is wrapped in
-   `Redis::throttle(...)->allow(rate_limit.redis_requests)->every(rate_limit.redis_window)`, matching
-   MoySklad's default 45 requests / 3 seconds account limit.
-3. **Local concurrency guard**: each request also passes through two `Redis::funnel()` guards:
-   `rate_limit.account_concurrency` (default 20) and `rate_limit.user_concurrency` (default 5).
+1. Proactive backoff: если `X-RateLimit-Remaining` опускается до `rate_limit.remaining_threshold` или ниже, клиент спит `X-Lognex-Retry-After` миллисекунд.
+2. Account request rate: каждый запрос проходит через `Redis::throttle(...)->allow(rate_limit.redis_requests)->every(rate_limit.redis_window)`.
+3. Local concurrency guard: каждый запрос проходит через два `Redis::funnel()` guard: account-level и user-level.
 
-The client validates outgoing JSON before sending it: arrays over `payload.max_array_items` and bodies
-over `payload.max_bytes` fail locally with `MoySkladException`. **All rate/concurrency guards require
-a working Redis connection** usable by `Illuminate\Support\Facades\Redis`.
+Перед отправкой JSON transport проверяет payload: массивы больше `payload.max_array_items` и bodies больше `payload.max_bytes` отклоняются локально с `MoySkladException`.
 
-## Queue job middleware
+## Queue middleware
 
 ```php
+use Illuminate\Contracts\Queue\ShouldQueue;
 use PkmStudio\MoySkladClient\Jobs\Middleware\MoySkladJobMiddleware;
+use PkmStudio\MoySkladClient\MoySkladClientSdk;
 
-class SyncProductJob implements ShouldQueue
+final class SyncProductJob implements ShouldQueue
 {
     public function middleware(): array
     {
         return [new MoySkladJobMiddleware()];
     }
 
-    public function handle(MoySkladClientSdk $moySklad): void { /* ... */ }
+    public function handle(MoySkladClientSdk $moySklad): void
+    {
+        // sync logic
+    }
 }
 ```
 
-When the circuit breaker is open, the job is released with the breaker's recommended delay instead of
-failing. **Caveat, carried over intentionally from the original integration**: any other exception
-raised inside the job is only logged by this middleware, not re-thrown — the job is considered handled
-(no retry, no `failed_jobs` entry). Decide whether to keep this behavior or make it rethrow
-before relying on it for production observability.
+Когда circuit breaker открыт, middleware releases job с рекомендованной задержкой. Важно: остальные исключения middleware логирует и проглатывает, задача считается обработанной. Если приложению нужны retry/failed_jobs для таких ошибок, это поведение нужно изменить перед production-использованием.
 
-## Events
+## События
 
-Every request dispatches exactly one of two events, regardless of which attempt/status decided the
-outcome:
+Каждый реальный запрос dispatch-ит ровно одно событие:
 
-- `PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded` — `method`, `uri`, `response` (decoded
-  body of the successful request).
-- `PkmStudio\MoySkladClient\Events\MoySkladRequestFailed` — `method`, `uri`, `exception` (the
-  `MoySkladException`/`MoySkladApiDisabledException` that was ultimately thrown, after retries and
-  circuit-breaker logic were already applied).
+- `PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded`: `method`, `uri`, `response`;
+- `PkmStudio\MoySkladClient\Events\MoySkladRequestFailed`: `method`, `uri`, `exception`.
 
-**The package binds no listeners to either event.** They exist purely as an extension point —
-register your own listener if you need metrics, alerting, audit logging, or a manual fallback:
+Пакет не регистрирует listeners. События являются extension point для метрик, alerting, audit log или ручного fallback.
 
 ```php
 use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
@@ -294,24 +270,17 @@ Event::listen(MoySkladRequestFailed::class, function (MoySkladRequestFailed $eve
 });
 ```
 
-`NullMoySkladClient` never dispatches these — there's no real outcome to report when calls are
-suppressed.
+`NullMoySkladClient` эти события не отправляет.
 
-## Testing
+## Тесты
 
 ```bash
 composer install
 vendor/bin/pest
 ```
 
-Tests use `orchestra/testbench` and don't require a real MoySklad account or a real Redis server —
-HTTP calls are faked via `Http::fake()`, and `Redis::throttle()` is faked to always grant a slot
-immediately (or, in one test, to always deny one) so the retry/circuit-breaker logic under test is
-exercised deterministically. Coverage includes: successful requests, auth headers, 401 → circuit
-open, 429 → retry, 5xx → circuit trips at threshold, non-retryable 4xx → immediate throw, local
-throttle denial → retried, the `MoySkladRequestSucceeded`/`MoySkladRequestFailed` dispatch contract,
-plus every endpoint's cache behavior and the job middleware.
+Тесты используют `orchestra/testbench`, не требуют реальный аккаунт МойСклад и реальный Redis. HTTP и Redis guards фейкуются, чтобы retry, circuit breaker, transport, DTO serialization и endpoint routes проверялись детерминированно.
 
-## License
+## Лицензия
 
-This package is open source software licensed under the [MIT license](LICENSE).
+Пакет распространяется под лицензией [MIT](LICENSE).
