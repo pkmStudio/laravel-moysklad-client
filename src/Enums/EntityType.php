@@ -21,6 +21,7 @@ enum EntityType: string
     case Store = 'store';
     case Currency = 'currency';
     case Uom = 'uom';
+    case Service = 'service';
     case Country = 'country';
     case Region = 'region';
 

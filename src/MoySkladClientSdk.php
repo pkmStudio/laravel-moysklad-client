@@ -12,6 +12,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
@@ -108,6 +109,14 @@ class MoySkladClientSdk
     public function regionsApi(): RegionsApi
     {
         return new RegionsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с услугами.
+     */
+    public function servicesApi(): ServicesApi
+    {
+        return new ServicesApi($this->client);
     }
 
     /**
