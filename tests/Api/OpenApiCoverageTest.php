@@ -18,6 +18,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
@@ -41,6 +42,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/uoms' => UomsApi::class,
         'dictionaries/countries' => CountriesApi::class,
         'dictionaries/regions' => RegionsApi::class,
+        'dictionaries/retailstores' => RetailStoresApi::class,
         'dictionaries/groups' => GroupsApi::class,
         'dictionaries/pricetypes' => PriceTypesApi::class,
         'dictionaries/companysettings' => CompanySettingsApi::class,

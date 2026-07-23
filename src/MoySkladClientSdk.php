@@ -20,6 +20,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
@@ -151,6 +152,14 @@ class MoySkladClientSdk
     public function regionsApi(): RegionsApi
     {
         return new RegionsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с точками продаж.
+     */
+    public function retailStoresApi(): RetailStoresApi
+    {
+        return new RetailStoresApi($this->client);
     }
 
     /**

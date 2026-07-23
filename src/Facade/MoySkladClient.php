@@ -21,6 +21,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
@@ -52,6 +53,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()
  * @method static RegionsApi regionsApi()
+ * @method static RetailStoresApi retailStoresApi()
  * @method static GroupsApi groupsApi()
  * @method static PriceTypesApi priceTypesApi()
  * @method static CompanySettingsApi companySettingsApi()
