@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
@@ -21,6 +22,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
 function implementedOpenApiGroups(): array
 {
     return [
+        'dictionaries/assortments' => AssortmentsApi::class,
         'dictionaries/products' => ProductsApi::class,
         'dictionaries/productFolders' => ProductFoldersApi::class,
         'dictionaries/bundles' => BundlesApi::class,

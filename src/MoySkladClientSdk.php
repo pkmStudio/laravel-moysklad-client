@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient;
 
+use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
@@ -62,6 +63,14 @@ class MoySkladClientSdk
     public function productsApi(): ProductsApi
     {
         return new ProductsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с ассортиментом.
+     */
+    public function assortmentsApi(): AssortmentsApi
+    {
+        return new AssortmentsApi($this->client);
     }
 
     /**

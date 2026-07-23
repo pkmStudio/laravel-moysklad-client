@@ -161,6 +161,7 @@ final readonly class NomenclatureSyncService
 
 | Accessor | Entity | Покрытие |
 |---|---|---|
+| `assortmentsApi()` | `assortment` | агрегированный ассортимент, настройки, batch delete |
 | `productsApi()` | `product` | товары, metadata, изображения, файлы, остатки по складам |
 | `productFoldersApi()` | `productfolder` | группы товаров, batch create/update, batch delete |
 | `bundlesApi()` | `bundle` | комплекты, batch операции, компоненты комплекта |

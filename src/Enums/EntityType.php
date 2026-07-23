@@ -11,6 +11,7 @@ namespace PkmStudio\MoySkladClient\Enums;
  */
 enum EntityType: string
 {
+    case Assortment = 'assortment';
     case Product = 'product';
     case Bundle = 'bundle';
     case ProductFolder = 'productfolder';
