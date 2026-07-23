@@ -17,6 +17,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ExpenseItems\ExpenseItemsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Labels\LabelsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
@@ -183,6 +184,14 @@ class MoySkladClientSdk
     public function salePlatformsApi(): SalePlatformsApi
     {
         return new SalePlatformsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для печати этикеток и ценников.
+     */
+    public function labelsApi(): LabelsApi
+    {
+        return new LabelsApi($this->client);
     }
 
     /**

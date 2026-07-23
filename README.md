@@ -174,6 +174,7 @@ final readonly class NomenclatureSyncService
 | `salesChannelsApi()` | `saleschannel` | каналы продаж, CRUD, batch create/delete |
 | `expenseItemsApi()` | `expenseitem` | статьи расходов, CRUD, batch create/delete |
 | `salePlatformsApi()` | `saleplatform` | площадки для продаж, read-only routes |
+| `labelsApi()` | `product`, `service`, `bundle`, `variant` | печать этикеток и ценников |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |

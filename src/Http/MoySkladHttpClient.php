@@ -198,7 +198,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
 
             $this->proactiveRateLimit($response);
 
-            if ($response->successful()) {
+            if ($response->successful() || $this->isAllowedRedirectResponse($response, $request)) {
                 $this->circuit->recordSuccess();
 
                 return $this->toMoySkladResponse($response, $request->responseMode);
@@ -274,7 +274,9 @@ class MoySkladHttpClient implements MoySkladClientInterface
             ], $request->headers))
             ->withOptions([
                 'connect_timeout' => config('moysklad-client.connect_timeout', 3),
-                'allow_redirects' => (bool) config('moysklad-client.allow_redirects', true),
+                'allow_redirects' => $request->responseMode === MoySkladResponseMode::Redirect
+                    ? false
+                    : (bool) config('moysklad-client.allow_redirects', true),
             ])
             ->timeout((int) config('moysklad-client.timeout', 10));
 
@@ -309,6 +311,13 @@ class MoySkladHttpClient implements MoySkladClientInterface
             body: $response->body(),
             mode: $mode,
         );
+    }
+
+    private function isAllowedRedirectResponse(Response $response, MoySkladRequest $request): bool
+    {
+        return $request->responseMode === MoySkladResponseMode::Redirect
+            && $response->status() >= 300
+            && $response->status() < 400;
     }
 
     /**

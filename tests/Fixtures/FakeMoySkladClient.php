@@ -18,8 +18,14 @@ final class FakeMoySkladClient implements MoySkladClientInterface
     /** @var array<int, array{method: string, uri: string, payload: array<string, mixed>}> */
     public array $calls = [];
 
+    /** @var array<int, \PkmStudio\MoySkladClient\Enums\MoySkladResponseMode> */
+    public array $responseModes = [];
+
     /** @var array<string, array<string, mixed>> */
     private array $responses = [];
+
+    /** @var array<string, array{status: int, headers: array<string, array<int, string>>, json: array<string, mixed>, body: string}> */
+    private array $normalizedResponses = [];
 
     /**
      * Задаёт ответ, который вернётся на следующий вызов данного метода+URI.
@@ -31,12 +37,42 @@ final class FakeMoySkladClient implements MoySkladClientInterface
         $this->responses[$method.' '.$uri] = $response;
     }
 
+    /**
+     * Задаёт нормализованный ответ транспорта со статусом, заголовками и телом.
+     *
+     * @param array<string, array<int, string>> $headers
+     * @param array<string, mixed> $json
+     */
+    public function willRespondWith(
+        string $method,
+        string $uri,
+        int $status = 200,
+        array $headers = [],
+        array $json = [],
+        string $body = '',
+    ): void {
+        $this->normalizedResponses[$method.' '.$uri] = compact('status', 'headers', 'json', 'body');
+    }
+
     public function send(MoySkladRequest $request): MoySkladResponse
     {
         $jsonPayload = $request->jsonPayload();
         $payload = $jsonPayload !== [] ? $jsonPayload : $request->query;
 
         $this->calls[] = ['method' => $request->method, 'uri' => $request->uri, 'payload' => $payload];
+        $this->responseModes[] = $request->responseMode;
+
+        if (isset($this->normalizedResponses[$request->method.' '.$request->uri])) {
+            $response = $this->normalizedResponses[$request->method.' '.$request->uri];
+
+            return new MoySkladResponse(
+                status: $response['status'],
+                headers: $response['headers'],
+                json: $response['json'],
+                body: $response['body'],
+                mode: $request->responseMode,
+            );
+        }
 
         return new MoySkladResponse(
             status: 200,

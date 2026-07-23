@@ -67,6 +67,20 @@ it('keeps raw body for binary response mode', function () {
     expect($response->mode)->toBe(MoySkladResponseMode::Binary);
 });
 
+it('returns redirect response details without following location for redirect mode', function () {
+    fakeRedisThrottle();
+    Http::fake(['*' => Http::response('', 303, ['Location' => 'https://example.test/labels.pdf'])]);
+
+    $response = $this->client->send(MoySkladRequest::post(
+        'entity/product/p-1/export',
+        responseMode: MoySkladResponseMode::Redirect,
+    ));
+
+    expect($response->status)->toBe(303);
+    expect($response->headers['Location'][0] ?? null)->toBe('https://example.test/labels.pdf');
+    expect($response->mode)->toBe(MoySkladResponseMode::Redirect);
+});
+
 it('serves cached successful json get responses when optional cache is enabled', function () {
     config(['moysklad-client.cache.enabled' => true]);
     fakeRedisThrottle();
