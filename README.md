@@ -167,6 +167,7 @@ final readonly class NomenclatureSyncService
 | `bundlesApi()` | `bundle` | комплекты, batch операции, компоненты комплекта |
 | `bonusProgramsApi()` | `bonusprogram` | бонусные программы, CRUD, batch delete |
 | `bonusTransactionsApi()` | `bonustransaction` | бонусные операции, CRUD, batch create/update/delete |
+| `discountsApi()` | `discount` | список скидок, округление, персональные/накопительные скидки, специальные цены |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
 | `countriesApi()` | `country` | страны, CRUD, batch операции |
