@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\BonusProgramsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Cashiers\CashiersApi;
@@ -31,6 +32,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/products' => ProductsApi::class,
         'dictionaries/productFolders' => ProductFoldersApi::class,
         'dictionaries/bundles' => BundlesApi::class,
+        'dictionaries/bonusprograms' => BonusProgramsApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,
         'dictionaries/countries' => CountriesApi::class,

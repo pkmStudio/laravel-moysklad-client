@@ -165,6 +165,7 @@ final readonly class NomenclatureSyncService
 | `productsApi()` | `product` | товары, metadata, изображения, файлы, остатки по складам |
 | `productFoldersApi()` | `productfolder` | группы товаров, batch create/update, batch delete |
 | `bundlesApi()` | `bundle` | комплекты, batch операции, компоненты комплекта |
+| `bonusProgramsApi()` | `bonusprogram` | бонусные программы, CRUD, batch delete |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
 | `countriesApi()` | `country` | страны, CRUD, batch операции |

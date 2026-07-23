@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient\Facade;
 
 use Illuminate\Support\Facades\Facade;
 use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
+use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\BonusProgramsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
@@ -42,6 +43,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static AssortmentsApi assortmentsApi()
  * @method static ProductFoldersApi productFoldersApi()
  * @method static BundlesApi bundlesApi()
+ * @method static BonusProgramsApi bonusProgramsApi()
  * @method static CurrenciesApi currenciesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()

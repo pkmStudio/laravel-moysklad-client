@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient;
 
 use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
+use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\BonusProgramsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
@@ -92,6 +93,14 @@ class MoySkladClientSdk
     public function bundlesApi(): BundlesApi
     {
         return new BundlesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с бонусными программами.
+     */
+    public function bonusProgramsApi(): BonusProgramsApi
+    {
+        return new BonusProgramsApi($this->client);
     }
 
     /**
