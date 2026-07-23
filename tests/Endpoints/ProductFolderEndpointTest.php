@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
-use PkmStudio\MoySkladClient\Endpoints\ProductFolderEndpoint;
+use PkmStudio\MoySkladClient\Legacy\Endpoints\ProductFolderEndpoint;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 
 beforeEach(function () {

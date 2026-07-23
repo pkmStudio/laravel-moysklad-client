@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Tests\Fixtures;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
-use PkmStudio\MoySkladClient\Common\DTOs\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 use PkmStudio\MoySkladClient\Http\MoySkladResponse;
 

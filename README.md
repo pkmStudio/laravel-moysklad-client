@@ -118,7 +118,7 @@ return [
 Через facade:
 
 ```php
-use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\ProductDto;
 use PkmStudio\MoySkladClient\Facade\MoySkladClient;
 
 $product = MoySkladClient::productsApi()->createProduct(new ProductDto(
@@ -131,8 +131,8 @@ $product = MoySkladClient::productsApi()->createProduct(new ProductDto(
 Через dependency injection:
 
 ```php
-use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductDto;
-use PkmStudio\MoySkladClient\Dictionaries\Products\Filters\ProductFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 
 final readonly class NomenclatureSyncService
@@ -157,7 +157,7 @@ final readonly class NomenclatureSyncService
 
 ## DTO-first API
 
-Новый слой разложен по разделам OpenAPI: `PkmStudio\MoySkladClient\Dictionaries\*` и позже `PkmStudio\MoySkladClient\Documents\*`. Внутри каждой группы API-класс лежит в корне группы, DTO в `DTOs`, фильтры в `Filters`. Имена методов ориентированы на `operationId` из OpenAPI и официальную SDK там, где она покрывает группу, но вместо `Model/*` используются DTO пакета.
+Новый слой разложен по разделам OpenAPI внутри `PkmStudio\MoySkladClient\Api\*`: `Api\Dictionaries\*` и позже `Api\Documents\*`. Внутри каждой группы API-класс лежит в корне группы, DTO в `DTOs`, фильтры в `Filters`. Имена методов ориентированы на `operationId` из OpenAPI и официальную SDK там, где она покрывает группу, но вместо `Model/*` используются DTO пакета.
 
 | Accessor | Entity | Покрытие |
 |---|---|---|
@@ -181,10 +181,10 @@ final readonly class NomenclatureSyncService
 | `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
 | `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
 
-Фильтры лежат внутри своей группы, например `PkmStudio\MoySkladClient\Dictionaries\Products\Filters\ProductFilter`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
+Фильтры лежат внутри своей группы, например `PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
 
 ```php
-use PkmStudio\MoySkladClient\Dictionaries\Counterparties\Filters\CounterpartyFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\Filters\CounterpartyFilter;
 
 $counterparties = MoySkladClient::counterpartiesApi()->getCounterparties(
     filter: CounterpartyFilter::make()

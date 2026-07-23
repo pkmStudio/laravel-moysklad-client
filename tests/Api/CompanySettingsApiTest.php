@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\Contracts\CompanySettingsApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\DTOs\CompanySettingsDto;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\DTOs\CompanySettingsMetadataDto;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\DTOs\CustomEntityMetadataDto;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\DTOs\SubscriptionDto;
-use PkmStudio\MoySkladClient\Dictionaries\Currencies\DTOs\CurrencyDto;
-use PkmStudio\MoySkladClient\Dictionaries\PriceTypes\DTOs\PriceTypeDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\Contracts\CompanySettingsApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\DTOs\CompanySettingsDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\DTOs\CompanySettingsMetadataDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\DTOs\CustomEntityMetadataDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\DTOs\SubscriptionDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\DTOs\CurrencyDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\DTOs\PriceTypeDto;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

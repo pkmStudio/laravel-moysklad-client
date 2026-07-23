@@ -25,25 +25,34 @@
 
 ## Текущий статус проекта
 
-Новый DTO-first слой разложен по разделам OpenAPI:
+Новый DTO-first слой изолирован в `src/Api` и разложен по разделам OpenAPI:
 
-- `src/Common/DTOs` - общие DTO и collections;
-- `src/Dictionaries/{Group}` - API-класс справочника в корне группы;
-- `src/Dictionaries/{Group}/DTOs` - DTO справочника;
-- `src/Dictionaries/{Group}/Filters` - filter builders справочника;
-- `src/Documents/{Group}` - будущий API-класс документа в корне группы;
-- `src/Documents/{Group}/DTOs` - будущие DTO документа;
-- `src/Documents/{Group}/Filters` - будущие filter builders документа.
+- `src/Api/Common/DTOs` - общие DTO и collections API-слоя;
+- `src/Api/Dictionaries/{Group}` - API-класс справочника в корне группы;
+- `src/Api/Dictionaries/{Group}/DTOs` - DTO справочника;
+- `src/Api/Dictionaries/{Group}/Filters` - filter builders справочника;
+- `src/Api/Documents/{Group}` - будущий API-класс документа в корне группы;
+- `src/Api/Documents/{Group}/DTOs` - будущие DTO документа;
+- `src/Api/Documents/{Group}/Filters` - будущие filter builders документа.
+
+Корень `src` оставлен для инфраструктуры Laravel-пакета:
+
+- `src/Contracts` - публичные extension contracts;
+- `src/Http` - transport, request/response, serializer;
+- `src/Events`, `src/Jobs`, `src/Exceptions`, `src/Notifications` - инфраструктура интеграции;
+- `src/OpenApi` - route registry и tooling;
+- `src/Facade` - Laravel facade;
+- `src/Legacy/Endpoints` - старый array-based слой для обратной совместимости.
 
 Текущие числа:
 
-- `src/Dictionaries`: 19 API-классов.
+- `src/Api/Dictionaries`: 19 API-классов.
 - Публичных методов нового API-слоя: 185.
 - Совпадений с `operationId` OpenAPI: 180.
 - Ручных DTO: 73.
 - Filter builders: 17.
 
-Legacy слой `src/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
+Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
 ## Уже реализовано
 
@@ -515,7 +524,7 @@ README уже переведен на русский и обновлен под 
 
 SDK можно считать полным, когда:
 
-1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Dictionaries` или `src/Documents`.
+1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Api/Dictionaries` или `src/Api/Documents`.
 2. Для каждой группы есть accessor в `MoySkladClientSdk` и facade PHPDoc.
 3. Для request/response body есть явные DTO или обоснованный shared/raw DTO.
 4. Для каждой группы с фильтрами есть filter builder.

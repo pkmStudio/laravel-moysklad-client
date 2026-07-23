@@ -13,7 +13,7 @@ use PkmStudio\MoySkladClient\Contracts\MoySkladCacheRepositoryInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladCircuitBreakerInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladPayloadSerializerInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladRateLimiterInterface;
-use PkmStudio\MoySkladClient\Common\DTOs\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestSucceeded;

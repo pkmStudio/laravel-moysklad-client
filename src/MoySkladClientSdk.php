@@ -4,31 +4,31 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient;
 
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
-use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\BonusProgramsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
-use PkmStudio\MoySkladClient\Dictionaries\Cashiers\CashiersApi;
-use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
-use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
-use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
-use PkmStudio\MoySkladClient\Dictionaries\Groups\GroupsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
-use PkmStudio\MoySkladClient\Dictionaries\PriceTypes\PriceTypesApi;
-use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
-use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
-use PkmStudio\MoySkladClient\Dictionaries\Things\ThingsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\AssortmentsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\BonusProgramsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\CashiersApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
-use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
-use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
-use PkmStudio\MoySkladClient\Endpoints\CustomerOrderEndpoint;
-use PkmStudio\MoySkladClient\Endpoints\ProductEndpoint;
-use PkmStudio\MoySkladClient\Endpoints\ProductFolderEndpoint;
+use PkmStudio\MoySkladClient\Legacy\Endpoints\BundleEndpoint;
+use PkmStudio\MoySkladClient\Legacy\Endpoints\CounterpartyEndpoint;
+use PkmStudio\MoySkladClient\Legacy\Endpoints\CustomerOrderEndpoint;
+use PkmStudio\MoySkladClient\Legacy\Endpoints\ProductEndpoint;
+use PkmStudio\MoySkladClient\Legacy\Endpoints\ProductFolderEndpoint;
 
 /**
  * Главный вход в пакет `pkmstudio/moysklad-client`.

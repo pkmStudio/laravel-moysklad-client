@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Uoms\DTOs\UomDto;
-use PkmStudio\MoySkladClient\Dictionaries\Uoms\DTOs\UomListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Uoms\Filters\UomFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\DTOs\UomDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\DTOs\UomListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\Filters\UomFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

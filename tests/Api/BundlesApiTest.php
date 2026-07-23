@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\DTOs\BundleComponentDto;
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\DTOs\BundleComponentListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\DTOs\BundleDto;
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\DTOs\BundleListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Bundles\Filters\BundleFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\DTOs\BundleComponentDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\DTOs\BundleComponentListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\DTOs\BundleDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\DTOs\BundleListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\Filters\BundleFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\FileDto;
-use PkmStudio\MoySkladClient\Common\DTOs\FileListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Services\DTOs\ServiceDto;
-use PkmStudio\MoySkladClient\Dictionaries\Services\DTOs\ServiceListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Services\Filters\ServiceFilter;
-use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Services\DTOs\ServiceDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Services\DTOs\ServiceListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Services\Filters\ServiceFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

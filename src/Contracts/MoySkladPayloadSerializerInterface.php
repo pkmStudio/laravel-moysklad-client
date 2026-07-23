@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Contracts;
 
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 
 /**
  * Контракт сериализации DTO payload'ов в JSON-ready массивы.

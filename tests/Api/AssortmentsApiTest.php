@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\Contracts\AssortmentsApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\DTOs\AssortmentBarcodeRulesDto;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\DTOs\AssortmentDto;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\DTOs\AssortmentListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\DTOs\AssortmentSettingsDto;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\DTOs\AssortmentUniqueCodeRulesDto;
-use PkmStudio\MoySkladClient\Dictionaries\Assortments\Filters\AssortmentFilter;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\AssortmentsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\Contracts\AssortmentsApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\DTOs\AssortmentBarcodeRulesDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\DTOs\AssortmentDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\DTOs\AssortmentListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\DTOs\AssortmentSettingsDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\DTOs\AssortmentUniqueCodeRulesDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\Filters\AssortmentFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

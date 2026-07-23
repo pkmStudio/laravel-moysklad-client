@@ -6,7 +6,7 @@ namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Support\Facades\Log;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
-use PkmStudio\MoySkladClient\Common\DTOs\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 
 /**

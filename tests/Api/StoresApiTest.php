@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
-use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoDto;
-use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreMetadataDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreSlotDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreSlotListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreZoneDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreZoneListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Stores\Filters\StoreFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreMetadataDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreSlotDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreSlotListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreZoneDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreZoneListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\Filters\StoreFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

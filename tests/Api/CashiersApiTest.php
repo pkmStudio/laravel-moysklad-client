@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Dictionaries\Cashiers\CashiersApi;
-use PkmStudio\MoySkladClient\Dictionaries\Cashiers\Contracts\CashiersApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\Cashiers\DTOs\CashierDto;
-use PkmStudio\MoySkladClient\Dictionaries\Cashiers\DTOs\CashierListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Cashiers\Filters\CashierFilter;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\CashiersApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\Contracts\CashiersApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\DTOs\CashierDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\DTOs\CashierListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\Filters\CashierFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

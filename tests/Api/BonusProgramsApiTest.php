@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\BonusProgramsApi;
-use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\Contracts\BonusProgramsApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\DTOs\BonusProgramDto;
-use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\DTOs\BonusProgramListDto;
-use PkmStudio\MoySkladClient\Dictionaries\BonusPrograms\Filters\BonusProgramFilter;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\BonusProgramsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\Contracts\BonusProgramsApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\DTOs\BonusProgramDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\DTOs\BonusProgramListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\Filters\BonusProgramFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

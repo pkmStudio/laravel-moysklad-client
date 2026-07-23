@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Dictionaries\Groups\Contracts\GroupsApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\Groups\DTOs\GroupDto;
-use PkmStudio\MoySkladClient\Dictionaries\Groups\DTOs\GroupListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Groups\Filters\GroupFilter;
-use PkmStudio\MoySkladClient\Dictionaries\Groups\GroupsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\Contracts\GroupsApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\DTOs\GroupDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\DTOs\GroupListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\Filters\GroupFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

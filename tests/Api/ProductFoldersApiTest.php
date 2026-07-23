@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\DTOs\ProductFolderDto;
-use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\DTOs\ProductFolderListDto;
-use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\Filters\ProductFolderFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\DTOs\ProductFolderDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\DTOs\ProductFolderListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\Filters\ProductFolderFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
-use PkmStudio\MoySkladClient\Common\DTOs\FileDto;
-use PkmStudio\MoySkladClient\Common\DTOs\FileListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Common\DTOs\ImageDto;
-use PkmStudio\MoySkladClient\Common\DTOs\ImageListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetadataDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductDto;
-use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\StoreBalanceDto;
-use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\StoreBalanceListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Products\Filters\ProductFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\ImageDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\ImageListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\ProductListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\StoreBalanceDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\StoreBalanceListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 
 beforeEach(function () {

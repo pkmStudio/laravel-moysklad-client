@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Dictionaries\Things\Contracts\ThingsApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\Things\DTOs\ThingDto;
-use PkmStudio\MoySkladClient\Dictionaries\Things\DTOs\ThingListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Things\Filters\ThingFilter;
-use PkmStudio\MoySkladClient\Dictionaries\Things\ThingsApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Things\Contracts\ThingsApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Things\DTOs\ThingDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Things\DTOs\ThingListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Things\Filters\ThingFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

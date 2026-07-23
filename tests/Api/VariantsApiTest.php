@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\Common\DTOs\ImageDto;
-use PkmStudio\MoySkladClient\Common\DTOs\ImageListDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\Contracts\VariantsApiInterface;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\DTOs\VariantCharacteristicDto;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\DTOs\VariantCharacteristicListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\DTOs\VariantDto;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\DTOs\VariantListDto;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\DTOs\VariantMetadataDto;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\Filters\VariantFilter;
-use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\ImageDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\ImageListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\Contracts\VariantsApiInterface;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\DTOs\VariantCharacteristicDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\DTOs\VariantCharacteristicListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\DTOs\VariantDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\DTOs\VariantListDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\DTOs\VariantMetadataDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\Filters\VariantFilter;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 
