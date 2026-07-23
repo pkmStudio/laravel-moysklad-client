@@ -18,6 +18,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
@@ -162,6 +163,14 @@ class MoySkladClientSdk
     public function variantsApi(): VariantsApi
     {
         return new VariantsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с серийными номерами.
+     */
+    public function thingsApi(): ThingsApi
+    {
+        return new ThingsApi($this->client);
     }
 
     /**

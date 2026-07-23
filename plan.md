@@ -37,11 +37,11 @@
 
 Текущие числа:
 
-- `src/Dictionaries`: 16 API-классов.
-- Публичных методов нового API-слоя: 175.
-- Совпадений с `operationId` OpenAPI: 170.
-- Ручных DTO: 67.
-- Filter builders: 14.
+- `src/Dictionaries`: 17 API-классов.
+- Публичных методов нового API-слоя: 177.
+- Совпадений с `operationId` OpenAPI: 172.
+- Ручных DTO: 69.
+- Filter builders: 15.
 
 Legacy слой `src/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -60,6 +60,7 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 - `dictionaries/groups`
 - `dictionaries/pricetypes`
 - `dictionaries/companysettings`
+- `dictionaries/things`
 - `dictionaries/counterparties`
 - `dictionaries/organizations`
 - `dictionaries/services`
@@ -82,14 +83,15 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 - `companySettingsApi()`
 - `servicesApi()`
 - `variantsApi()`
+- `thingsApi()`
 - `storesApi()`
 - `counterpartiesApi()`
 - `organizationsApi()`
 
 Текущая проверка после последнего кода:
 
-- `./vendor/bin/pest tests/Api` -> 100 тестов, 386 assertions.
-- `./vendor/bin/pest` -> 163 теста, 3936 assertions.
+- `./vendor/bin/pest tests/Api` -> 104 теста, 401 assertions.
+- `./vendor/bin/pest` -> 167 тестов, 3951 assertions.
 
 ## Матрица покрытия OpenAPI
 
@@ -133,7 +135,7 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 | `dictionaries/stores` | 23 | 23 | закрыто |
 | `dictionaries/tasks` | 19 | 0 | не начато |
 | `dictionaries/taxrates` | 7 | 0 | не начато |
-| `dictionaries/things` | 2 | 0 | не начато |
+| `dictionaries/things` | 2 | 2 | закрыто |
 | `dictionaries/uoms` | 7 | 7 | закрыто |
 | `dictionaries/usersettings` | 2 | 0 | не начато |
 | `dictionaries/variants` | 11 | 11 | закрыто |
@@ -366,22 +368,21 @@ DTO должны быть настоящими, а не пустыми загл�
 
 Приоритет: закрыть справочники без сложных позиций документов.
 
-1. `dictionaries/things` - 2 операции.
-2. `dictionaries/cashiers` - 2 операции.
-3. `dictionaries/bonusprograms` - 6 операций.
-4. `dictionaries/bonustransactions` - 6 операций.
-5. `dictionaries/discounts` - 14 операций.
-6. `dictionaries/retailstores` - 9 операций.
-7. `dictionaries/customentities` - 9 операций.
-8. `dictionaries/webhooks` - 7 операций.
-9. `dictionaries/webhookstocks` - 7 операций.
-10. `dictionaries/taxrates` - 7 операций.
-11. `dictionaries/saleschannels` - 7 операций.
-12. `dictionaries/expenseitems` - 7 операций.
-13. `dictionaries/saleplatforms` - 2 операции.
-14. `dictionaries/labels` - 1 операция.
-15. `dictionaries/notifications` - 2 операции.
-16. `dictionaries/usersettings` - 2 операции.
+1. `dictionaries/cashiers` - 2 операции.
+2. `dictionaries/bonusprograms` - 6 операций.
+3. `dictionaries/bonustransactions` - 6 операций.
+4. `dictionaries/discounts` - 14 операций.
+5. `dictionaries/retailstores` - 9 операций.
+6. `dictionaries/customentities` - 9 операций.
+7. `dictionaries/webhooks` - 7 операций.
+8. `dictionaries/webhookstocks` - 7 операций.
+9. `dictionaries/taxrates` - 7 операций.
+10. `dictionaries/saleschannels` - 7 операций.
+11. `dictionaries/expenseitems` - 7 операций.
+12. `dictionaries/saleplatforms` - 2 операции.
+13. `dictionaries/labels` - 1 операция.
+14. `dictionaries/notifications` - 2 операции.
+15. `dictionaries/usersettings` - 2 операции.
 
 Критерий готовности каждой группы:
 

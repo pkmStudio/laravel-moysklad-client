@@ -16,6 +16,7 @@ enum EntityType: string
     case Bundle = 'bundle';
     case ProductFolder = 'productfolder';
     case Variant = 'variant';
+    case Thing = 'thing';
     case CustomerOrder = 'customerorder';
     case Group = 'group';
     case Counterparty = 'counterparty';

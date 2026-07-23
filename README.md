@@ -174,6 +174,7 @@ final readonly class NomenclatureSyncService
 | `companySettingsApi()` | `companysettings` | настройки компании, metadata, подписка |
 | `servicesApi()` | `service` | услуги, batch операции, файлы |
 | `variantsApi()` | `variant` | модификации товаров, metadata характеристик, batch операции |
+| `thingsApi()` | `thing` | серийные номера, read-only routes |
 | `storesApi()` | `store` | склады, metadata attributes, зоны, ячейки |
 | `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
 | `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
