@@ -27,6 +27,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\WebhookStocks\WebhookStocksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\BundleEndpoint;
@@ -138,6 +139,14 @@ class MoySkladClientSdk
     public function webhooksApi(): WebhooksApi
     {
         return new WebhooksApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с вебхуками на изменение остатков.
+     */
+    public function webhookStocksApi(): WebhookStocksApi
+    {
+        return new WebhookStocksApi($this->client);
     }
 
     /**
