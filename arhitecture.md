@@ -66,7 +66,7 @@ MoySkladClient::productsApi()->createProduct([
 
 ## Имена методов
 
-Имена методов в group API-классах должны повторять `operationId` OpenAPI и официальный SDK из `/home/user/projects/php-remap-1.2-sdk`, если эта группа там есть.
+Имена методов в group API-классах должны повторять `operationId` OpenAPI и официальный PHP SDK, если эта группа там есть.
 
 Пример для товаров:
 
@@ -166,7 +166,7 @@ interface MoySkladDtoInterface
 
 ## OpenAPI SDK как источник истины
 
-Локальная OpenAPI specification используется как source of truth. Локальный `/home/user/projects/php-remap-1.2-sdk` используется как справочник по naming/style там, где он покрывает группу.
+OpenAPI specification Remap 1.2 используется как source of truth. Официальный PHP SDK используется как справочник по naming/style там, где он покрывает группу.
 
 Они нужны для:
 
@@ -181,7 +181,7 @@ interface MoySkladDtoInterface
 Committed manifest маршрутов лежит в `resources/remap-1.2/routes.php` и строится командой:
 
 ```bash
-php bin/build-remap-route-manifest.php /home/user/projects/api-remap-1.2-openapi-specification
+php bin/build-remap-route-manifest.php <path-to-api-remap-1.2-openapi-specification>
 ```
 
 Manifest индексирован по `operationId` и хранит method, path, group, path/query params, request/response schema и response mode. Доступ из кода идет через `MoySkladRouteRegistryInterface`; это точка для debug tooling, coverage tests и будущих generic helpers.

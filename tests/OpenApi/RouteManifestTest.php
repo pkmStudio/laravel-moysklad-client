@@ -24,7 +24,11 @@ it('contains route metadata for known operations', function () {
 });
 
 it('matches the local OpenAPI specification when it is available', function () {
-    $specPath = getenv('REMAP_OPENAPI_SPEC_PATH') ?: '/home/user/projects/api-remap-1.2-openapi-specification';
+    $specPath = getenv('REMAP_OPENAPI_SPEC_PATH');
+
+    if ($specPath === false || $specPath === '') {
+        test()->markTestSkipped('Укажите REMAP_OPENAPI_SPEC_PATH для сверки с локальной OpenAPI-спецификацией Remap 1.2.');
+    }
 
     if (! is_file($specPath.'/src/openapi.yaml')) {
         test()->markTestSkipped('Локальная OpenAPI-спецификация Remap 1.2 не найдена.');

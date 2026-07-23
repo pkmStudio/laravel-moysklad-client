@@ -6,13 +6,14 @@
 
 Сделать `pkmstudio/moysklad-client` полным Laravel-friendly SDK для МойСклад Remap 1.2.
 
-Источник истины для полноты: локальная OpenAPI-спецификация:
+Источник истины для полноты: OpenAPI-спецификация Remap 1.2.
 
-- `/home/user/projects/api-remap-1.2-openapi-specification`
+Для локальной сверки и пересборки manifest путь к клону спеки передается явно:
+
+- через аргумент `php bin/build-remap-route-manifest.php <path-to-api-remap-1.2-openapi-specification>`;
+- или через env `REMAP_OPENAPI_SPEC_PATH`.
 
 Официальная PHP SDK используется только как справочник по naming/style там, где она покрывает группу:
-
-- `/home/user/projects/php-remap-1.2-sdk`
 
 Важно: локальная PHP SDK не равна полной OpenAPI-спецификации.
 
@@ -264,7 +265,7 @@ Committed manifest построен из OpenAPI и лежит в `resources/rem
 Пересборка:
 
 ```bash
-php bin/build-remap-route-manifest.php /home/user/projects/api-remap-1.2-openapi-specification
+php bin/build-remap-route-manifest.php <path-to-api-remap-1.2-openapi-specification>
 ```
 
 Manifest хранит:
@@ -529,7 +530,7 @@ SDK можно считать полным, когда:
 
 ## Источники
 
-- OpenAPI specification: `/home/user/projects/api-remap-1.2-openapi-specification`
-- Документация Remap 1.2: `/home/user/projects/api-remap-1.2-doc`
-- PHP SDK reference: `/home/user/projects/php-remap-1.2-sdk`
+- OpenAPI specification Remap 1.2.
+- Документация Remap 1.2.
+- Официальный PHP SDK reference.
 - Официальная документация: https://dev.moysklad.ru/doc/api/remap/1.2/

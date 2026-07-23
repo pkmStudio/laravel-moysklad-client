@@ -43,7 +43,12 @@ function implementedOpenApiGroups(): array
 }
 
 it('covers every OpenAPI operationId for implemented groups', function () {
-    $specPath = getenv('REMAP_OPENAPI_SPEC_PATH') ?: '/home/user/projects/api-remap-1.2-openapi-specification';
+    $specPath = getenv('REMAP_OPENAPI_SPEC_PATH');
+
+    if ($specPath === false || $specPath === '') {
+        test()->markTestSkipped('Укажите REMAP_OPENAPI_SPEC_PATH для сверки покрытия с локальной OpenAPI-спецификацией Remap 1.2.');
+    }
+
     $pathsPath = $specPath.'/src/paths';
 
     if (! is_dir($pathsPath)) {

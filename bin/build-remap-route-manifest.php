@@ -7,7 +7,14 @@ declare(strict_types=1);
  */
 
 $root = dirname(__DIR__);
-$specPath = $argv[1] ?? getenv('REMAP_OPENAPI_SPEC_PATH') ?: '/home/user/projects/api-remap-1.2-openapi-specification';
+$specPath = $argv[1] ?? getenv('REMAP_OPENAPI_SPEC_PATH') ?: null;
+
+if ($specPath === null || $specPath === false || $specPath === '') {
+    fwrite(STDERR, "Usage: php bin/build-remap-route-manifest.php <path-to-api-remap-1.2-openapi-specification>\n");
+    fwrite(STDERR, "Or set REMAP_OPENAPI_SPEC_PATH before running the command.\n");
+    exit(1);
+}
+
 $openApiFile = rtrim((string) $specPath, '/').'/src/openapi.yaml';
 $pathsRoot = rtrim((string) $specPath, '/').'/src/paths';
 $targetFile = $root.'/resources/remap-1.2/routes.php';
