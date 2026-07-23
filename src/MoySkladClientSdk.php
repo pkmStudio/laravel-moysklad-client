@@ -9,6 +9,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
@@ -119,6 +120,14 @@ class MoySkladClientSdk
     public function regionsApi(): RegionsApi
     {
         return new RegionsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с отделами.
+     */
+    public function groupsApi(): GroupsApi
+    {
+        return new GroupsApi($this->client);
     }
 
     /**

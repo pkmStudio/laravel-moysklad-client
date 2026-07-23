@@ -169,6 +169,7 @@ final readonly class NomenclatureSyncService
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
 | `countriesApi()` | `country` | страны, CRUD, batch операции |
 | `regionsApi()` | `region` | регионы, read-only routes из OpenAPI |
+| `groupsApi()` | `group` | отделы, CRUD |
 | `servicesApi()` | `service` | услуги, batch операции, файлы |
 | `variantsApi()` | `variant` | модификации товаров, metadata характеристик, batch операции |
 | `storesApi()` | `store` | склады, metadata attributes, зоны, ячейки |

@@ -7,6 +7,7 @@ use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
@@ -30,6 +31,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/uoms' => UomsApi::class,
         'dictionaries/countries' => CountriesApi::class,
         'dictionaries/regions' => RegionsApi::class,
+        'dictionaries/groups' => GroupsApi::class,
         'dictionaries/services' => ServicesApi::class,
         'dictionaries/variants' => VariantsApi::class,
         'dictionaries/stores' => StoresApi::class,
