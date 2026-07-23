@@ -32,6 +32,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\UserSettings\UserSettingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\WebhookStocks\WebhookStocksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
@@ -201,6 +202,14 @@ class MoySkladClientSdk
     public function notificationsApi(): NotificationsApi
     {
         return new NotificationsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с настройками пользователя.
+     */
+    public function userSettingsApi(): UserSettingsApi
+    {
+        return new UserSettingsApi($this->client);
     }
 
     /**

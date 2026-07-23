@@ -30,6 +30,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\UserSettings\UserSettingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\WebhookStocks\WebhookStocksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
@@ -55,6 +56,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/saleplatforms' => SalePlatformsApi::class,
         'dictionaries/labels' => LabelsApi::class,
         'dictionaries/notifications' => NotificationsApi::class,
+        'dictionaries/usersettings' => UserSettingsApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,
