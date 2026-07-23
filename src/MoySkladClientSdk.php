@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient;
 
 use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\BonusPrograms\BonusProgramsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\BonusTransactions\BonusTransactionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi;
@@ -101,6 +102,14 @@ class MoySkladClientSdk
     public function bonusProgramsApi(): BonusProgramsApi
     {
         return new BonusProgramsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с бонусными операциями.
+     */
+    public function bonusTransactionsApi(): BonusTransactionsApi
+    {
+        return new BonusTransactionsApi($this->client);
     }
 
     /**

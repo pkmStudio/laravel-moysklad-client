@@ -15,6 +15,7 @@ enum EntityType: string
     case Product = 'product';
     case Bundle = 'bundle';
     case BonusProgram = 'bonusprogram';
+    case BonusTransaction = 'bonustransaction';
     case ProductFolder = 'productfolder';
     case Variant = 'variant';
     case Thing = 'thing';
