@@ -8,6 +8,7 @@ use PkmStudio\MoySkladClient\Api\BundlesApi;
 use PkmStudio\MoySkladClient\Api\CountriesApi;
 use PkmStudio\MoySkladClient\Api\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\ProductsApi;
 use PkmStudio\MoySkladClient\Api\RegionsApi;
@@ -123,6 +124,14 @@ class MoySkladClientSdk
     public function counterpartiesApi(): CounterpartiesApi
     {
         return new CounterpartiesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с юрлицами.
+     */
+    public function organizationsApi(): OrganizationsApi
+    {
+        return new OrganizationsApi($this->client);
     }
 
     /**

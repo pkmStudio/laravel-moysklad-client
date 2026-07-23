@@ -9,6 +9,7 @@ use PkmStudio\MoySkladClient\Api\BundlesApi;
 use PkmStudio\MoySkladClient\Api\CountriesApi;
 use PkmStudio\MoySkladClient\Api\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\ProductsApi;
 use PkmStudio\MoySkladClient\Api\RegionsApi;
@@ -38,6 +39,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static RegionsApi regionsApi()
  * @method static StoresApi storesApi()
  * @method static CounterpartiesApi counterpartiesApi()
+ * @method static OrganizationsApi organizationsApi()
  * @method static ProductEndpoint products()
  * @method static BundleEndpoint bundles()
  * @method static ProductFolderEndpoint productFolders()
