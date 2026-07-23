@@ -8,6 +8,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Consignments\ConsignmentsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
@@ -57,6 +58,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/labels' => LabelsApi::class,
         'dictionaries/notifications' => NotificationsApi::class,
         'dictionaries/usersettings' => UserSettingsApi::class,
+        'dictionaries/consignments' => ConsignmentsApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,

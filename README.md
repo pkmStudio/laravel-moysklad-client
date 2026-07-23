@@ -177,6 +177,7 @@ final readonly class NomenclatureSyncService
 | `labelsApi()` | `product`, `service`, `bundle`, `variant` | печать этикеток и ценников |
 | `notificationsApi()` | `notification/settings` | настройки уведомлений текущего пользователя |
 | `userSettingsApi()` | `context/usersettings` | настройки пользователя |
+| `consignmentsApi()` | `consignment` | партии, metadata attributes, CRUD, batch create/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |

@@ -11,6 +11,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\BonusTransactions\BonusTransaction
 use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\BundlesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Consignments\ConsignmentsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
@@ -69,6 +70,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static LabelsApi labelsApi()
  * @method static NotificationsApi notificationsApi()
  * @method static UserSettingsApi userSettingsApi()
+ * @method static ConsignmentsApi consignmentsApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()
