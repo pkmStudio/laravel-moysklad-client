@@ -25,6 +25,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
@@ -55,6 +56,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static DiscountsApi discountsApi()
  * @method static WebhooksApi webhooksApi()
  * @method static WebhookStocksApi webhookStocksApi()
+ * @method static TaxRatesApi taxRatesApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()

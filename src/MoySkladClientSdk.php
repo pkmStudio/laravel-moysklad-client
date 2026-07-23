@@ -24,6 +24,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
@@ -147,6 +148,14 @@ class MoySkladClientSdk
     public function webhookStocksApi(): WebhookStocksApi
     {
         return new WebhookStocksApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы со ставками НДС.
+     */
+    public function taxRatesApi(): TaxRatesApi
+    {
+        return new TaxRatesApi($this->client);
     }
 
     /**

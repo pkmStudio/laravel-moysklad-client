@@ -170,6 +170,7 @@ final readonly class NomenclatureSyncService
 | `discountsApi()` | `discount` | список скидок, округление, персональные/накопительные скидки, специальные цены |
 | `webhooksApi()` | `webhook` | вебхуки, CRUD, batch create/update/delete |
 | `webhookStocksApi()` | `webhookstock` | вебхуки на изменение остатков, CRUD, batch create/update/delete |
+| `taxRatesApi()` | `taxrate` | ставки НДС, CRUD, batch create/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
