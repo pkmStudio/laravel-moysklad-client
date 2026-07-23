@@ -176,6 +176,7 @@ final readonly class NomenclatureSyncService
 | `variantsApi()` | `variant` | модификации товаров, metadata характеристик, batch операции |
 | `thingsApi()` | `thing` | серийные номера, read-only routes |
 | `storesApi()` | `store` | склады, metadata attributes, зоны, ячейки |
+| `cashiersApi()` | `cashier` | кассиры розничных точек, read-only routes |
 | `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
 | `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
 

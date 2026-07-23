@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient;
 
 use PkmStudio\MoySkladClient\Dictionaries\Assortments\AssortmentsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Cashiers\CashiersApi;
 use PkmStudio\MoySkladClient\Dictionaries\CompanySettings\CompanySettingsApi;
 use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
@@ -179,6 +180,14 @@ class MoySkladClientSdk
     public function storesApi(): StoresApi
     {
         return new StoresApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с кассирами розничных точек.
+     */
+    public function cashiersApi(): CashiersApi
+    {
+        return new CashiersApi($this->client);
     }
 
     /**
