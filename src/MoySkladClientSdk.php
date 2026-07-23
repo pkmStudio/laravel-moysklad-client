@@ -4,7 +4,15 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient;
 
+use PkmStudio\MoySkladClient\Api\BundlesApi;
+use PkmStudio\MoySkladClient\Api\CountriesApi;
+use PkmStudio\MoySkladClient\Api\CounterpartiesApi;
+use PkmStudio\MoySkladClient\Api\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\ProductsApi;
+use PkmStudio\MoySkladClient\Api\RegionsApi;
+use PkmStudio\MoySkladClient\Api\StoresApi;
+use PkmStudio\MoySkladClient\Api\UomsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
@@ -51,6 +59,70 @@ class MoySkladClientSdk
     public function productsApi(): ProductsApi
     {
         return new ProductsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с группами товаров.
+     */
+    public function productFoldersApi(): ProductFoldersApi
+    {
+        return new ProductFoldersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с комплектами.
+     */
+    public function bundlesApi(): BundlesApi
+    {
+        return new BundlesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с валютами.
+     */
+    public function currenciesApi(): CurrenciesApi
+    {
+        return new CurrenciesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с единицами измерения.
+     */
+    public function uomsApi(): UomsApi
+    {
+        return new UomsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы со странами.
+     */
+    public function countriesApi(): CountriesApi
+    {
+        return new CountriesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с регионами.
+     */
+    public function regionsApi(): RegionsApi
+    {
+        return new RegionsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы со складами.
+     */
+    public function storesApi(): StoresApi
+    {
+        return new StoresApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с контрагентами.
+     */
+    public function counterpartiesApi(): CounterpartiesApi
+    {
+        return new CounterpartiesApi($this->client);
     }
 
     /**
