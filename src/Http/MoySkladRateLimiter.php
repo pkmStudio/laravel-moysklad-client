@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Support\Facades\Redis;
+use PkmStudio\MoySkladClient\Contracts\MoySkladRateLimiterInterface;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
 
 /**
@@ -13,7 +14,7 @@ use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
  * Rate limit защищает общий темп запросов, а Redis funnel ограничивает именно количество
  * одновременно выполняющихся HTTP-вызовов.
  */
-class MoySkladRateLimiter
+class MoySkladRateLimiter implements MoySkladRateLimiterInterface
 {
     /**
      * @template T

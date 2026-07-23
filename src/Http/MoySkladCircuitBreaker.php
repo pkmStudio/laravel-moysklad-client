@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use PkmStudio\MoySkladClient\Contracts\MoySkladCircuitBreakerInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladApiDisabledException;
 
@@ -16,7 +17,7 @@ use PkmStudio\MoySkladClient\Exceptions\MoySkladApiDisabledException;
  *  - auth: открывается при 401, блокирует на `circuit.auth_ttl` секунд;
  *  - server: открывается после N ошибок 5xx подряд, блокирует на `circuit.server_ttl` секунд.
  */
-class MoySkladCircuitBreaker
+class MoySkladCircuitBreaker implements MoySkladCircuitBreakerInterface
 {
     private const CACHE_KEY_AUTH_CIRCUIT = 'moysklad-client.circuit.auth';
 

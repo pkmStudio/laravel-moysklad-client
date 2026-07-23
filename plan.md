@@ -183,8 +183,13 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 - `MoySkladClientInterface`
 - `MoySkladDtoInterface`
 - `MoySkladNotifierInterface`
+- `MoySkladRateLimiterInterface`
+- `MoySkladCircuitBreakerInterface`
+- `MoySkladCacheRepositoryInterface`
+- `MoySkladPayloadSerializerInterface`
+- `MoySkladFilterInterface`
 
-Этого мало для полноценного расширяемого SDK. Нужно добавить интерфейсы там, где пользователь пакета реально может подменять поведение.
+Инфраструктурные extension points уже выделены в контракты и привязаны в service provider. Дальше нужно добавлять интерфейсы там, где пользователь пакета реально может подменять поведение API-групп, route manifest и batch/pagination сценариев.
 
 ### Нужно добавить
 
@@ -207,30 +212,17 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
    - Нужен для тестов полноты, debug tooling и будущего generic client.
 
 5. `MoySkladQueryBuilderInterface`
-   - Общий контракт для query/filter builders.
-   - Filter classes могут остаться конкретными, но общий контракт позволит принимать расширения.
+   - Общий контракт для query builders, если появятся не только filter builders.
+   - Для текущих filter builders добавлен `MoySkladFilterInterface`.
 
 6. `MoySkladDtoFactoryInterface`
    - Гидратация DTO по class-string или schema key.
    - Полезно для пользовательских DTO/decorators, если стандартный DTO нужно заменить.
 
-7. `MoySkladPayloadSerializerInterface`
-   - Сериализация DTO/collections/raw payload в массив.
-   - Сейчас эта логика размазана между DTO и transport; интерфейс даст понятную точку расширения.
-
-8. `MoySkladRateLimiterInterface`
-   - Для замены Redis-based rate limiter на другую реализацию в нестандартной инфраструктуре.
-
-9. `MoySkladCircuitBreakerInterface`
-   - Для замены default breaker или подключения внешнего breaker/health system.
-
-10. `MoySkladCacheRepositoryInterface`
-    - Для замены cache storage/strategy без переписывания transport.
-
-11. `MoySkladPaginatorInterface`
+7. `MoySkladPaginatorInterface`
     - Для generic list routes и stream/iterate сценариев.
 
-12. `MoySkladBatchExecutorInterface`
+8. `MoySkladBatchExecutorInterface`
     - Для chunking batch payloads по 1000 элементов, retry частичных ошибок и единых batch сценариев.
 
 ### Где интерфейсы не нужны
@@ -244,15 +236,16 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 
 ### Рекомендуемый порядок внедрения интерфейсов
 
-1. Сначала ввести инфраструктурные интерфейсы:
+1. Инфраструктурные интерфейсы введены:
    - `MoySkladRateLimiterInterface`
    - `MoySkladCircuitBreakerInterface`
    - `MoySkladCacheRepositoryInterface`
    - `MoySkladPayloadSerializerInterface`
-   - `MoySkladRouteRegistryInterface`
-2. Затем добавить `MoySkladApiFactoryInterface`.
-3. Затем добавлять group API interfaces вместе с каждой новой группой.
-4. Для уже сделанных групп добавить interfaces отдельными коммитами, не смешивая с новыми route groups.
+   - `MoySkladFilterInterface`
+2. Далее добавить `MoySkladRouteRegistryInterface` вместе с route manifest.
+3. Затем добавить `MoySkladApiFactoryInterface`.
+4. Затем добавлять group API interfaces вместе с каждой новой группой.
+5. Для уже сделанных групп добавить interfaces отдельными коммитами, не смешивая с новыми route groups.
 
 ## Route manifest
 
@@ -307,7 +300,7 @@ DTO должны быть настоящими, а не пустыми загл�
   - `createdAfter`
   - `createdBefore`
 - Нужно добавить экранирование значений filter, если в значении есть спецсимволы Remap.
-- Нужно добавить общий контракт `MoySkladFilterInterface extends Stringable`.
+- Общий контракт `MoySkladFilterInterface extends Stringable` добавлен, текущие filter builders его реализуют.
 
 ## Порядок следующих работ
 
@@ -326,12 +319,14 @@ DTO должны быть настоящими, а не пустыми загл�
 
 ### Блок 1. Интерфейсы инфраструктуры
 
-1. `MoySkladRateLimiterInterface`.
-2. `MoySkladCircuitBreakerInterface`.
-3. `MoySkladCacheRepositoryInterface`.
-4. `MoySkladPayloadSerializerInterface`.
-5. `MoySkladFilterInterface`.
-6. Тесты на binding в service provider.
+Выполнено:
+
+- `MoySkladRateLimiterInterface`.
+- `MoySkladCircuitBreakerInterface`.
+- `MoySkladCacheRepositoryInterface`.
+- `MoySkladPayloadSerializerInterface`.
+- `MoySkladFilterInterface`.
+- Тесты на binding в service provider.
 
 ### Блок 2. Route manifest и тест полноты
 

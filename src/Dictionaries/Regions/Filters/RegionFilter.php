@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Dictionaries\Regions\Filters;
 
-final class RegionFilter implements \Stringable
+use PkmStudio\MoySkladClient\Contracts\MoySkladFilterInterface;
+
+final class RegionFilter implements MoySkladFilterInterface
 {
     /** @var array<int, string> */
     private array $parts = [];

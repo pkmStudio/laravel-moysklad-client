@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Dictionaries\Counterparties\Filters;
 
-final class CounterpartyFilter implements \Stringable
+use PkmStudio\MoySkladClient\Contracts\MoySkladFilterInterface;
+
+final class CounterpartyFilter implements MoySkladFilterInterface
 {
     /** @var array<int, string> */
     private array $parts = [];

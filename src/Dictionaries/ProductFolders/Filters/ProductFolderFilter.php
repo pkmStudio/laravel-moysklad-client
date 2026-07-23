@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Dictionaries\ProductFolders\Filters;
 
-final class ProductFolderFilter implements \Stringable
+use PkmStudio\MoySkladClient\Contracts\MoySkladFilterInterface;
+
+final class ProductFolderFilter implements MoySkladFilterInterface
 {
     /** @var array<int, string> */
     private array $parts = [];

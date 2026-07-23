@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
+use PkmStudio\MoySkladClient\Contracts\MoySkladCacheRepositoryInterface;
+use PkmStudio\MoySkladClient\Contracts\MoySkladCircuitBreakerInterface;
+use PkmStudio\MoySkladClient\Contracts\MoySkladPayloadSerializerInterface;
+use PkmStudio\MoySkladClient\Contracts\MoySkladRateLimiterInterface;
 use PkmStudio\MoySkladClient\Common\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Events\MoySkladRequestFailed;
@@ -40,21 +44,25 @@ class MoySkladHttpClient implements MoySkladClientInterface
     /** МойСклад-код ошибки "превышен лимит параллельных запросов". */
     private const int MS_ERROR_PARALLEL_LIMIT = 1073;
 
-    private readonly MoySkladRateLimiter $rateLimiter;
+    private readonly MoySkladRateLimiterInterface $rateLimiter;
 
     private readonly MoySkladPayloadGuard $payloadGuard;
 
-    private readonly MoySkladCacheRepository $cache;
+    private readonly MoySkladCacheRepositoryInterface $cache;
+
+    private readonly MoySkladPayloadSerializerInterface $payloadSerializer;
 
     public function __construct(
-        private readonly MoySkladCircuitBreaker $circuit,
-        ?MoySkladRateLimiter $rateLimiter = null,
+        private readonly MoySkladCircuitBreakerInterface $circuit,
+        ?MoySkladRateLimiterInterface $rateLimiter = null,
         ?MoySkladPayloadGuard $payloadGuard = null,
-        ?MoySkladCacheRepository $cache = null,
+        ?MoySkladCacheRepositoryInterface $cache = null,
+        ?MoySkladPayloadSerializerInterface $payloadSerializer = null,
     ) {
         $this->rateLimiter = $rateLimiter ?? new MoySkladRateLimiter;
         $this->payloadGuard = $payloadGuard ?? new MoySkladPayloadGuard;
         $this->cache = $cache ?? new MoySkladCacheRepository;
+        $this->payloadSerializer = $payloadSerializer ?? new MoySkladPayloadSerializer;
     }
 
     /**
@@ -166,7 +174,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      */
     private function attemptRequest(MoySkladRequest $request): MoySkladResponse
     {
-        $jsonPayload = $request->jsonPayload();
+        $jsonPayload = $this->jsonPayload($request);
 
         $this->payloadGuard->guard($jsonPayload);
 
@@ -272,11 +280,19 @@ class MoySkladHttpClient implements MoySkladClientInterface
 
         return match ($request->method) {
             'GET' => $pending->get($url, $request->query),
-            'POST' => $pending->send('POST', $url, ['query' => $request->query, 'json' => $request->jsonPayload()]),
-            'PUT' => $pending->send('PUT', $url, ['query' => $request->query, 'json' => $request->jsonPayload()]),
-            'PATCH' => $pending->send('PATCH', $url, ['query' => $request->query, 'json' => $request->jsonPayload()]),
+            'POST' => $pending->send('POST', $url, ['query' => $request->query, 'json' => $this->jsonPayload($request)]),
+            'PUT' => $pending->send('PUT', $url, ['query' => $request->query, 'json' => $this->jsonPayload($request)]),
+            'PATCH' => $pending->send('PATCH', $url, ['query' => $request->query, 'json' => $this->jsonPayload($request)]),
             'DELETE' => $pending->send('DELETE', $url, ['query' => $request->query]),
         };
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function jsonPayload(MoySkladRequest $request): array
+    {
+        return $this->payloadSerializer->serialize($request->payload);
     }
 
     private function toMoySkladResponse(Response $response, MoySkladResponseMode $mode): MoySkladResponse
@@ -361,6 +377,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
         $first = $errors[0] ?? [];
         $message = $first['error'] ?? "HTTP {$response->status()}";
         $msCode = $first['code'] ?? null;
+        $payload = $this->jsonPayload($request);
 
         Log::error('MoySkladClient: ошибка запроса.', $this->sanitizeForLog([
             'method' => $request->method,
@@ -368,7 +385,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
             'status' => $response->status(),
             'ms_code' => $msCode,
             'ms_error' => $message,
-            'payload' => $request->jsonPayload() !== [] ? $request->jsonPayload() : $request->query,
+            'payload' => $payload !== [] ? $payload : $request->query,
         ]));
 
         throw new MoySkladException(

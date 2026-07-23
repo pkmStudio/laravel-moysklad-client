@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Dictionaries\Currencies\Filters;
 
-final class CurrencyFilter implements \Stringable
+use PkmStudio\MoySkladClient\Contracts\MoySkladFilterInterface;
+
+final class CurrencyFilter implements MoySkladFilterInterface
 {
     /** @var array<int, string> */
     private array $parts = [];

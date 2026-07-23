@@ -7,9 +7,10 @@ namespace PkmStudio\MoySkladClient\Http;
 use Illuminate\Cache\TaggableStore;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Facades\Cache;
+use PkmStudio\MoySkladClient\Contracts\MoySkladCacheRepositoryInterface;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 
-class MoySkladCacheRepository
+class MoySkladCacheRepository implements MoySkladCacheRepositoryInterface
 {
     public function enabled(): bool
     {

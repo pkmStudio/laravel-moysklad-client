@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient;
 
 use Illuminate\Support\ServiceProvider;
+use PkmStudio\MoySkladClient\Contracts\MoySkladCacheRepositoryInterface;
+use PkmStudio\MoySkladClient\Contracts\MoySkladCircuitBreakerInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
-use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
+use PkmStudio\MoySkladClient\Contracts\MoySkladPayloadSerializerInterface;
+use PkmStudio\MoySkladClient\Contracts\MoySkladRateLimiterInterface;
 use PkmStudio\MoySkladClient\Http\MoySkladCacheRepository;
+use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
 use PkmStudio\MoySkladClient\Http\MoySkladPayloadGuard;
+use PkmStudio\MoySkladClient\Http\MoySkladPayloadSerializer;
 use PkmStudio\MoySkladClient\Http\MoySkladRateLimiter;
 use PkmStudio\MoySkladClient\Http\NullMoySkladClient;
 use PkmStudio\MoySkladClient\Notifications\NullMoySkladNotifier;
@@ -32,19 +37,24 @@ class MoySkladClientServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(MoySkladNotifierInterface::class, NullMoySkladNotifier::class);
+        $this->app->bind(MoySkladRateLimiterInterface::class, MoySkladRateLimiter::class);
+        $this->app->bind(MoySkladCacheRepositoryInterface::class, MoySkladCacheRepository::class);
+        $this->app->bind(MoySkladPayloadSerializerInterface::class, MoySkladPayloadSerializer::class);
 
         $this->app->singleton(MoySkladCircuitBreaker::class, static function ($app): MoySkladCircuitBreaker {
             return new MoySkladCircuitBreaker(
                 notifier: $app->make(MoySkladNotifierInterface::class),
             );
         });
+        $this->app->alias(MoySkladCircuitBreaker::class, MoySkladCircuitBreakerInterface::class);
 
         $this->app->singleton(MoySkladHttpClient::class, static function ($app): MoySkladHttpClient {
             return new MoySkladHttpClient(
-                circuit: $app->make(MoySkladCircuitBreaker::class),
-                rateLimiter: $app->make(MoySkladRateLimiter::class),
+                circuit: $app->make(MoySkladCircuitBreakerInterface::class),
+                rateLimiter: $app->make(MoySkladRateLimiterInterface::class),
                 payloadGuard: $app->make(MoySkladPayloadGuard::class),
-                cache: $app->make(MoySkladCacheRepository::class),
+                cache: $app->make(MoySkladCacheRepositoryInterface::class),
+                payloadSerializer: $app->make(MoySkladPayloadSerializerInterface::class),
             );
         });
 

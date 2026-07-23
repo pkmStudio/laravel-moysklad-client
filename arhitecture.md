@@ -121,6 +121,18 @@ interface MoySkladDtoInterface
 
 `MoySkladRequest` должен хранить DTO payload, а не raw array. Технический JSON payload получается через внутреннюю сериализацию перед `Http::send()`.
 
+## Extension Points
+
+Инфраструктурные сервисы transport-слоя должны быть заменяемыми через Laravel container:
+
+- `MoySkladRateLimiterInterface` - локальные rate/concurrency ограничения.
+- `MoySkladCircuitBreakerInterface` - состояние circuit breaker.
+- `MoySkladCacheRepositoryInterface` - cache transport-ответов и инвалидация.
+- `MoySkladPayloadSerializerInterface` - сериализация DTO/collections в JSON-ready массивы.
+- `MoySkladFilterInterface` - общий контракт filter builders.
+
+Реализации по умолчанию регистрируются в `MoySkladClientServiceProvider`. Пользователь пакета может переопределить binding в своем service provider без изменения SDK-классов.
+
 ## Ограничения МойСклад
 
 Пакет должен учитывать ограничения API:

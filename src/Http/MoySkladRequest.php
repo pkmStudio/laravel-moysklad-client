@@ -110,6 +110,6 @@ final readonly class MoySkladRequest
      */
     public function jsonPayload(): array
     {
-        return $this->payload?->toArray() ?? [];
+        return (new MoySkladPayloadSerializer)->serialize($this->payload);
     }
 }
