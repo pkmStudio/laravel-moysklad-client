@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\RegionsApi;
-use PkmStudio\MoySkladClient\DTOs\RegionDto;
-use PkmStudio\MoySkladClient\DTOs\RegionListDto;
-use PkmStudio\MoySkladClient\Filters\RegionFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Regions\DTOs\RegionDto;
+use PkmStudio\MoySkladClient\Dictionaries\Regions\DTOs\RegionListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Regions\Filters\RegionFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

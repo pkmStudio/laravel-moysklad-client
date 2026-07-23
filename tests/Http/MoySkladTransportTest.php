@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;

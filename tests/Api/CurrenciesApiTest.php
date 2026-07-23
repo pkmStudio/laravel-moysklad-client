@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\CurrenciesApi;
-use PkmStudio\MoySkladClient\DTOs\CurrencyDto;
-use PkmStudio\MoySkladClient\DTOs\CurrencyListDto;
-use PkmStudio\MoySkladClient\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\CurrencyFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Currencies\DTOs\CurrencyDto;
+use PkmStudio\MoySkladClient\Dictionaries\Currencies\DTOs\CurrencyListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Dictionaries\Currencies\Filters\CurrencyFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\CounterpartiesApi;
-use PkmStudio\MoySkladClient\DTOs\AccountDto;
-use PkmStudio\MoySkladClient\DTOs\AccountListDto;
-use PkmStudio\MoySkladClient\DTOs\ContactPersonDto;
-use PkmStudio\MoySkladClient\DTOs\ContactPersonListDto;
-use PkmStudio\MoySkladClient\DTOs\CounterpartyDto;
-use PkmStudio\MoySkladClient\DTOs\CounterpartyListDto;
-use PkmStudio\MoySkladClient\DTOs\CounterpartyMetadataDto;
-use PkmStudio\MoySkladClient\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\DTOs\FileDto;
-use PkmStudio\MoySkladClient\DTOs\FileListDto;
-use PkmStudio\MoySkladClient\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\DTOs\NoteDto;
-use PkmStudio\MoySkladClient\DTOs\NoteListDto;
-use PkmStudio\MoySkladClient\Filters\CounterpartyFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
+use PkmStudio\MoySkladClient\Common\DTOs\AccountDto;
+use PkmStudio\MoySkladClient\Common\DTOs\AccountListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\ContactPersonDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\ContactPersonListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\CounterpartyDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\CounterpartyListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\CounterpartyMetadataDto;
+use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Common\DTOs\FileDto;
+use PkmStudio\MoySkladClient\Common\DTOs\FileListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\FileUploadDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\NoteDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\DTOs\NoteListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\Filters\CounterpartyFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

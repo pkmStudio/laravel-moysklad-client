@@ -15,7 +15,7 @@ use PkmStudio\MoySkladClient\Traits\BuildsMeta;
  *
  * Используется для привязки товара к группе, например, по имени категории/типа.
  *
- * @deprecated Используйте SDK-style Api/* классы и DTOs/*.
+ * @deprecated Используйте DTO-first group API-классы и DTO.
  */
 class ProductFolderEndpoint
 {

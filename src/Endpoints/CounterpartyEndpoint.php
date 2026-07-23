@@ -14,7 +14,7 @@ use PkmStudio\MoySkladClient\Traits\BuildsMeta;
  *
  * Полезен там, где нужно связать заказ/документ с контрагентом по его имени в МойСклад.
  *
- * @deprecated Используйте SDK-style Api/* классы и DTOs/*.
+ * @deprecated Используйте DTO-first group API-классы и DTO.
  */
 class CounterpartyEndpoint
 {

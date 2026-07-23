@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\OrganizationsApi;
-use PkmStudio\MoySkladClient\DTOs\AccountDto;
-use PkmStudio\MoySkladClient\DTOs\AccountListDto;
-use PkmStudio\MoySkladClient\DTOs\AttributeMetaInfoDto;
-use PkmStudio\MoySkladClient\DTOs\AttributeMetaInfoListDto;
-use PkmStudio\MoySkladClient\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\DTOs\MetadataDto;
-use PkmStudio\MoySkladClient\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\DTOs\OrganizationDto;
-use PkmStudio\MoySkladClient\DTOs\OrganizationListDto;
-use PkmStudio\MoySkladClient\Filters\OrganizationFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
+use PkmStudio\MoySkladClient\Common\DTOs\AccountDto;
+use PkmStudio\MoySkladClient\Common\DTOs\AccountListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoDto;
+use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetadataDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Dictionaries\Organizations\DTOs\OrganizationDto;
+use PkmStudio\MoySkladClient\Dictionaries\Organizations\DTOs\OrganizationListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Organizations\Filters\OrganizationFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

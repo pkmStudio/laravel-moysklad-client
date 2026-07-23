@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\CountriesApi;
-use PkmStudio\MoySkladClient\DTOs\CountryDto;
-use PkmStudio\MoySkladClient\DTOs\CountryListDto;
-use PkmStudio\MoySkladClient\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\Filters\CountryFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Countries\DTOs\CountryDto;
+use PkmStudio\MoySkladClient\Dictionaries\Countries\DTOs\CountryListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Dictionaries\Countries\Filters\CountryFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

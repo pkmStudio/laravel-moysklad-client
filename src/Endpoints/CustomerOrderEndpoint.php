@@ -18,7 +18,7 @@ use PkmStudio\MoySkladClient\Traits\BuildsMeta;
  * поэтому в отличие от dan-center здесь нет отдельного enum статусов: имя статуса передаётся
  * простой строкой, а какие строки допустимы — решает потребитель пакета.
  *
- * @deprecated Используйте SDK-style Api/* классы и DTOs/*.
+ * @deprecated Используйте DTO-first group API-классы и DTO.
  */
 class CustomerOrderEndpoint
 {

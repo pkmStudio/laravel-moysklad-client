@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PkmStudio\MoySkladClient\Http;
 
 use PkmStudio\MoySkladClient\Contracts\MoySkladDtoInterface;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 
 /**

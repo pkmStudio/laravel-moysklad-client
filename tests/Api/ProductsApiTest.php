@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\ProductsApi;
-use PkmStudio\MoySkladClient\DTOs\FileDto;
-use PkmStudio\MoySkladClient\DTOs\FileListDto;
-use PkmStudio\MoySkladClient\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\DTOs\ImageDto;
-use PkmStudio\MoySkladClient\DTOs\ImageListDto;
-use PkmStudio\MoySkladClient\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\DTOs\MetadataDto;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\DTOs\ProductDto;
-use PkmStudio\MoySkladClient\DTOs\ProductListDto;
-use PkmStudio\MoySkladClient\DTOs\StoreBalanceDto;
-use PkmStudio\MoySkladClient\DTOs\StoreBalanceListDto;
-use PkmStudio\MoySkladClient\Filters\ProductFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Common\DTOs\FileDto;
+use PkmStudio\MoySkladClient\Common\DTOs\FileListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\FileUploadDto;
+use PkmStudio\MoySkladClient\Common\DTOs\ImageDto;
+use PkmStudio\MoySkladClient\Common\DTOs\ImageListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetadataDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\StoreBalanceDto;
+use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\StoreBalanceListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Products\Filters\ProductFilter;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 
 beforeEach(function () {

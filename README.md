@@ -8,7 +8,7 @@ Laravel-friendly клиент для JSON API МойСклад Remap 1.2: над
 - proactive backoff по `X-RateLimit-Remaining` и `X-Lognex-Retry-After`;
 - Redis-based rate/concurrency guards через `Redis::throttle()` и `Redis::funnel()`;
 - circuit breaker для проблем авторизации и серверных ошибок;
-- DTO-first `Api/*Api` классы, которые проходят через Laravel transport пакета;
+- DTO-first API-классы в разделах OpenAPI, которые проходят через Laravel transport пакета;
 - deprecated legacy endpoints для старых array-based сценариев;
 - `NullMoySkladClient` для dev/test окружений без реального токена;
 - события `MoySkladRequestSucceeded` и `MoySkladRequestFailed` после каждого реального запроса;
@@ -118,7 +118,7 @@ return [
 Через facade:
 
 ```php
-use PkmStudio\MoySkladClient\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductDto;
 use PkmStudio\MoySkladClient\Facade\MoySkladClient;
 
 $product = MoySkladClient::productsApi()->createProduct(new ProductDto(
@@ -131,8 +131,8 @@ $product = MoySkladClient::productsApi()->createProduct(new ProductDto(
 Через dependency injection:
 
 ```php
-use PkmStudio\MoySkladClient\DTOs\ProductDto;
-use PkmStudio\MoySkladClient\Filters\ProductFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Products\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Dictionaries\Products\Filters\ProductFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 
 final readonly class NomenclatureSyncService
@@ -157,7 +157,7 @@ final readonly class NomenclatureSyncService
 
 ## DTO-first API
 
-Новый слой находится в `PkmStudio\MoySkladClient\Api`. Имена методов ориентированы на официальную SDK, но вместо `Model/*` используются DTO пакета, чтобы не путать их с Eloquent-моделями приложения.
+Новый слой разложен по разделам OpenAPI: `PkmStudio\MoySkladClient\Dictionaries\*` и позже `PkmStudio\MoySkladClient\Documents\*`. Внутри каждой группы API-класс лежит в корне группы, DTO в `DTOs`, фильтры в `Filters`. Имена методов ориентированы на `operationId` из OpenAPI и официальную SDK там, где она покрывает группу, но вместо `Model/*` используются DTO пакета.
 
 | Accessor | Entity | Покрытие |
 |---|---|---|
@@ -172,10 +172,10 @@ final readonly class NomenclatureSyncService
 | `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
 | `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
 
-Фильтры находятся в `PkmStudio\MoySkladClient\Filters`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
+Фильтры лежат внутри своей группы, например `PkmStudio\MoySkladClient\Dictionaries\Products\Filters\ProductFilter`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
 
 ```php
-use PkmStudio\MoySkladClient\Filters\CounterpartyFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\Filters\CounterpartyFilter;
 
 $counterparties = MoySkladClient::counterpartiesApi()->getCounterparties(
     filter: CounterpartyFilter::make()

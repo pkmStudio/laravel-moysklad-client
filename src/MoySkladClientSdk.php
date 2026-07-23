@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient;
 
-use PkmStudio\MoySkladClient\Api\BundlesApi;
-use PkmStudio\MoySkladClient\Api\CountriesApi;
-use PkmStudio\MoySkladClient\Api\CounterpartiesApi;
-use PkmStudio\MoySkladClient\Api\CurrenciesApi;
-use PkmStudio\MoySkladClient\Api\OrganizationsApi;
-use PkmStudio\MoySkladClient\Api\ProductFoldersApi;
-use PkmStudio\MoySkladClient\Api\ProductsApi;
-use PkmStudio\MoySkladClient\Api\RegionsApi;
-use PkmStudio\MoySkladClient\Api\StoresApi;
-use PkmStudio\MoySkladClient\Api\UomsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
+use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
+use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Endpoints\CounterpartyEndpoint;
@@ -37,7 +37,7 @@ class MoySkladClientSdk
     /**
      * Возвращает endpoint для работы с заказами покупателя.
      *
-     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
+     * @deprecated Используйте DTO-first group API-классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function customerOrders(): CustomerOrderEndpoint
     {
@@ -137,7 +137,7 @@ class MoySkladClientSdk
     /**
      * Возвращает endpoint для работы с комплектами.
      *
-     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
+     * @deprecated Используйте DTO-first group API-классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function bundles(): BundleEndpoint
     {
@@ -147,7 +147,7 @@ class MoySkladClientSdk
     /**
      * Возвращает endpoint для работы с группами товаров.
      *
-     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
+     * @deprecated Используйте DTO-first group API-классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function productFolders(): ProductFolderEndpoint
     {
@@ -157,7 +157,7 @@ class MoySkladClientSdk
     /**
      * Возвращает endpoint для работы с контрагентами.
      *
-     * @deprecated Используйте SDK-style Api/* классы. Legacy Endpoints/* временно оставлены для совместимости.
+     * @deprecated Используйте DTO-first group API-классы. Legacy Endpoints/* временно оставлены для совместимости.
      */
     public function counterparties(): CounterpartyEndpoint
     {

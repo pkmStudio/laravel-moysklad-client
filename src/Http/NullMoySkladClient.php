@@ -6,7 +6,7 @@ namespace PkmStudio\MoySkladClient\Http;
 
 use Illuminate\Support\Facades\Log;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
-use PkmStudio\MoySkladClient\DTOs\RawMoySkladPayload;
+use PkmStudio\MoySkladClient\Common\DTOs\RawMoySkladPayload;
 use PkmStudio\MoySkladClient\Enums\MoySkladResponseMode;
 
 /**
@@ -30,7 +30,7 @@ class NullMoySkladClient implements MoySkladClientInterface
     }
 
     /**
-     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     * @deprecated Используйте send(MoySkladRequest $request) и DTO-first group API-классы.
      */
     public function get(string $uri, array $query = []): array
     {
@@ -38,7 +38,7 @@ class NullMoySkladClient implements MoySkladClientInterface
     }
 
     /**
-     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     * @deprecated Используйте send(MoySkladRequest $request) и DTO-first group API-классы.
      */
     public function post(string $uri, array $data = []): array
     {
@@ -46,7 +46,7 @@ class NullMoySkladClient implements MoySkladClientInterface
     }
 
     /**
-     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     * @deprecated Используйте send(MoySkladRequest $request) и DTO-first group API-классы.
      */
     public function put(string $uri, array $data = []): array
     {
@@ -54,7 +54,7 @@ class NullMoySkladClient implements MoySkladClientInterface
     }
 
     /**
-     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     * @deprecated Используйте send(MoySkladRequest $request) и DTO-first group API-классы.
      */
     public function patch(string $uri, array $data = []): array
     {
@@ -62,7 +62,7 @@ class NullMoySkladClient implements MoySkladClientInterface
     }
 
     /**
-     * @deprecated Используйте send(MoySkladRequest $request) и SDK-style Api/* классы.
+     * @deprecated Используйте send(MoySkladRequest $request) и DTO-first group API-классы.
      */
     public function delete(string $uri, array $query = []): void
     {

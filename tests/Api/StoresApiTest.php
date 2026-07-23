@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\StoresApi;
-use PkmStudio\MoySkladClient\DTOs\AttributeMetaInfoDto;
-use PkmStudio\MoySkladClient\DTOs\AttributeMetaInfoListDto;
-use PkmStudio\MoySkladClient\DTOs\DeleteResultDto;
-use PkmStudio\MoySkladClient\DTOs\MetaDto;
-use PkmStudio\MoySkladClient\DTOs\MetaReferenceDto;
-use PkmStudio\MoySkladClient\DTOs\MoySkladDtoCollection;
-use PkmStudio\MoySkladClient\DTOs\StoreDto;
-use PkmStudio\MoySkladClient\DTOs\StoreListDto;
-use PkmStudio\MoySkladClient\DTOs\StoreMetadataDto;
-use PkmStudio\MoySkladClient\DTOs\StoreSlotDto;
-use PkmStudio\MoySkladClient\DTOs\StoreSlotListDto;
-use PkmStudio\MoySkladClient\DTOs\StoreZoneDto;
-use PkmStudio\MoySkladClient\DTOs\StoreZoneListDto;
-use PkmStudio\MoySkladClient\Filters\StoreFilter;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoDto;
+use PkmStudio\MoySkladClient\Common\DTOs\AttributeMetaInfoListDto;
+use PkmStudio\MoySkladClient\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreMetadataDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreSlotDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreSlotListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreZoneDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\DTOs\StoreZoneListDto;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\Filters\StoreFilter;
 use PkmStudio\MoySkladClient\MoySkladClientSdk;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 

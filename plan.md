@@ -24,13 +24,21 @@
 
 ## Текущий статус проекта
 
-Новый DTO-first слой находится в `src/Api`, `src/DTOs`, `src/Filters`.
+Новый DTO-first слой разложен по разделам OpenAPI:
+
+- `src/Common/DTOs` - общие DTO и collections;
+- `src/Dictionaries/{Group}` - API-класс справочника в корне группы;
+- `src/Dictionaries/{Group}/DTOs` - DTO справочника;
+- `src/Dictionaries/{Group}/Filters` - filter builders справочника;
+- `src/Documents/{Group}` - будущий API-класс документа в корне группы;
+- `src/Documents/{Group}/DTOs` - будущие DTO документа;
+- `src/Documents/{Group}/Filters` - будущие filter builders документа.
 
 Текущие числа:
 
-- `src/Api`: 10 API-классов.
-- Публичных методов нового API-слоя: 136.
-- Совпадений с `operationId` OpenAPI: 131.
+- `src/Dictionaries`: 10 API-классов.
+- Публичных методов нового API-слоя: 137.
+- Совпадений с `operationId` OpenAPI: 132.
 - Ручных DTO: 48.
 - Filter builders: 10.
 
@@ -50,11 +58,7 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 - `dictionaries/counterparties`
 - `dictionaries/organizations`
 
-Почти закрыто:
-
-- `dictionaries/stores`: 22 из 23 `operationId`.
-  - Не хватает точного метода `getStoreMetadataAttribute`.
-  - Маршрут уже покрыт методом `getStoreMetadataAttributes`, но имя нужно привести к OpenAPI.
+Дополнительно оставлены compatibility aliases там, где уже было временное имя до сверки с OpenAPI. Например `StoresApi::getStoreMetadataAttributes()` делегирует в `getStoreMetadataAttribute()`.
 
 Текущие API accessors:
 
@@ -113,7 +117,7 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 | `dictionaries/saleplatforms` | 2 | 0 | не начато |
 | `dictionaries/saleschannels` | 7 | 0 | не начато |
 | `dictionaries/services` | 10 | 0 | не начато |
-| `dictionaries/stores` | 23 | 22 | частично |
+| `dictionaries/stores` | 23 | 23 | закрыто |
 | `dictionaries/tasks` | 19 | 0 | не начато |
 | `dictionaries/taxrates` | 7 | 0 | не начато |
 | `dictionaries/things` | 2 | 0 | не начато |
@@ -185,7 +189,7 @@ Legacy слой `src/Endpoints` временно оставлен для обр�
 ### Нужно добавить
 
 1. `MoySkladApiInterface`
-   - Маркерный интерфейс для всех `Api/*Api` классов.
+   - Маркерный интерфейс для всех group API классов.
    - Нужен для типизации registry/factory и пользовательских decorators.
 
 2. Интерфейсы для крупных API-групп
@@ -307,12 +311,18 @@ DTO должны быть настоящими, а не пустыми загл�
 
 ## Порядок следующих работ
 
-### Блок 0. Быстрые исправления текущего слоя
+### Блок 0. Контроль текущего слоя
 
-1. Добавить `StoresApi::getStoreMetadataAttribute()` как alias к текущему `getStoreMetadataAttributes()`.
-2. Проверить `StoresApi::getStoreMetadataAttributeById()` по OpenAPI: сейчас возвращается `AttributeMetaInfoListDto`, потому что так было прочитано из схемы; нужно еще раз сверить актуальную схему и docs.
-3. Добавить тест полноты для уже закрытых групп: OpenAPI `operationId` группы должен совпадать с методами API-класса.
-4. Обновить README, если после alias изменится таблица методов.
+Выполнено:
+
+- `StoresApi::getStoreMetadataAttribute()` добавлен как точное имя из OpenAPI.
+- `StoresApi::getStoreMetadataAttributes()` оставлен как compatibility alias.
+- Тест полноты для уже закрытых групп добавлен: OpenAPI `operationId` группы должен совпадать с методами API-класса.
+- README обновлен под DTO-first слой и структуру по разделам OpenAPI.
+
+Осталось проверить отдельно:
+
+1. `StoresApi::getStoreMetadataAttributeById()` по OpenAPI и docs: сейчас возвращается `AttributeMetaInfoListDto`, потому что так было прочитано из схемы.
 
 ### Блок 1. Интерфейсы инфраструктуры
 
@@ -363,8 +373,8 @@ DTO должны быть настоящими, а не пустыми загл�
 
 - API class.
 - Interface для API class.
-- DTO/list DTO.
-- Filter, если есть фильтруемые поля.
+- DTO/list DTO в подпапке `DTOs`.
+- Filter в подпапке `Filters`, если есть фильтруемые поля.
 - Accessor в SDK/facade.
 - Route tests.
 - DTO hydration tests.
@@ -487,7 +497,7 @@ README уже переведен на русский и обновлен под 
 
 SDK можно считать полным, когда:
 
-1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Api`.
+1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Dictionaries` или `src/Documents`.
 2. Для каждой группы есть accessor в `MoySkladClientSdk` и facade PHPDoc.
 3. Для request/response body есть явные DTO или обоснованный shared/raw DTO.
 4. Для каждой группы с фильтрами есть filter builder.

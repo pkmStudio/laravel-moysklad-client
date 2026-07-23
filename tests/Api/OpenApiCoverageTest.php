@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-use PkmStudio\MoySkladClient\Api\BundlesApi;
-use PkmStudio\MoySkladClient\Api\CounterpartiesApi;
-use PkmStudio\MoySkladClient\Api\CountriesApi;
-use PkmStudio\MoySkladClient\Api\CurrenciesApi;
-use PkmStudio\MoySkladClient\Api\OrganizationsApi;
-use PkmStudio\MoySkladClient\Api\ProductFoldersApi;
-use PkmStudio\MoySkladClient\Api\ProductsApi;
-use PkmStudio\MoySkladClient\Api\RegionsApi;
-use PkmStudio\MoySkladClient\Api\StoresApi;
-use PkmStudio\MoySkladClient\Api\UomsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Bundles\BundlesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Counterparties\CounterpartiesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Countries\CountriesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Dictionaries\Organizations\OrganizationsApi;
+use PkmStudio\MoySkladClient\Dictionaries\ProductFolders\ProductFoldersApi;
+use PkmStudio\MoySkladClient\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Regions\RegionsApi;
+use PkmStudio\MoySkladClient\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Dictionaries\Uoms\UomsApi;
 
 /**
  * @return array<string, class-string>
