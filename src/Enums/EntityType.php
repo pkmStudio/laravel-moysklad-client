@@ -21,6 +21,8 @@ enum EntityType: string
     case Store = 'store';
     case Currency = 'currency';
     case Uom = 'uom';
+    case Country = 'country';
+    case Region = 'region';
 
     /**
      * Возвращает относительный endpoint сущности (`entity/{type}`).
