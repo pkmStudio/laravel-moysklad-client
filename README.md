@@ -175,6 +175,7 @@ final readonly class NomenclatureSyncService
 | `expenseItemsApi()` | `expenseitem` | статьи расходов, CRUD, batch create/delete |
 | `salePlatformsApi()` | `saleplatform` | площадки для продаж, read-only routes |
 | `labelsApi()` | `product`, `service`, `bundle`, `variant` | печать этикеток и ценников |
+| `notificationsApi()` | `notification/settings` | настройки уведомлений текущего пользователя |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |

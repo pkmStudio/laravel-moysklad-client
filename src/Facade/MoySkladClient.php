@@ -19,6 +19,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ExpenseItems\ExpenseItemsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Labels\LabelsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Notifications\NotificationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
@@ -65,6 +66,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static ExpenseItemsApi expenseItemsApi()
  * @method static SalePlatformsApi salePlatformsApi()
  * @method static LabelsApi labelsApi()
+ * @method static NotificationsApi notificationsApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()
