@@ -23,6 +23,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\SalePlatforms\SalePlatformsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\SalesChannels\SalesChannelsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
@@ -174,6 +175,14 @@ class MoySkladClientSdk
     public function expenseItemsApi(): ExpenseItemsApi
     {
         return new ExpenseItemsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с площадками для продаж.
+     */
+    public function salePlatformsApi(): SalePlatformsApi
+    {
+        return new SalePlatformsApi($this->client);
     }
 
     /**

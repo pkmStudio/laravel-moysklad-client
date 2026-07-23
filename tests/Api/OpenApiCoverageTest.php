@@ -21,6 +21,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\SalePlatforms\SalePlatformsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\SalesChannels\SalesChannelsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
@@ -49,6 +50,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/taxrates' => TaxRatesApi::class,
         'dictionaries/saleschannels' => SalesChannelsApi::class,
         'dictionaries/expenseitems' => ExpenseItemsApi::class,
+        'dictionaries/saleplatforms' => SalePlatformsApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,

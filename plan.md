@@ -46,11 +46,11 @@
 
 Текущие числа:
 
-- `src/Api/Dictionaries`: 28 API-классов.
-- Публичных методов нового API-слоя: 258.
-- Совпадений с `operationId` OpenAPI: 252.
-- Ручных DTO: 98.
-- Filter builders: 25.
+- `src/Api/Dictionaries`: 29 API-классов.
+- Публичных методов нового API-слоя: 260.
+- Совпадений с `operationId` OpenAPI: 254.
+- Ручных DTO: 100.
+- Filter builders: 26.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -70,6 +70,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `dictionaries/taxrates`
 - `dictionaries/saleschannels`
 - `dictionaries/expenseitems`
+- `dictionaries/saleplatforms`
 - `dictionaries/customentities`
 - `dictionaries/currencies`
 - `dictionaries/uoms`
@@ -103,6 +104,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `taxRatesApi()`
 - `salesChannelsApi()`
 - `expenseItemsApi()`
+- `salePlatformsApi()`
 - `customEntitiesApi()`
 - `currenciesApi()`
 - `uomsApi()`
@@ -122,8 +124,8 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `./vendor/bin/pest tests/Api` -> 161 тест, 622 assertions.
-- `./vendor/bin/pest` -> 224 теста, 4172 assertions.
+- `./vendor/bin/pest tests/Api` -> 165 тестов, 637 assertions.
+- `./vendor/bin/pest` -> 228 тестов, 4187 assertions.
 
 ## Матрица покрытия OpenAPI
 
@@ -161,7 +163,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 | `dictionaries/projects` | 13 | 0 | не начато |
 | `dictionaries/regions` | 2 | 2 | закрыто |
 | `dictionaries/retailstores` | 9 | 9 | закрыто |
-| `dictionaries/saleplatforms` | 2 | 0 | не начато |
+| `dictionaries/saleplatforms` | 2 | 2 | закрыто |
 | `dictionaries/saleschannels` | 7 | 7 | закрыто |
 | `dictionaries/services` | 10 | 10 | закрыто |
 | `dictionaries/stores` | 23 | 23 | закрыто |
