@@ -11,6 +11,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi
 use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
@@ -38,6 +39,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/bonusprograms' => BonusProgramsApi::class,
         'dictionaries/bonustransactions' => BonusTransactionsApi::class,
         'dictionaries/discounts' => DiscountsApi::class,
+        'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,
         'dictionaries/countries' => CountriesApi::class,

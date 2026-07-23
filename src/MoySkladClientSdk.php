@@ -13,6 +13,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
@@ -128,6 +129,14 @@ class MoySkladClientSdk
     public function discountsApi(): DiscountsApi
     {
         return new DiscountsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с пользовательскими справочниками.
+     */
+    public function customEntitiesApi(): CustomEntitiesApi
+    {
+        return new CustomEntitiesApi($this->client);
     }
 
     /**

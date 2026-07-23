@@ -20,6 +20,7 @@ enum EntityType: string
     case PersonalDiscount = 'personaldiscount';
     case AccumulationDiscount = 'accumulationdiscount';
     case SpecialPriceDiscount = 'specialpricediscount';
+    case CustomEntity = 'customentity';
     case ProductFolder = 'productfolder';
     case RetailStore = 'retailstore';
     case Variant = 'variant';

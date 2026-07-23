@@ -14,6 +14,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\CompanySettings\CompanySettingsApi
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\CountriesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\CounterpartiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\CurrenciesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\CustomEntities\CustomEntitiesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Discounts\DiscountsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Groups\GroupsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
@@ -50,6 +51,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static BonusTransactionsApi bonusTransactionsApi()
  * @method static CurrenciesApi currenciesApi()
  * @method static DiscountsApi discountsApi()
+ * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()
  * @method static RegionsApi regionsApi()
