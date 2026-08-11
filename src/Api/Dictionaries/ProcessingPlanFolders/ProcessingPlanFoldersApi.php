@@ -69,7 +69,7 @@ final readonly class ProcessingPlanFoldersApi implements ProcessingPlanFoldersAp
      */
     public function createProcessingPlanFoldersBatch(MoySkladDtoCollection $folders): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(ProcessingPlanFolderDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ProcessingPlanFolderDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::ProcessingPlanFolder->endpoint().'/batch',
             $folders,
         ))->array());

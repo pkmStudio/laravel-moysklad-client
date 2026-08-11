@@ -116,7 +116,7 @@ final readonly class ServicesApi implements ServicesApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(ServiceDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(ServiceDto::class, $response->array());
     }
 
     /**
@@ -211,7 +211,7 @@ final readonly class ServicesApi implements ServicesApiInterface
             $files,
         ));
 
-        return MoySkladDtoCollection::fromRows(FileDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(FileDto::class, $response->array());
     }
 
     /**

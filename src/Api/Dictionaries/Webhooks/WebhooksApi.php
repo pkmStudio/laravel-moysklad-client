@@ -75,7 +75,7 @@ final readonly class WebhooksApi implements WebhooksApiInterface
      */
     public function createOrUpdateWebhooksBatch(MoySkladDtoCollection $webhooks, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(WebhookDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(WebhookDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Webhook->endpoint().'/batch',
             $webhooks,
             $this->query(['expand' => $expand]),

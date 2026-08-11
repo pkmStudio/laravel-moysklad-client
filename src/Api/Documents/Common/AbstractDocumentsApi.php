@@ -78,7 +78,7 @@ abstract readonly class AbstractDocumentsApi
         array $query,
         string $dtoClass,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows($dtoClass, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows($dtoClass, $this->client->send(MoySkladRequest::post(
             $uri,
             $payload,
             $this->query($query),

@@ -32,7 +32,7 @@ final readonly class PriceTypesApi implements PriceTypesApiInterface
     {
         $response = $this->client->send(MoySkladRequest::get(self::ENDPOINT));
 
-        return MoySkladDtoCollection::fromRows(PriceTypeDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(PriceTypeDto::class, $response->array());
     }
 
     /**
@@ -52,7 +52,7 @@ final readonly class PriceTypesApi implements PriceTypesApiInterface
             $priceTypes,
         ));
 
-        return MoySkladDtoCollection::fromRows(PriceTypeDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(PriceTypeDto::class, $response->array());
     }
 
     /**

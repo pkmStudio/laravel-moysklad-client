@@ -113,7 +113,7 @@ final readonly class UomsApi implements UomsApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(UomDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(UomDto::class, $response->array());
     }
 
     /**

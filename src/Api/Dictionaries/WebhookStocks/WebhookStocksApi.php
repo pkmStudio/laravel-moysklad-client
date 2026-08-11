@@ -77,7 +77,7 @@ final readonly class WebhookStocksApi implements WebhookStocksApiInterface
         MoySkladDtoCollection $webhookStocks,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(WebhookStockDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(WebhookStockDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::WebhookStock->endpoint().'/batch',
             $webhookStocks,
             $this->query(['expand' => $expand]),

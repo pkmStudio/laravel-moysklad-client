@@ -84,7 +84,7 @@ final readonly class ProcessingPlansApi implements ProcessingPlansApiInterface
      */
     public function createProcessingPlanBatch(MoySkladDtoCollection $processingPlans, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(ProcessingPlanDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ProcessingPlanDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::ProcessingPlan->endpoint().'/batch',
             $processingPlans,
             $this->query(['expand' => $expand]),

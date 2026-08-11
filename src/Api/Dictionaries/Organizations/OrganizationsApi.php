@@ -100,7 +100,7 @@ final readonly class OrganizationsApi implements OrganizationsApiInterface
         MoySkladDtoCollection $organizations,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(OrganizationDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(OrganizationDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Organization->endpoint().'/batch',
             $organizations,
             $this->query(['expand' => $expand]),

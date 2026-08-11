@@ -75,7 +75,7 @@ final readonly class TaxRatesApi implements TaxRatesApiInterface
      */
     public function createTaxRatesBatch(MoySkladDtoCollection $taxRates, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(TaxRateDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(TaxRateDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::TaxRate->endpoint().'/batch',
             $taxRates,
             $this->query(['expand' => $expand]),

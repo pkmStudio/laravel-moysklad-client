@@ -80,7 +80,7 @@ final readonly class ConsignmentsApi implements ConsignmentsApiInterface
         MoySkladDtoCollection $consignments,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(ConsignmentDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ConsignmentDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Consignment->endpoint().'/batch',
             $consignments,
             $this->query(['expand' => $expand]),

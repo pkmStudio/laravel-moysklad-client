@@ -93,7 +93,7 @@ final readonly class RetailStoresApi implements RetailStoresApiInterface
      */
     public function createRetailStoresBatch(MoySkladDtoCollection $retailStores, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(RetailStoreDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(RetailStoreDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::RetailStore->endpoint().'/batch',
             $retailStores,
             $this->query(['expand' => $expand]),

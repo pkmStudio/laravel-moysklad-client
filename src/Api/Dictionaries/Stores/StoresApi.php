@@ -93,7 +93,7 @@ final readonly class StoresApi implements StoresApiInterface
      */
     public function createStoresBatch(MoySkladDtoCollection $stores, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(StoreDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(StoreDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Store->endpoint().'/batch',
             $stores,
             $this->query(['expand' => $expand]),
@@ -238,7 +238,7 @@ final readonly class StoresApi implements StoresApiInterface
      */
     public function createStoreZone(string $storeId, StoreZoneDto $zone): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(StoreZoneDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(StoreZoneDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Store->endpoint()."/{$storeId}/zones",
             $zone,
         ))->array());
@@ -256,7 +256,7 @@ final readonly class StoresApi implements StoresApiInterface
      */
     public function createStoreZones(string $storeId, MoySkladDtoCollection $zones): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(StoreZoneDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(StoreZoneDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Store->endpoint()."/{$storeId}/zones",
             $zones,
         ))->array());
@@ -346,7 +346,7 @@ final readonly class StoresApi implements StoresApiInterface
      */
     public function createStoreSlot(string $storeId, StoreSlotDto $slot): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(StoreSlotDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(StoreSlotDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Store->endpoint()."/{$storeId}/slots",
             $slot,
         ))->array());
@@ -364,7 +364,7 @@ final readonly class StoresApi implements StoresApiInterface
      */
     public function createStoreSlots(string $storeId, MoySkladDtoCollection $slots): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(StoreSlotDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(StoreSlotDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Store->endpoint()."/{$storeId}/slots",
             $slots,
         ))->array());

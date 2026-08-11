@@ -72,7 +72,7 @@ final readonly class ProcessingProcessesApi implements ProcessingProcessesApiInt
      */
     public function createProcessingProcessesBatch(MoySkladDtoCollection $processes, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(ProcessingProcessDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ProcessingProcessDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::ProcessingProcess->endpoint().'/batch',
             $processes,
             $this->query(['expand' => $expand]),
@@ -200,7 +200,7 @@ final readonly class ProcessingProcessesApi implements ProcessingProcessesApiInt
         MoySkladDtoCollection $positions,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(ProcessingProcessPositionDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ProcessingProcessPositionDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::ProcessingProcess->endpoint()."/{$id}/positions/batch",
             $positions,
             $this->query(['expand' => $expand]),

@@ -113,7 +113,7 @@ final readonly class CountriesApi implements CountriesApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(CountryDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(CountryDto::class, $response->array());
     }
 
     /**

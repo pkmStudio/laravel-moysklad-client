@@ -118,7 +118,7 @@ final readonly class VariantsApi implements VariantsApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(VariantDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(VariantDto::class, $response->array());
     }
 
     /**

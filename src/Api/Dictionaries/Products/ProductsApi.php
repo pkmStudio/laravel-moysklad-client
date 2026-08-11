@@ -126,7 +126,7 @@ final readonly class ProductsApi implements ProductsApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(ProductDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(ProductDto::class, $response->array());
     }
 
     /**
@@ -245,7 +245,7 @@ final readonly class ProductsApi implements ProductsApiInterface
             $image,
         ));
 
-        return MoySkladDtoCollection::fromRows(ImageDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(ImageDto::class, $response->array());
     }
 
     /**
@@ -265,7 +265,7 @@ final readonly class ProductsApi implements ProductsApiInterface
             $images,
         ));
 
-        return MoySkladDtoCollection::fromRows(ImageDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(ImageDto::class, $response->array());
     }
 
     /**
@@ -336,7 +336,7 @@ final readonly class ProductsApi implements ProductsApiInterface
             $files,
         ));
 
-        return MoySkladDtoCollection::fromRows(FileDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(FileDto::class, $response->array());
     }
 
     /**

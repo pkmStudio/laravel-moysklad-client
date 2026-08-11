@@ -77,7 +77,7 @@ final readonly class ExpenseItemsApi implements ExpenseItemsApiInterface
         MoySkladDtoCollection $expenseItems,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(ExpenseItemDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ExpenseItemDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::ExpenseItem->endpoint().'/batch',
             $expenseItems,
             $this->query(['expand' => $expand]),

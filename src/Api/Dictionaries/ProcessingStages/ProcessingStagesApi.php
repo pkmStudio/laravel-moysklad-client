@@ -70,7 +70,7 @@ final readonly class ProcessingStagesApi implements ProcessingStagesApiInterface
      */
     public function createProcessingStagesBatch(MoySkladDtoCollection $stages, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(ProcessingStageDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ProcessingStageDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::ProcessingStage->endpoint().'/batch',
             $stages,
             $this->query(['expand' => $expand]),

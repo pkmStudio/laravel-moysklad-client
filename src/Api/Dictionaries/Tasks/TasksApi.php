@@ -74,7 +74,7 @@ final readonly class TasksApi implements TasksApiInterface
      */
     public function createTasksBatch(MoySkladDtoCollection $tasks, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(TaskDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(TaskDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Task->endpoint().'/batch',
             $tasks,
             $this->query(['expand' => $expand]),
@@ -190,7 +190,7 @@ final readonly class TasksApi implements TasksApiInterface
      */
     public function createTaskMetadataStatesBatch(MoySkladDtoCollection $states): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(StateDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(StateDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Task->endpoint().'/metadata/states/batch',
             $states,
         ))->array());
@@ -278,7 +278,7 @@ final readonly class TasksApi implements TasksApiInterface
      */
     public function createTaskNotesBatch(string $id, MoySkladDtoCollection $notes): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(TaskNoteDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(TaskNoteDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Task->endpoint()."/{$id}/notes/batch",
             $notes,
         ))->array());

@@ -115,7 +115,7 @@ final readonly class BundlesApi implements BundlesApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(BundleDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(BundleDto::class, $response->array());
     }
 
     /**
@@ -228,7 +228,7 @@ final readonly class BundlesApi implements BundlesApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(BundleComponentDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(BundleComponentDto::class, $response->array());
     }
 
     /**
@@ -252,7 +252,7 @@ final readonly class BundlesApi implements BundlesApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(BundleComponentDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(BundleComponentDto::class, $response->array());
     }
 
     /**

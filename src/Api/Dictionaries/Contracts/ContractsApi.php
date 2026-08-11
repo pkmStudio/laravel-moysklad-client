@@ -79,7 +79,7 @@ final readonly class ContractsApi implements ContractsApiInterface
      */
     public function createContractsBatch(MoySkladDtoCollection $contracts, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(ContractDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ContractDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Contract->endpoint().'/batch',
             $contracts,
             $this->query(['expand' => $expand]),

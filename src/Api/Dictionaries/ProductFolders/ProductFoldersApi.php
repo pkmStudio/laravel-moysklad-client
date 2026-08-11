@@ -115,7 +115,7 @@ final readonly class ProductFoldersApi implements ProductFoldersApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(ProductFolderDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(ProductFolderDto::class, $response->array());
     }
 
     /**

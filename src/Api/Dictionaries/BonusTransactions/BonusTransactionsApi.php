@@ -97,7 +97,7 @@ final readonly class BonusTransactionsApi implements BonusTransactionsApiInterfa
         $data = $response->array();
 
         return array_is_list($data)
-            ? MoySkladDtoCollection::fromRows(BonusTransactionDto::class, $data)
+            ? MoySkladDtoCollection::fromBatchRows(BonusTransactionDto::class, $data)
             : BonusTransactionDto::fromArray($data);
     }
 

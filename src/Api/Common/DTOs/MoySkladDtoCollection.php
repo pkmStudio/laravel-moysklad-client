@@ -50,6 +50,33 @@ final readonly class MoySkladDtoCollection implements Countable, IteratorAggrega
         ));
     }
 
+    /**
+     * Гидратирует batch-ответ, сохраняя частичные ошибки строк.
+     *
+     * @template TDto of MoySkladDtoInterface
+     *
+     * @param  class-string<TDto>  $dtoClass
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return self<TDto|BatchResultDto|StateRowResultDto>
+     */
+    public static function fromBatchRows(string $dtoClass, array $rows): self
+    {
+        return new self(array_map(
+            static function (array $row) use ($dtoClass): MoySkladDtoInterface {
+                if (! isset($row['errors']) || ! is_array($row['errors'])) {
+                    return $dtoClass::fromArray($row);
+                }
+
+                if ($dtoClass === StateDto::class) {
+                    return StateRowResultDto::fromArray($row);
+                }
+
+                return BatchResultDto::fromBatchRow($dtoClass, $row);
+            },
+            $rows,
+        ));
+    }
+
     public function count(): int
     {
         return count($this->items);

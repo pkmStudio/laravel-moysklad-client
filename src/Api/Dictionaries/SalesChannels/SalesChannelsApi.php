@@ -77,7 +77,7 @@ final readonly class SalesChannelsApi implements SalesChannelsApiInterface
         MoySkladDtoCollection $salesChannels,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(SalesChannelDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(SalesChannelDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::SalesChannel->endpoint().'/batch',
             $salesChannels,
             $this->query(['expand' => $expand]),

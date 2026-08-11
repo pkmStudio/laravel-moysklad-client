@@ -104,7 +104,7 @@ final readonly class CounterpartiesApi implements CounterpartiesApiInterface
         MoySkladDtoCollection $counterparties,
         ?string $expand = null,
     ): MoySkladDtoCollection {
-        return MoySkladDtoCollection::fromRows(CounterpartyDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(CounterpartyDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Counterparty->endpoint().'/batch',
             $counterparties,
             $this->query(['expand' => $expand]),
@@ -479,7 +479,7 @@ final readonly class CounterpartiesApi implements CounterpartiesApiInterface
      */
     public function addCounterpartyFiles(string $counterpartyId, MoySkladDtoCollection $files): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(FileDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(FileDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Counterparty->endpoint()."/{$counterpartyId}/files",
             $files,
         ))->array());

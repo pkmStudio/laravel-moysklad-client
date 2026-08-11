@@ -113,7 +113,7 @@ final readonly class CurrenciesApi implements CurrenciesApiInterface
             $this->query(['expand' => $expand]),
         ));
 
-        return MoySkladDtoCollection::fromRows(CurrencyDto::class, $response->array());
+        return MoySkladDtoCollection::fromBatchRows(CurrencyDto::class, $response->array());
     }
 
     /**

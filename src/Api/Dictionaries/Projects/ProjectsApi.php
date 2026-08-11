@@ -74,7 +74,7 @@ final readonly class ProjectsApi implements ProjectsApiInterface
      */
     public function createProjectsBatch(MoySkladDtoCollection $projects, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(ProjectDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(ProjectDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Project->endpoint().'/batch',
             $projects,
             $this->query(['expand' => $expand]),

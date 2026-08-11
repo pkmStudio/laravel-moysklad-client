@@ -79,7 +79,7 @@ final readonly class EmployeesApi implements EmployeesApiInterface
      */
     public function createEmployeesBatch(MoySkladDtoCollection $employees, ?string $expand = null): MoySkladDtoCollection
     {
-        return MoySkladDtoCollection::fromRows(EmployeeDto::class, $this->client->send(MoySkladRequest::post(
+        return MoySkladDtoCollection::fromBatchRows(EmployeeDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Employee->endpoint().'/batch',
             $employees,
             $this->query(['expand' => $expand]),
