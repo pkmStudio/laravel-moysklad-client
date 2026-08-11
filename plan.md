@@ -46,11 +46,11 @@
 
 Текущие числа:
 
-- `src/Api/Dictionaries`: 40 API-классов.
-- Публичных методов нового API-слоя: 380.
-- Покрытых операций OpenAPI: 376.
-- Ручных DTO: 132.
-- Filter builders: 33.
+- `src/Api/Dictionaries`: 41 API-классов.
+- Публичных методов нового API-слоя: 399.
+- Покрытых операций OpenAPI: 395.
+- Ручных DTO: 138.
+- Filter builders: 34.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -82,6 +82,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `dictionaries/processingprocesses`
 - `dictionaries/processingstages`
 - `dictionaries/projects`
+- `dictionaries/tasks`
 - `dictionaries/customentities`
 - `dictionaries/currencies`
 - `dictionaries/uoms`
@@ -127,6 +128,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `processingProcessesApi()`
 - `processingStagesApi()`
 - `projectsApi()`
+- `tasksApi()`
 - `customEntitiesApi()`
 - `currenciesApi()`
 - `uomsApi()`
@@ -146,8 +148,8 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api` -> 212 тестов, 813 assertions.
-- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest` -> 276 тестов, 4366 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api` -> 236 тестов, 910 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest` -> 300 тестов, 4463 assertions.
 
 ## Матрица покрытия OpenAPI
 
@@ -189,7 +191,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 | `dictionaries/saleschannels` | 7 | 7 | закрыто |
 | `dictionaries/services` | 10 | 10 | закрыто |
 | `dictionaries/stores` | 23 | 23 | закрыто |
-| `dictionaries/tasks` | 19 | 0 | не начато |
+| `dictionaries/tasks` | 19 | 19 | закрыто |
 | `dictionaries/taxrates` | 7 | 7 | закрыто |
 | `dictionaries/things` | 2 | 2 | закрыто |
 | `dictionaries/uoms` | 7 | 7 | закрыто |

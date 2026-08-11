@@ -201,6 +201,7 @@ final readonly class NomenclatureSyncService
 | `cashiersApi()` | `cashier` | кассиры розничных точек, read-only routes |
 | `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
 | `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
+| `tasksApi()` | `task` | задачи, типы задач, комментарии, CRUD, batch create/delete |
 
 Фильтры лежат внутри своей группы, например `PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
 

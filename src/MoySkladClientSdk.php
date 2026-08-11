@@ -37,6 +37,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\SalePlatforms\SalePlatformsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\SalesChannels\SalesChannelsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Tasks\TasksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
@@ -402,6 +403,14 @@ class MoySkladClientSdk
     public function organizationsApi(): OrganizationsApi
     {
         return new OrganizationsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с задачами.
+     */
+    public function tasksApi(): TasksApi
+    {
+        return new TasksApi($this->client);
     }
 
     /**

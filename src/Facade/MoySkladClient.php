@@ -38,6 +38,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\SalePlatforms\SalePlatformsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\SalesChannels\SalesChannelsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Services\ServicesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\StoresApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Tasks\TasksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\TaxRates\TaxRatesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Things\ThingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\UomsApi;
@@ -100,6 +101,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static CashiersApi cashiersApi()
  * @method static CounterpartiesApi counterpartiesApi()
  * @method static OrganizationsApi organizationsApi()
+ * @method static TasksApi tasksApi()
  * @method static ProductEndpoint products()
  * @method static BundleEndpoint bundles()
  * @method static ProductFolderEndpoint productFolders()
