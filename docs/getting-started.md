@@ -58,7 +58,7 @@ final readonly class CounterpartySyncService
 
 - `getProducts()` возвращает `ProductListDto`, внутри `rows` лежит `MoySkladDtoCollection<ProductDto>`.
 - `getProductById()` возвращает `ProductDto`.
-- `createProductBatch()` возвращает `MoySkladDtoCollection<ProductDto>`.
+- `createProductsBatch()` возвращает `MoySkladDtoCollection<ProductDto>`.
 - `deleteProduct()` возвращает `void`.
 
 Тот же принцип используется в документах, справочниках, metadata, позициях и файлах.

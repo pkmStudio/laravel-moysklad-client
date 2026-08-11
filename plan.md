@@ -49,11 +49,11 @@
 
 - `src/Api/Dictionaries`: 41 API-класс.
 - `src/Api/Documents`: 32 API-класса групп документов и общий document foundation.
-- Публичных методов нового API-слоя: 1186.
+- Публичных методов нового API-слоя: 1145.
 - Покрытых операций OpenAPI: 1141 из 1141.
-- DTO в `src/Api/*/*/DTOs`: 250.
+- DTO в `src/Api/*/*/DTOs`: 253.
 - Filter builders: 67.
-- Contract interfaces в `src/Api/*/*/Contracts`: 62.
+- Contract interfaces в `src/Api/*/*/Contracts`: 73.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -215,19 +215,23 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `./vendor/bin/pest` -> 427 тестов passed, 2 skipped, 1353 assertions.
+- `./vendor/bin/pest` -> актуальный полный прогон нужно выполнять перед релизом после каждого нового изменения.
 - `REMAP_OPENAPI_SPEC_PATH=/path/to/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api/OpenApiCoverageTest.php` должен подтверждать `1141/1141` operationId при наличии локального клона спеки.
 
 ## Release Hardening После Полного Coverage
 
-Полнота route coverage закрыта, но перед публичным релизом остаются задачи качества SDK:
+Статус: закрыто на 2026-08-11.
 
-- Довести `Contracts/*ApiInterface` до всех dictionaries, где они еще отсутствуют: `Bundles`, `Counterparties`, `Countries`, `Currencies`, `Organizations`, `ProductFolders`, `Products`, `Regions`, `Services`, `Stores`, `Uoms`.
-- Описать batch oneOf responses отдельными DTO для частичных ошибок: `BatchResultDto`, `DeleteRowResultDto`, `StateRowResultDto`.
-- Пройти generated PHPDoc и заменить generic-фразы на summary/description из OpenAPI там, где они плохо объясняют метод.
-- Добавить query validation helpers для частых ограничений Remap: `limit`, `expand` depth, `fields`, batch size.
-- Расширить contract-style тесты для batch delete, metadata states batch, files и positions по route manifest.
-- Продолжать наполнять `docs/` примерами по группам, если появятся реальные user сценарии.
+Выполнено:
+
+- Доведены `Contracts/*ApiInterface` до всех dictionary/document API-групп.
+- Добавлены batch oneOf DTO для частичных ошибок: `BatchResultDto`, `DeleteRowResultDto`, `StateRowResultDto`.
+- `MoySkladDtoCollection::fromBatchRows()` теперь сохраняет успешные строки как целевые DTO, а ошибки как row-result DTO.
+- Добавлены query validation helpers для ограничений Remap: `limit`, `offset`, `expand` depth, `fields`, batch size.
+- Расширены contract-style тесты для batch delete, metadata states batch, files, positions и общего `MoySkladApiInterface`.
+- Generated PHPDoc документов очищен от generic-фраз `Создает или выполняет` / `Обновляет или формирует`.
+- `StoresApi::getStoreMetadataAttributeById()` проверен по локальной OpenAPI-спецификации: операция `getStoreMetadataAttributeById` возвращает схему `AttributeMetaInfoList`, поэтому SDK оставляет `AttributeMetaInfoListDto`.
+- `docs/` обновлены под DTO-first SDK, optional Redis, query validation и batch row errors.
 
 ## Матрица покрытия OpenAPI
 
@@ -332,6 +336,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 Сейчас есть интерфейсы:
 
 - `MoySkladClientInterface`
+- `MoySkladApiInterface`
 - `MoySkladDtoInterface`
 - `MoySkladNotifierInterface`
 - `MoySkladRateLimiterInterface`
@@ -339,42 +344,17 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `MoySkladCacheRepositoryInterface`
 - `MoySkladPayloadSerializerInterface`
 - `MoySkladFilterInterface`
+- `MoySkladRouteRegistryInterface`
 
-Инфраструктурные extension points уже выделены в контракты и привязаны в service provider. Дальше нужно добавлять интерфейсы там, где пользователь пакета реально может подменять поведение API-групп, route manifest и batch/pagination сценариев.
+Инфраструктурные extension points выделены в контракты и привязаны в service provider. Все dictionary/document API-группы имеют собственный `*ApiInterface`, который наследует `MoySkladApiInterface`. Это дает пользователю пакета точку расширения для decorators, audit logging, тестовых doubles и domain-specific wrappers.
 
-### Нужно добавить
+### Возможные будущие extension points
 
-1. `MoySkladApiInterface`
-   - Маркерный интерфейс для всех group API классов.
-   - Нужен для типизации registry/factory и пользовательских decorators.
-
-2. Интерфейсы для крупных API-групп
-   - Например `ProductsApiInterface`, `CounterpartiesApiInterface`, `OrganizationsApiInterface`.
-   - Не обязательно делать их для всех 74 групп сразу вручную.
-   - Правило: когда группа реализуется, вместе с ней добавляется ее interface.
-   - API-класс должен `implements XxxApiInterface`.
-
-3. `MoySkladApiFactoryInterface`
-   - Создает API-группы из `MoySkladClientInterface`.
-   - Позволит пользователю пакета заменить конкретную группу на decorator или расширение.
-
-4. `MoySkladRouteRegistryInterface`
-   - Доступ к route manifest по `operationId`.
-   - Нужен для тестов полноты, debug tooling и будущего generic client.
-
-5. `MoySkladQueryBuilderInterface`
-   - Общий контракт для query builders, если появятся не только filter builders.
-   - Для текущих filter builders добавлен `MoySkladFilterInterface`.
-
-6. `MoySkladDtoFactoryInterface`
-   - Гидратация DTO по class-string или schema key.
-   - Полезно для пользовательских DTO/decorators, если стандартный DTO нужно заменить.
-
-7. `MoySkladPaginatorInterface`
-    - Для generic list routes и stream/iterate сценариев.
-
-8. `MoySkladBatchExecutorInterface`
-    - Для chunking batch payloads по 1000 элементов, retry частичных ошибок и единых batch сценариев.
+- `MoySkladApiFactoryInterface` - если понадобится отдельная фабрика API-групп вместо текущих SDK accessors.
+- `MoySkladQueryBuilderInterface` - если появятся query builders шире текущих filter builders.
+- `MoySkladDtoFactoryInterface` - если понадобится пользовательская подмена DTO-гидрации по schema key.
+- `MoySkladPaginatorInterface` - если появится generic iterator поверх всех list routes.
+- `MoySkladBatchExecutorInterface` - если будет добавлен общий chunking/retry executor для batch payloads.
 
 ### Где интерфейсы не нужны
 
@@ -394,9 +374,8 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
    - `MoySkladPayloadSerializerInterface`
    - `MoySkladFilterInterface`
 2. `MoySkladRouteRegistryInterface` и route manifest добавлены.
-3. Затем добавить `MoySkladApiFactoryInterface`.
-4. Затем добавлять group API interfaces вместе с каждой новой группой.
-5. Для уже сделанных групп добавить interfaces отдельными коммитами, не смешивая с новыми route groups.
+3. Group API interfaces добавлены для всех dictionary/document групп.
+4. Будущие generic factory/paginator/batch executor нужно добавлять только при появлении реального публичного сценария, чтобы не плодить пустые абстракции.
 
 ## Route manifest
 
@@ -454,7 +433,7 @@ DTO должны быть настоящими, а не пустыми загл�
   - `updatedBefore`
   - `createdAfter`
   - `createdBefore`
-- Нужно добавить экранирование значений filter, если в значении есть спецсимволы Remap.
+- Typed builders защищают строку filter от `;` и переносов в значениях, чтобы случайно не собрать второе условие. Сложные raw filter-строки пользователь может передавать вручную через параметр `filter`.
 - Общий контракт `MoySkladFilterInterface extends Stringable` добавлен, текущие filter builders его реализуют.
 
 ## Закрытые этапы покрытия
@@ -464,13 +443,10 @@ DTO должны быть настоящими, а не пустыми загл�
 Выполнено:
 
 - `StoresApi::getStoreMetadataAttributes()` покрывает OpenAPI-операцию `getStoreMetadataAttribute` через явный alias в тесте покрытия.
+- `StoresApi::getStoreMetadataAttributeById()` оставлен с `AttributeMetaInfoListDto`, потому что локальная OpenAPI-операция `getStoreMetadataAttributeById` ссылается на `AttributeMetaInfoList`.
 - `ProductsApi::getMetadata()` и `EmployeesApi::getEmployeeMetadata()` закрывают общий блок `common/metadata`.
 - Тест полноты сверяет все подключенные группы с локальной OpenAPI-спецификацией.
 - README обновлен под DTO-first слой и структуру по разделам OpenAPI.
-
-Осталось проверить отдельно:
-
-1. `StoresApi::getStoreMetadataAttributeById()` по OpenAPI и docs: сейчас возвращается `AttributeMetaInfoListDto`, потому что так было прочитано из схемы.
 
 ### Инфраструктура и manifest
 
@@ -505,53 +481,50 @@ DTO должны быть настоящими, а не пустыми загл�
 - `MoySkladResponseMode`.
 - Retry для `429`, внутреннего кода `1073` и `5xx`.
 - Circuit breaker для auth/server.
-- Redis rate/concurrency guards.
+- Optional Redis rate/concurrency guards.
 - Payload guard: max bytes и max array items.
+- Query validation для `limit`, `offset`, `expand`, `fields`, batch size.
+- Filter value guard для typed builders: `;` и переносы в значениях отклоняются до HTTP-запроса, raw filter можно передать строкой вручную.
 - Optional GET cache.
 - Events.
 - Null client.
+- Единая обработка batch row errors через `BatchResultDto`, `DeleteRowResultDto`, `StateRowResultDto`.
 
-Нужно проверить и усилить:
+Будущие улучшения, если появится публичный сценарий:
 
 - Единый paginator/iterator для всех list routes.
 - Общий batch executor с chunking по 1000.
-- Query builder с валидацией:
-  - `expand` depth <= 3;
-  - `fields` single value;
-  - `limit <= 100` при `expand/fields`, где это требуется документацией.
 - File download/redirect сценарии.
 - File upload payload convenience.
-- Единая обработка batch row errors.
 
 ## Документация
 
-README уже переведен на русский и обновлен под текущие `*Api()` accessors.
+README переведен на русский и обновлен под текущие `*Api()` accessors.
 
-Нужно добавить позже:
+`docs/` содержит:
 
-- полный список API-групп после route manifest;
-- migration guide с legacy endpoints на DTO API;
-- cookbook:
-  - создать товар;
-  - найти товар по артикулу через filter;
-  - создать контрагента со счетом;
-  - создать заказ покупателя с позициями;
-  - загрузить файл;
-  - пройти все страницы list route;
-  - выполнить batch create/update/delete.
+- быстрый старт;
+- основные концепции DTO, meta, filters, pagination, expand/fields, batch и files;
+- работу с документами, позициями, статусами и файлами;
+- полный index API-групп;
+- архитектуру SDK;
+- transport, retry, optional Redis, cache, circuit breaker, events;
+- migration guide с legacy endpoints на DTO API.
+
+Документацию дальше стоит расширять cookbook-примерами только под реальные пользовательские сценарии.
 
 ## Definition of Done для полного SDK
 
-SDK можно считать полным, когда:
+SDK считается полным по текущему плану, потому что:
 
 1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Api/Dictionaries`, `src/Api/Documents` или общем metadata-покрытии.
 2. Для каждой группы есть accessor в `MoySkladClientSdk` и facade PHPDoc.
 3. Для request/response body есть явные DTO или обоснованный shared/raw DTO.
 4. Для каждой группы с фильтрами есть filter builder.
 5. Route manifest test подтверждает отсутствие пропущенных операций.
-6. Все API route tests проходят.
-7. Legacy endpoints остаются совместимыми или имеют documented migration path.
-8. README и migration guide отражают фактическое покрытие.
+6. API route/contract tests проходят.
+7. Legacy endpoints остаются совместимыми и имеют documented migration path.
+8. README, docs index и migration guide отражают фактическое покрытие.
 
 ## Коммит-политика
 

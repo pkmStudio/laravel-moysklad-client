@@ -51,6 +51,7 @@ function remapRef(string $entity, string $id): array
 ## Фильтры
 
 Для частых фильтров есть typed builders. Для редких или новых полей используйте `where()`.
+Typed builders не дают собрать неоднозначное условие с `;` или переносами в значении. Если нужен полностью ручной Remap filter, передайте готовую строку в параметр `filter`.
 
 ```php
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter;
@@ -89,11 +90,18 @@ do {
 
 `expand` раскрывает meta-ссылки в полноценные объекты. По официальной документации expand применяется только при `limit <= 100`, максимальная глубина вложенности - `3`.
 
+SDK валидирует эти ограничения до HTTP-запроса:
+
+- `limit` и `offset` не могут быть отрицательными;
+- при `expand` или `fields` значение `limit` должно быть не больше `100`;
+- глубина каждого пути в `expand` не больше `3`;
+- `fields` принимает одно поле за раз.
+
 ```php
 $orders = MoySkladClient::customerOrdersApi()->getCustomerOrderList(
     limit: 100,
     expand: 'positions,agent,organization,state',
-    fields: 'id,name,agent,positions,state',
+    fields: 'id',
 );
 ```
 
@@ -107,11 +115,13 @@ Batch payload передается как `MoySkladDtoCollection`. Обычны�
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\ProductDto;
 
-$created = MoySkladClient::productsApi()->createProductBatch(new MoySkladDtoCollection([
+$created = MoySkladClient::productsApi()->createProductsBatch(new MoySkladDtoCollection([
     new ProductDto(name: 'Товар 1', article: 'SKU-1'),
     new ProductDto(name: 'Товар 2', article: 'SKU-2'),
 ]));
 ```
+
+Batch-ответы Remap могут быть частично успешными. Успешные строки гидратируются в целевой DTO, строки с ошибками остаются как `BatchResultDto`; для batch удаления используется `DeleteRowResultDto`, для batch статусов - `StateRowResultDto`.
 
 ## Файлы
 

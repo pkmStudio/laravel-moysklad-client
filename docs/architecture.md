@@ -36,9 +36,7 @@ API-класс остается в корне группы, потому что 
 
 ## Extension Contracts
 
-Там, где контракт уже добавлен, приложение может зависеть от `*ApiInterface` и подменять реализацию. Это нужно для расширений, декораторов, audit logging, domain-specific wrappers и тестов.
-
-Оставшийся release-hardening пункт: довести отсутствующие interfaces у части dictionaries до единого вида.
+Все dictionary/document API-группы имеют `*ApiInterface`, а каждый group API реализует общий `MoySkladApiInterface`. Приложение может зависеть от этих интерфейсов и подменять реализацию через Laravel container. Это нужно для расширений, декораторов, audit logging, domain-specific wrappers и тестов.
 
 ## Transport
 
@@ -46,7 +44,6 @@ API-класс остается в корне группы, потому что 
 
 - bearer token;
 - retry для `429`, rate-limit кода `1073` и `5xx`;
-- Redis throttle/funnel;
 - circuit breaker;
 - optional GET cache;
 - optional Redis rate/concurrency guards;

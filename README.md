@@ -30,7 +30,7 @@ SDK ориентируется на официальную OpenAPI-специф�
 
 ## Требования
 
-- PHP `^8.3`
+- PHP `^8.3 || ^8.4 || ^8.5`
 - Laravel components `^12.0 || ^13.0`
 - Redis опционален: нужен только для distributed rate/concurrency guards.
 
