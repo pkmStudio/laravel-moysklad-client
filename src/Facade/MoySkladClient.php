@@ -27,6 +27,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlanFolders\ProcessingPlanFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlans\ProcessingPlansApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingProcesses\ProcessingProcessesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
@@ -79,6 +80,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static EmployeesApi employeesApi()
  * @method static ProcessingPlanFoldersApi processingPlanFoldersApi()
  * @method static ProcessingPlansApi processingPlansApi()
+ * @method static ProcessingProcessesApi processingProcessesApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()

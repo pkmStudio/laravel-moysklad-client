@@ -182,6 +182,7 @@ final readonly class NomenclatureSyncService
 | `employeesApi()` | `employee` | сотрудники, доступы, права, роли, CRUD, batch create/delete |
 | `processingPlanFoldersApi()` | `processingplanfolder` | группы техкарт, metadata, CRUD, batch create/delete |
 | `processingPlansApi()` | `processingplan` | техкарты, metadata attributes, материалы, продукты, этапы, CRUD, batch create/delete |
+| `processingProcessesApi()` | `processingprocess` | техпроцессы, позиции техпроцесса, CRUD, batch create/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |
