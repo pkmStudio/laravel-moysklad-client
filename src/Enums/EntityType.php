@@ -29,6 +29,7 @@ enum EntityType: string
     case ProcessingPlan = 'processingplan';
     case ProcessingPlanFolder = 'processingplanfolder';
     case ProcessingProcess = 'processingprocess';
+    case ProcessingStage = 'processingstage';
     case PersonalDiscount = 'personaldiscount';
     case AccumulationDiscount = 'accumulationdiscount';
     case SpecialPriceDiscount = 'specialpricediscount';

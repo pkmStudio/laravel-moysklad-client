@@ -27,6 +27,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlanFolders\ProcessingPlanFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlans\ProcessingPlansApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingProcesses\ProcessingProcessesApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingStages\ProcessingStagesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
@@ -264,6 +265,14 @@ class MoySkladClientSdk
     public function processingProcessesApi(): ProcessingProcessesApi
     {
         return new ProcessingProcessesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с этапами производства.
+     */
+    public function processingStagesApi(): ProcessingStagesApi
+    {
+        return new ProcessingStagesApi($this->client);
     }
 
     /**
