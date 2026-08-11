@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient\Api\Dictionaries\Employees;
 
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\Contracts\EmployeesApiInterface;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\DTOs\EmployeeDto;
@@ -151,6 +152,21 @@ final readonly class EmployeesApi implements EmployeesApiInterface
         return MoySkladDtoCollection::fromRows(DeleteResultDto::class, $this->client->send(MoySkladRequest::post(
             EntityType::Employee->endpoint().'/delete',
             $employees,
+        ))->array());
+    }
+
+    /**
+     * Получает metadata сотрудников.
+     *
+     * Шаги:
+     * 1. Выполняет `GET entity/employee/metadata`.
+     * 2. Гидратирует metadata сотрудника и доп. поля.
+     * 3. Возвращает ответ как `MetadataDto`.
+     */
+    public function getEmployeeMetadata(): MetadataDto
+    {
+        return MetadataDto::fromArray($this->client->send(MoySkladRequest::get(
+            EntityType::Employee->endpoint().'/metadata',
         ))->array());
     }
 

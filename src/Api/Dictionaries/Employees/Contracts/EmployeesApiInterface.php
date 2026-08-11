@@ -6,6 +6,7 @@ namespace PkmStudio\MoySkladClient\Api\Dictionaries\Employees\Contracts;
 
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\DTOs\EmployeeDto;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\DTOs\EmployeeListDto;
@@ -46,6 +47,8 @@ interface EmployeesApiInterface extends MoySkladApiInterface
      * @return MoySkladDtoCollection<DeleteResultDto>
      */
     public function deleteEmployeesBatch(MoySkladDtoCollection $employees): MoySkladDtoCollection;
+
+    public function getEmployeeMetadata(): MetadataDto;
 
     public function getEmployeeSecurity(string $id): EmployeeSecurityDto;
 

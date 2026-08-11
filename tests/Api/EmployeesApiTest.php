@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaReferenceDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\Contracts\EmployeesApiInterface;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Employees\DTOs\EmployeeDto;
@@ -92,6 +93,18 @@ it('supports employee batch routes', function () {
 
     expect($created->all()[0])->toBeInstanceOf(EmployeeDto::class);
     expect($deleted->all()[0])->toBeInstanceOf(DeleteResultDto::class);
+});
+
+it('gets employee metadata', function () {
+    $this->client->willRespond('GET', 'entity/employee/metadata', [
+        'meta' => ['href' => 'https://api.moysklad.test/api/remap/1.2/entity/employee/metadata'],
+        'attributes' => [['id' => 'attr-1', 'name' => 'Табельный номер']],
+    ]);
+
+    $metadata = $this->api->getEmployeeMetadata();
+
+    expect($metadata)->toBeInstanceOf(MetadataDto::class);
+    expect($metadata->attributes[0]['name'])->toBe('Табельный номер');
 });
 
 it('supports employee security routes', function () {
