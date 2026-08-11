@@ -31,9 +31,9 @@
 - `src/Api/Dictionaries/{Group}` - API-класс справочника в корне группы;
 - `src/Api/Dictionaries/{Group}/DTOs` - DTO справочника;
 - `src/Api/Dictionaries/{Group}/Filters` - filter builders справочника;
-- `src/Api/Documents/{Group}` - будущий API-класс документа в корне группы;
-- `src/Api/Documents/{Group}/DTOs` - будущие DTO документа;
-- `src/Api/Documents/{Group}/Filters` - будущие filter builders документа.
+- `src/Api/Documents/{Group}` - API-класс документа в корне группы;
+- `src/Api/Documents/{Group}/DTOs` - DTO документа;
+- `src/Api/Documents/{Group}/Filters` - filter builders документа.
 
 Корень `src` оставлен для инфраструктуры Laravel-пакета:
 
@@ -46,11 +46,12 @@
 
 Текущие числа:
 
-- `src/Api/Dictionaries`: 41 API-классов.
-- Публичных методов нового API-слоя: 399.
-- Покрытых операций OpenAPI: 395.
-- Ручных DTO: 138.
-- Filter builders: 34.
+- `src/Api/Dictionaries`: 41 API-класс.
+- `src/Api/Documents`: 32 API-класса групп документов и общий document foundation.
+- Публичных методов нового API-слоя: 1145.
+- Покрытых операций OpenAPI: 1141 из 1141.
+- Ручных DTO: 230.
+- Filter builders: 67.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -99,6 +100,38 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `dictionaries/organizations`
 - `dictionaries/services`
 - `dictionaries/variants`
+- `documents/cashins`
+- `documents/cashouts`
+- `documents/commissionreportins`
+- `documents/commissionreportouts`
+- `documents/customerorders`
+- `documents/demands`
+- `documents/emissionorders`
+- `documents/enters`
+- `documents/factureins`
+- `documents/factureouts`
+- `documents/internalorders`
+- `documents/inventories`
+- `documents/invoiceins`
+- `documents/invoiceouts`
+- `documents/losses`
+- `documents/moves`
+- `documents/paymentins`
+- `documents/paymentouts`
+- `documents/prepaymentreturns`
+- `documents/prepayments`
+- `documents/processingorders`
+- `documents/processings`
+- `documents/productiontasks`
+- `documents/purchaseorders`
+- `documents/purchasereturns`
+- `documents/retaildemands`
+- `documents/retaildrawercashins`
+- `documents/retaildrawercashouts`
+- `documents/retailsalesreturns`
+- `documents/retailshifts`
+- `documents/salesreturns`
+- `documents/supplies`
 
 Для отдельных мест допускается явный alias имени SDK-метода к `operationId` OpenAPI, если имя SDK лучше отражает форму ответа. Сейчас `StoresApi::getStoreMetadataAttributes()` покрывает OpenAPI-операцию `getStoreMetadataAttribute`.
 
@@ -129,6 +162,38 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `processingStagesApi()`
 - `projectsApi()`
 - `tasksApi()`
+- `cashInsApi()`
+- `cashOutsApi()`
+- `commissionReportInsApi()`
+- `commissionReportOutsApi()`
+- `customerOrdersApi()`
+- `demandsApi()`
+- `emissionOrdersApi()`
+- `entersApi()`
+- `factureInsApi()`
+- `factureOutsApi()`
+- `internalOrdersApi()`
+- `inventoriesApi()`
+- `invoiceInsApi()`
+- `invoiceOutsApi()`
+- `lossesApi()`
+- `movesApi()`
+- `paymentInsApi()`
+- `paymentOutsApi()`
+- `prepaymentReturnsApi()`
+- `prepaymentsApi()`
+- `processingOrdersApi()`
+- `processingsApi()`
+- `productionTasksApi()`
+- `purchaseOrdersApi()`
+- `purchaseReturnsApi()`
+- `retailDemandsApi()`
+- `retailDrawerCashInsApi()`
+- `retailDrawerCashOutsApi()`
+- `retailSalesReturnsApi()`
+- `retailShiftsApi()`
+- `salesReturnsApi()`
+- `suppliesApi()`
 - `customEntitiesApi()`
 - `currenciesApi()`
 - `uomsApi()`
@@ -148,8 +213,8 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api` -> 236 тестов, 910 assertions.
-- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest` -> 300 тестов, 4463 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api` -> 358 тестов, 1273 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest` -> 423 теста, 4830 assertions.
 
 ## Матрица покрытия OpenAPI
 
@@ -157,7 +222,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 | Группа OpenAPI | Операций | Сейчас | Статус |
 |---|---:|---:|---|
-| `common/metadata` | 2 | 1 | частично |
+| `common/metadata` | 2 | 2 | закрыто |
 | `dictionaries/assortments` | 4 | 4 | закрыто |
 | `dictionaries/bonusprograms` | 6 | 6 | закрыто |
 | `dictionaries/bonustransactions` | 6 | 6 | закрыто |
@@ -199,38 +264,38 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 | `dictionaries/variants` | 11 | 11 | закрыто |
 | `dictionaries/webhooks` | 7 | 7 | закрыто |
 | `dictionaries/webhookstocks` | 7 | 7 | закрыто |
-| `documents/cashins` | 19 | 0 | не начато |
-| `documents/cashouts` | 19 | 0 | не начато |
-| `documents/commissionreportins` | 31 | 0 | не начато |
-| `documents/commissionreportouts` | 28 | 0 | не начато |
-| `documents/customerorders` | 31 | 0 | не начато |
-| `documents/demands` | 24 | 0 | не начато |
-| `documents/emissionorders` | 14 | 0 | не начато |
-| `documents/enters` | 29 | 0 | не начато |
-| `documents/factureins` | 19 | 0 | не начато |
-| `documents/factureouts` | 19 | 0 | не начато |
-| `documents/internalorders` | 26 | 0 | не начато |
-| `documents/inventories` | 30 | 0 | не начато |
-| `documents/invoiceins` | 28 | 0 | не начато |
-| `documents/invoiceouts` | 28 | 0 | не начато |
-| `documents/losses` | 24 | 0 | не начато |
-| `documents/moves` | 27 | 0 | не начато |
-| `documents/paymentins` | 23 | 0 | не начато |
-| `documents/paymentouts` | 23 | 0 | не начато |
-| `documents/prepaymentreturns` | 16 | 0 | не начато |
-| `documents/prepayments` | 1 | 0 | не начато |
-| `documents/processingorders` | 30 | 0 | не начато |
-| `documents/processings` | 35 | 0 | не начато |
-| `documents/productiontasks` | 2 | 0 | не начато |
-| `documents/purchaseorders` | 31 | 0 | не начато |
-| `documents/purchasereturns` | 29 | 0 | не начато |
-| `documents/retaildemands` | 25 | 0 | не начато |
-| `documents/retaildrawercashins` | 22 | 0 | не начато |
-| `documents/retaildrawercashouts` | 23 | 0 | не начато |
-| `documents/retailsalesreturns` | 23 | 0 | не начато |
-| `documents/retailshifts` | 13 | 0 | не начато |
-| `documents/salesreturns` | 24 | 0 | не начато |
-| `documents/supplies` | 29 | 0 | не начато |
+| `documents/cashins` | 19 | 19 | закрыто |
+| `documents/cashouts` | 19 | 19 | закрыто |
+| `documents/commissionreportins` | 31 | 31 | закрыто |
+| `documents/commissionreportouts` | 28 | 28 | закрыто |
+| `documents/customerorders` | 31 | 31 | закрыто |
+| `documents/demands` | 24 | 24 | закрыто |
+| `documents/emissionorders` | 14 | 14 | закрыто |
+| `documents/enters` | 29 | 29 | закрыто |
+| `documents/factureins` | 19 | 19 | закрыто |
+| `documents/factureouts` | 19 | 19 | закрыто |
+| `documents/internalorders` | 26 | 26 | закрыто |
+| `documents/inventories` | 30 | 30 | закрыто |
+| `documents/invoiceins` | 28 | 28 | закрыто |
+| `documents/invoiceouts` | 28 | 28 | закрыто |
+| `documents/losses` | 24 | 24 | закрыто |
+| `documents/moves` | 27 | 27 | закрыто |
+| `documents/paymentins` | 23 | 23 | закрыто |
+| `documents/paymentouts` | 23 | 23 | закрыто |
+| `documents/prepaymentreturns` | 16 | 16 | закрыто |
+| `documents/prepayments` | 1 | 1 | закрыто |
+| `documents/processingorders` | 30 | 30 | закрыто |
+| `documents/processings` | 35 | 35 | закрыто |
+| `documents/productiontasks` | 2 | 2 | закрыто |
+| `documents/purchaseorders` | 31 | 31 | закрыто |
+| `documents/purchasereturns` | 29 | 29 | закрыто |
+| `documents/retaildemands` | 25 | 25 | закрыто |
+| `documents/retaildrawercashins` | 22 | 22 | закрыто |
+| `documents/retaildrawercashouts` | 23 | 23 | закрыто |
+| `documents/retailsalesreturns` | 23 | 23 | закрыто |
+| `documents/retailshifts` | 13 | 13 | закрыто |
+| `documents/salesreturns` | 24 | 24 | закрыто |
+| `documents/supplies` | 29 | 29 | закрыто |
 
 ## Архитектурный принцип
 
@@ -379,137 +444,44 @@ DTO должны быть настоящими, а не пустыми загл�
 - Нужно добавить экранирование значений filter, если в значении есть спецсимволы Remap.
 - Общий контракт `MoySkladFilterInterface extends Stringable` добавлен, текущие filter builders его реализуют.
 
-## Порядок следующих работ
+## Закрытые этапы покрытия
 
-### Блок 0. Контроль текущего слоя
+### Контроль текущего слоя
 
 Выполнено:
 
 - `StoresApi::getStoreMetadataAttributes()` покрывает OpenAPI-операцию `getStoreMetadataAttribute` через явный alias в тесте покрытия.
-- Тест полноты для уже закрытых групп добавлен: OpenAPI `operationId` группы должен совпадать с методами API-класса или явным alias в тесте.
+- `ProductsApi::getMetadata()` и `EmployeesApi::getEmployeeMetadata()` закрывают общий блок `common/metadata`.
+- Тест полноты сверяет все подключенные группы с локальной OpenAPI-спецификацией.
 - README обновлен под DTO-first слой и структуру по разделам OpenAPI.
 
 Осталось проверить отдельно:
 
 1. `StoresApi::getStoreMetadataAttributeById()` по OpenAPI и docs: сейчас возвращается `AttributeMetaInfoListDto`, потому что так было прочитано из схемы.
 
-### Блок 1. Интерфейсы инфраструктуры
-
-Выполнено:
-
-- `MoySkladRateLimiterInterface`.
-- `MoySkladCircuitBreakerInterface`.
-- `MoySkladCacheRepositoryInterface`.
-- `MoySkladPayloadSerializerInterface`.
-- `MoySkladFilterInterface`.
-- Тесты на binding в service provider.
-
-### Блок 2. Route manifest и тест полноты
+### Инфраструктура и manifest
 
 Выполнено:
 
 - Добавлен `bin/build-remap-route-manifest.php`.
-- Сформирован committed manifest `resources/remap-1.2/routes.php`.
+- Сформирован committed manifest `resources/remap-1.2/routes.php` на `1141` операций.
 - Добавлен `MoySkladRouteRegistryInterface` и default registry.
-- Добавлен тест:
-  - OpenAPI operations count = manifest operations count.
-  - manifest method/path/group совпадают с локальной OpenAPI-спецификацией.
-  - route registry возвращает операции по `operationId` и группе.
+- Добавлены инфраструктурные интерфейсы для rate limiter, circuit breaker, cache, payload serializer и filter builders.
 
-Осталось в следующих блоках:
+### Справочники
 
-1. Использовать manifest для выбора следующей незакрытой группы.
-2. Добавить статус групп в manifest или отдельный coverage report, если понадобится автоматическая отчетность.
+Выполнено:
 
-### Блок 3. Оставшиеся простые справочники
+- Все `41` группы `dictionaries/*` закрыты по `operationId` OpenAPI.
+- Для групп добавлены API-классы, DTO/List DTO, filter builders, interfaces, accessors и route/hydration tests.
 
-Приоритет: закрыть справочники без сложных позиций документов.
+### Документы
 
-1. `dictionaries/saleplatforms` - 2 операции.
-2. `dictionaries/labels` - 1 операция.
-3. `dictionaries/notifications` - 2 операции.
-4. `dictionaries/usersettings` - 2 операции.
+Выполнено:
 
-Критерий готовности каждой группы:
-
-- API class.
-- Interface для API class.
-- DTO/list DTO в подпапке `DTOs`.
-- Filter в подпапке `Filters`, если есть фильтруемые поля.
-- Accessor в SDK/facade.
-- Route tests.
-- DTO hydration tests.
-- Коммит на русском.
-
-### Блок 4. Сотрудники и права
-
-1. `dictionaries/employees` - 17 операций.
-2. Security DTO.
-3. Role DTO.
-4. Activate/deactivate/reset password operations.
-5. Проверить, какие методы требуют нестандартные payload/response.
-
-### Блок 5. Договоры, проекты, задачи и производство
-
-1. `dictionaries/contracts` - 16 операций.
-2. `dictionaries/projects` - 13 операций.
-3. `dictionaries/tasks` - 19 операций.
-4. `dictionaries/processingPlanFolders` - 8 операций.
-5. `dictionaries/processingplans` - 28 операций.
-6. `dictionaries/processingprocesses` - 14 операций.
-7. `dictionaries/processingstages` - 7 операций.
-
-### Блок 6. Документы первой очереди
-
-Начать с документов, которые уже есть в legacy/business сценариях.
-
-1. `documents/customerorders` - 31 операция.
-2. `documents/purchaseorders` - 31 операция.
-3. `documents/internalorders` - 26 операций.
-4. `documents/demands` - 24 операции.
-5. `documents/supplies` - 29 операций.
-
-Для каждого документа почти всегда нужны:
-
-- основной DTO документа;
-- list DTO;
-- metadata DTO;
-- state DTO/metadata state operations;
-- positions DTO/list;
-- files, если есть;
-- template method, если есть;
-- batch create/update/delete;
-- filter builder.
-
-### Блок 7. Остальные документы
-
-1. `documents/cashins` - 19 операций.
-2. `documents/cashouts` - 19 операций.
-3. `documents/paymentins` - 23 операции.
-4. `documents/paymentouts` - 23 операции.
-5. `documents/invoiceins` - 28 операций.
-6. `documents/invoiceouts` - 28 операций.
-7. `documents/commissionreportins` - 31 операция.
-8. `documents/commissionreportouts` - 28 операций.
-9. `documents/enters` - 29 операций.
-10. `documents/moves` - 27 операций.
-11. `documents/losses` - 24 операции.
-12. `documents/inventories` - 30 операций.
-13. `documents/purchasereturns` - 29 операций.
-14. `documents/salesreturns` - 24 операции.
-15. `documents/retaildemands` - 25 операций.
-16. `documents/retaildrawercashins` - 22 операции.
-17. `documents/retaildrawercashouts` - 23 операции.
-18. `documents/retailsalesreturns` - 23 операции.
-19. `documents/retailshifts` - 13 операций.
-20. `documents/factureins` - 19 операций.
-21. `documents/factureouts` - 19 операций.
-22. `documents/prepaymentreturns` - 16 операций.
-23. `documents/prepayments` - 1 операция.
-24. `documents/emissionorders` - 14 операций.
-25. `documents/processingorders` - 30 операций.
-26. `documents/processings` - 35 операций.
-27. `documents/productiontasks` - 2 операции.
+- Все `32` группы `documents/*` закрыты по `operationId` OpenAPI.
+- Добавлен общий document foundation: DTO-гидратация, list DTO, `EventNoteDto`, общий `DocumentFilter`, общий executor.
+- Для документов добавлены предметные DTO из OpenAPI schemas, позиции/материалы/продукты/list DTO, filter builders, interfaces, accessors и smoke route tests.
 
 ## Транспорт и ограничения API
 
@@ -558,7 +530,7 @@ README уже переведен на русский и обновлен под 
 
 SDK можно считать полным, когда:
 
-1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Api/Dictionaries` или `src/Api/Documents`.
+1. Все `1141` `operationId` из локальной OpenAPI-спецификации имеют публичный метод в `src/Api/Dictionaries`, `src/Api/Documents` или общем metadata-покрытии.
 2. Для каждой группы есть accessor в `MoySkladClientSdk` и facade PHPDoc.
 3. Для request/response body есть явные DTO или обоснованный shared/raw DTO.
 4. Для каждой группы с фильтрами есть filter builder.

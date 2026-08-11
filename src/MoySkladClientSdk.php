@@ -45,6 +45,38 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\UserSettings\UserSettingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\WebhookStocks\WebhookStocksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
+use PkmStudio\MoySkladClient\Api\Documents\CashIns\CashInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CashOuts\CashOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\CommissionReportInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\CommissionReportOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CustomerOrders\CustomerOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Demands\DemandsApi;
+use PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\EmissionOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Enters\EntersApi;
+use PkmStudio\MoySkladClient\Api\Documents\FactureIns\FactureInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\FactureOuts\FactureOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\InternalOrders\InternalOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Inventories\InventoriesApi;
+use PkmStudio\MoySkladClient\Api\Documents\InvoiceIns\InvoiceInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\InvoiceOuts\InvoiceOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Losses\LossesApi;
+use PkmStudio\MoySkladClient\Api\Documents\Moves\MovesApi;
+use PkmStudio\MoySkladClient\Api\Documents\PaymentIns\PaymentInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\PaymentOuts\PaymentOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\PrepaymentReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Prepayments\PrepaymentsApi;
+use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\ProcessingOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Processings\ProcessingsApi;
+use PkmStudio\MoySkladClient\Api\Documents\ProductionTasks\ProductionTasksApi;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\PurchaseOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\PurchaseReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDemands\RetailDemandsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDrawerCashIns\RetailDrawerCashInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDrawerCashOuts\RetailDrawerCashOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailSalesReturns\RetailSalesReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailShifts\RetailShiftsApi;
+use PkmStudio\MoySkladClient\Api\Documents\SalesReturns\SalesReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Supplies\SuppliesApi;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\CounterpartyEndpoint;
@@ -411,6 +443,263 @@ class MoySkladClientSdk
     public function tasksApi(): TasksApi
     {
         return new TasksApi($this->client);
+    }
+
+
+    /**
+     * Возвращает SDK-style API для работы с приходными ордерами.
+     */
+    public function cashInsApi(): CashInsApi
+    {
+        return new CashInsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с расходными ордерами.
+     */
+    public function cashOutsApi(): CashOutsApi
+    {
+        return new CashOutsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с полученными отчетами комиссионера.
+     */
+    public function commissionReportInsApi(): CommissionReportInsApi
+    {
+        return new CommissionReportInsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с выданными отчетами комиссионера.
+     */
+    public function commissionReportOutsApi(): CommissionReportOutsApi
+    {
+        return new CommissionReportOutsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с заказами покупателя.
+     */
+    public function customerOrdersApi(): CustomerOrdersApi
+    {
+        return new CustomerOrdersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с отгрузками.
+     */
+    public function demandsApi(): DemandsApi
+    {
+        return new DemandsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с заказами на эмиссию кодов маркировки.
+     */
+    public function emissionOrdersApi(): EmissionOrdersApi
+    {
+        return new EmissionOrdersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с оприходованиями.
+     */
+    public function entersApi(): EntersApi
+    {
+        return new EntersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с полученными счетами-фактурами.
+     */
+    public function factureInsApi(): FactureInsApi
+    {
+        return new FactureInsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с выданными счетами-фактурами.
+     */
+    public function factureOutsApi(): FactureOutsApi
+    {
+        return new FactureOutsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с внутренними заказами.
+     */
+    public function internalOrdersApi(): InternalOrdersApi
+    {
+        return new InternalOrdersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с инвентаризациями.
+     */
+    public function inventoriesApi(): InventoriesApi
+    {
+        return new InventoriesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с счетами поставщика.
+     */
+    public function invoiceInsApi(): InvoiceInsApi
+    {
+        return new InvoiceInsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с счетами покупателю.
+     */
+    public function invoiceOutsApi(): InvoiceOutsApi
+    {
+        return new InvoiceOutsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с списаниями.
+     */
+    public function lossesApi(): LossesApi
+    {
+        return new LossesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с перемещениями.
+     */
+    public function movesApi(): MovesApi
+    {
+        return new MovesApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с входящими платежами.
+     */
+    public function paymentInsApi(): PaymentInsApi
+    {
+        return new PaymentInsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с исходящими платежами.
+     */
+    public function paymentOutsApi(): PaymentOutsApi
+    {
+        return new PaymentOutsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с возвратами предоплат.
+     */
+    public function prepaymentReturnsApi(): PrepaymentReturnsApi
+    {
+        return new PrepaymentReturnsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с предоплатами.
+     */
+    public function prepaymentsApi(): PrepaymentsApi
+    {
+        return new PrepaymentsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с заказами на производство.
+     */
+    public function processingOrdersApi(): ProcessingOrdersApi
+    {
+        return new ProcessingOrdersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с техоперациями.
+     */
+    public function processingsApi(): ProcessingsApi
+    {
+        return new ProcessingsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с производственными заданиями.
+     */
+    public function productionTasksApi(): ProductionTasksApi
+    {
+        return new ProductionTasksApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с заказами поставщику.
+     */
+    public function purchaseOrdersApi(): PurchaseOrdersApi
+    {
+        return new PurchaseOrdersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с возвратами поставщику.
+     */
+    public function purchaseReturnsApi(): PurchaseReturnsApi
+    {
+        return new PurchaseReturnsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с розничными продажами.
+     */
+    public function retailDemandsApi(): RetailDemandsApi
+    {
+        return new RetailDemandsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с внесениями денег в кассу.
+     */
+    public function retailDrawerCashInsApi(): RetailDrawerCashInsApi
+    {
+        return new RetailDrawerCashInsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с выплатами денег из кассы.
+     */
+    public function retailDrawerCashOutsApi(): RetailDrawerCashOutsApi
+    {
+        return new RetailDrawerCashOutsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с розничными возвратами.
+     */
+    public function retailSalesReturnsApi(): RetailSalesReturnsApi
+    {
+        return new RetailSalesReturnsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с розничными сменами.
+     */
+    public function retailShiftsApi(): RetailShiftsApi
+    {
+        return new RetailShiftsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с возвратами покупателя.
+     */
+    public function salesReturnsApi(): SalesReturnsApi
+    {
+        return new SalesReturnsApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с приемками.
+     */
+    public function suppliesApi(): SuppliesApi
+    {
+        return new SuppliesApi($this->client);
     }
 
     /**

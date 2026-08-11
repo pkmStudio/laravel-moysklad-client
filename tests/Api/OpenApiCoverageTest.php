@@ -43,13 +43,46 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\UserSettings\UserSettingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\WebhookStocks\WebhookStocksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
+use PkmStudio\MoySkladClient\Api\Documents\CashIns\CashInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CashOuts\CashOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\CommissionReportInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\CommissionReportOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CustomerOrders\CustomerOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Demands\DemandsApi;
+use PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\EmissionOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Enters\EntersApi;
+use PkmStudio\MoySkladClient\Api\Documents\FactureIns\FactureInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\FactureOuts\FactureOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\InternalOrders\InternalOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Inventories\InventoriesApi;
+use PkmStudio\MoySkladClient\Api\Documents\InvoiceIns\InvoiceInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\InvoiceOuts\InvoiceOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Losses\LossesApi;
+use PkmStudio\MoySkladClient\Api\Documents\Moves\MovesApi;
+use PkmStudio\MoySkladClient\Api\Documents\PaymentIns\PaymentInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\PaymentOuts\PaymentOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\PrepaymentReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Prepayments\PrepaymentsApi;
+use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\ProcessingOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Processings\ProcessingsApi;
+use PkmStudio\MoySkladClient\Api\Documents\ProductionTasks\ProductionTasksApi;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\PurchaseOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\PurchaseReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDemands\RetailDemandsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDrawerCashIns\RetailDrawerCashInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDrawerCashOuts\RetailDrawerCashOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailSalesReturns\RetailSalesReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailShifts\RetailShiftsApi;
+use PkmStudio\MoySkladClient\Api\Documents\SalesReturns\SalesReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Supplies\SuppliesApi;
 
 /**
- * @return array<string, class-string>
+ * @return array<string, class-string|array<int, class-string>>
  */
 function implementedOpenApiGroups(): array
 {
     return [
+        'common/metadata' => [ProductsApi::class, EmployeesApi::class],
         'dictionaries/assortments' => AssortmentsApi::class,
         'dictionaries/products' => ProductsApi::class,
         'dictionaries/productFolders' => ProductFoldersApi::class,
@@ -91,6 +124,38 @@ function implementedOpenApiGroups(): array
         'dictionaries/counterparties' => CounterpartiesApi::class,
         'dictionaries/organizations' => OrganizationsApi::class,
         'dictionaries/tasks' => TasksApi::class,
+        'documents/cashins' => CashInsApi::class,
+        'documents/cashouts' => CashOutsApi::class,
+        'documents/commissionreportins' => CommissionReportInsApi::class,
+        'documents/commissionreportouts' => CommissionReportOutsApi::class,
+        'documents/customerorders' => CustomerOrdersApi::class,
+        'documents/demands' => DemandsApi::class,
+        'documents/emissionorders' => EmissionOrdersApi::class,
+        'documents/enters' => EntersApi::class,
+        'documents/factureins' => FactureInsApi::class,
+        'documents/factureouts' => FactureOutsApi::class,
+        'documents/internalorders' => InternalOrdersApi::class,
+        'documents/inventories' => InventoriesApi::class,
+        'documents/invoiceins' => InvoiceInsApi::class,
+        'documents/invoiceouts' => InvoiceOutsApi::class,
+        'documents/losses' => LossesApi::class,
+        'documents/moves' => MovesApi::class,
+        'documents/paymentins' => PaymentInsApi::class,
+        'documents/paymentouts' => PaymentOutsApi::class,
+        'documents/prepaymentreturns' => PrepaymentReturnsApi::class,
+        'documents/prepayments' => PrepaymentsApi::class,
+        'documents/processingorders' => ProcessingOrdersApi::class,
+        'documents/processings' => ProcessingsApi::class,
+        'documents/productiontasks' => ProductionTasksApi::class,
+        'documents/purchaseorders' => PurchaseOrdersApi::class,
+        'documents/purchasereturns' => PurchaseReturnsApi::class,
+        'documents/retaildemands' => RetailDemandsApi::class,
+        'documents/retaildrawercashins' => RetailDrawerCashInsApi::class,
+        'documents/retaildrawercashouts' => RetailDrawerCashOutsApi::class,
+        'documents/retailsalesreturns' => RetailSalesReturnsApi::class,
+        'documents/retailshifts' => RetailShiftsApi::class,
+        'documents/salesreturns' => SalesReturnsApi::class,
+        'documents/supplies' => SuppliesApi::class,
     ];
 }
 
@@ -110,7 +175,8 @@ it('covers every OpenAPI operationId for implemented groups', function () {
     foreach (implementedOpenApiGroups() as $groupPath => $apiClass) {
         $operationIds = operationIdsFromOpenApiGroup($pathsPath.'/'.$groupPath);
         $operationIds = operationIdsCoveredByAliases($groupPath, $operationIds);
-        $publicMethods = publicApiMethods($apiClass);
+        $apiClasses = is_array($apiClass) ? $apiClass : [$apiClass];
+        $publicMethods = publicApiMethods(...$apiClasses);
 
         $missing = array_values(array_diff($operationIds, $publicMethods));
 
@@ -118,7 +184,7 @@ it('covers every OpenAPI operationId for implemented groups', function () {
         expect($missing)->toBeEmpty(sprintf(
             'Группа %s не покрыта методами %s: %s',
             $groupPath,
-            $apiClass,
+            implode(', ', $apiClasses),
             implode(', ', $missing),
         ));
     }
@@ -174,15 +240,22 @@ function operationIdsCoveredByAliases(string $groupPath, array $operationIds): a
 }
 
 /**
- * @param class-string $apiClass
+ * @param class-string ...$apiClasses
  * @return array<int, string>
  */
-function publicApiMethods(string $apiClass): array
+function publicApiMethods(string ...$apiClasses): array
 {
-    $methods = array_map(
-        static fn (ReflectionMethod $method): string => $method->getName(),
-        (new ReflectionClass($apiClass))->getMethods(ReflectionMethod::IS_PUBLIC),
-    );
+    $methods = [];
+
+    foreach ($apiClasses as $apiClass) {
+        array_push(
+            $methods,
+            ...array_map(
+                static fn (ReflectionMethod $method): string => $method->getName(),
+                (new ReflectionClass($apiClass))->getMethods(ReflectionMethod::IS_PUBLIC),
+            ),
+        );
+    }
 
     $methods = array_filter(
         $methods,

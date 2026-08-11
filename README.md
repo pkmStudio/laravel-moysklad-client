@@ -157,7 +157,7 @@ final readonly class NomenclatureSyncService
 
 ## DTO-first API
 
-Новый слой разложен по разделам OpenAPI внутри `PkmStudio\MoySkladClient\Api\*`: `Api\Dictionaries\*` и позже `Api\Documents\*`. Внутри каждой группы API-класс лежит в корне группы, DTO в `DTOs`, фильтры в `Filters`. Имена методов ориентированы на `operationId` из OpenAPI и официальную SDK там, где она покрывает группу, но вместо `Model/*` используются DTO пакета.
+Новый слой разложен по разделам OpenAPI внутри `PkmStudio\MoySkladClient\Api\*`: `Api\Dictionaries\*` и `Api\Documents\*`. Внутри каждой группы API-класс лежит в корне группы, DTO в `DTOs`, фильтры в `Filters`. Имена методов ориентированы на `operationId` из OpenAPI и официальную SDK там, где она покрывает группу, но вместо `Model/*` используются DTO пакета.
 
 | Accessor | Entity | Покрытие |
 |---|---|---|
@@ -202,6 +202,38 @@ final readonly class NomenclatureSyncService
 | `counterpartiesApi()` | `counterparty` | контрагенты, metadata, счета, контактные лица, события, файлы |
 | `organizationsApi()` | `organization` | юрлица, metadata attributes, счета, batch операции |
 | `tasksApi()` | `task` | задачи, типы задач, комментарии, CRUD, batch create/delete |
+| `cashInsApi()` | `cashin` | приходные ордера, metadata/states, CRUD, batch |
+| `cashOutsApi()` | `cashout` | расходные ордера, metadata/states, CRUD, batch |
+| `commissionReportInsApi()` | `commissionreportin` | полученные отчеты комиссионера, позиции/возвраты, metadata/states |
+| `commissionReportOutsApi()` | `commissionreportout` | выданные отчеты комиссионера, позиции, файлы, metadata/states |
+| `customerOrdersApi()` | `customerorder` | заказы покупателя, позиции, заметки, metadata/states |
+| `demandsApi()` | `demand` | отгрузки, позиции, metadata/states |
+| `emissionOrdersApi()` | `emissionorder` | заказы на эмиссию, позиции |
+| `entersApi()` | `enter` | оприходования, позиции, файлы, metadata/states |
+| `factureInsApi()` | `facturein` | полученные счета-фактуры, metadata/states |
+| `factureOutsApi()` | `factureout` | выданные счета-фактуры, metadata/states |
+| `internalOrdersApi()` | `internalorder` | внутренние заказы, позиции, metadata/states |
+| `inventoriesApi()` | `inventory` | инвентаризации, позиции, файлы, metadata/states, recalculation RPC |
+| `invoiceInsApi()` | `invoicein` | счета поставщика, позиции, файлы, metadata/states |
+| `invoiceOutsApi()` | `invoiceout` | счета покупателю, позиции, файлы, metadata/states |
+| `lossesApi()` | `loss` | списания, позиции, metadata/states |
+| `movesApi()` | `move` | перемещения, позиции, файлы, metadata/states |
+| `paymentInsApi()` | `paymentin` | входящие платежи, файлы, metadata/states |
+| `paymentOutsApi()` | `paymentout` | исходящие платежи, файлы, metadata/states |
+| `prepaymentReturnsApi()` | `prepaymentreturn` | возвраты предоплат, позиции, metadata/states |
+| `prepaymentsApi()` | `prepayment` | metadata attributes предоплат |
+| `processingOrdersApi()` | `processingorder` | заказы на производство, позиции, файлы, metadata/states |
+| `processingsApi()` | `processing` | техоперации, материалы, продукты, файлы, metadata/states |
+| `productionTasksApi()` | `productiontask` | metadata attributes производственных заданий |
+| `purchaseOrdersApi()` | `purchaseorder` | заказы поставщику, позиции, заметки, metadata/states |
+| `purchaseReturnsApi()` | `purchasereturn` | возвраты поставщику, позиции, файлы, metadata/states |
+| `retailDemandsApi()` | `retaildemand` | розничные продажи, позиции, metadata/states |
+| `retailDrawerCashInsApi()` | `retaildrawercashin` | внесения денег в кассу, файлы, metadata/states |
+| `retailDrawerCashOutsApi()` | `retaildrawercashout` | выплаты денег из кассы, файлы, metadata/states |
+| `retailSalesReturnsApi()` | `retailsalesreturn` | розничные возвраты, позиции, metadata/states |
+| `retailShiftsApi()` | `retailshift` | розничные смены, metadata |
+| `salesReturnsApi()` | `salesreturn` | возвраты покупателя, позиции, metadata/states |
+| `suppliesApi()` | `supply` | приемки, позиции, файлы, metadata/states |
 
 Фильтры лежат внутри своей группы, например `PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter`. Они явно описывают частые поля из документации МойСклад и оставляют `where($field, $operator, $value)` для редких условий и новых полей API.
 

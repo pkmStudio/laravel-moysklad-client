@@ -46,6 +46,38 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\UserSettings\UserSettingsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Variants\VariantsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\WebhookStocks\WebhookStocksApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Webhooks\WebhooksApi;
+use PkmStudio\MoySkladClient\Api\Documents\CashIns\CashInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CashOuts\CashOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\CommissionReportInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\CommissionReportOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CustomerOrders\CustomerOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Demands\DemandsApi;
+use PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\EmissionOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Enters\EntersApi;
+use PkmStudio\MoySkladClient\Api\Documents\FactureIns\FactureInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\FactureOuts\FactureOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\InternalOrders\InternalOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Inventories\InventoriesApi;
+use PkmStudio\MoySkladClient\Api\Documents\InvoiceIns\InvoiceInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\InvoiceOuts\InvoiceOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Losses\LossesApi;
+use PkmStudio\MoySkladClient\Api\Documents\Moves\MovesApi;
+use PkmStudio\MoySkladClient\Api\Documents\PaymentIns\PaymentInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\PaymentOuts\PaymentOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\PrepaymentReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Prepayments\PrepaymentsApi;
+use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\ProcessingOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\Processings\ProcessingsApi;
+use PkmStudio\MoySkladClient\Api\Documents\ProductionTasks\ProductionTasksApi;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\PurchaseOrdersApi;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\PurchaseReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDemands\RetailDemandsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDrawerCashIns\RetailDrawerCashInsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailDrawerCashOuts\RetailDrawerCashOutsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailSalesReturns\RetailSalesReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\RetailShifts\RetailShiftsApi;
+use PkmStudio\MoySkladClient\Api\Documents\SalesReturns\SalesReturnsApi;
+use PkmStudio\MoySkladClient\Api\Documents\Supplies\SuppliesApi;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\BundleEndpoint;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\CounterpartyEndpoint;
 use PkmStudio\MoySkladClient\Legacy\Endpoints\CustomerOrderEndpoint;
@@ -102,6 +134,38 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static CounterpartiesApi counterpartiesApi()
  * @method static OrganizationsApi organizationsApi()
  * @method static TasksApi tasksApi()
+ * @method static CashInsApi cashInsApi()
+ * @method static CashOutsApi cashOutsApi()
+ * @method static CommissionReportInsApi commissionReportInsApi()
+ * @method static CommissionReportOutsApi commissionReportOutsApi()
+ * @method static CustomerOrdersApi customerOrdersApi()
+ * @method static DemandsApi demandsApi()
+ * @method static EmissionOrdersApi emissionOrdersApi()
+ * @method static EntersApi entersApi()
+ * @method static FactureInsApi factureInsApi()
+ * @method static FactureOutsApi factureOutsApi()
+ * @method static InternalOrdersApi internalOrdersApi()
+ * @method static InventoriesApi inventoriesApi()
+ * @method static InvoiceInsApi invoiceInsApi()
+ * @method static InvoiceOutsApi invoiceOutsApi()
+ * @method static LossesApi lossesApi()
+ * @method static MovesApi movesApi()
+ * @method static PaymentInsApi paymentInsApi()
+ * @method static PaymentOutsApi paymentOutsApi()
+ * @method static PrepaymentReturnsApi prepaymentReturnsApi()
+ * @method static PrepaymentsApi prepaymentsApi()
+ * @method static ProcessingOrdersApi processingOrdersApi()
+ * @method static ProcessingsApi processingsApi()
+ * @method static ProductionTasksApi productionTasksApi()
+ * @method static PurchaseOrdersApi purchaseOrdersApi()
+ * @method static PurchaseReturnsApi purchaseReturnsApi()
+ * @method static RetailDemandsApi retailDemandsApi()
+ * @method static RetailDrawerCashInsApi retailDrawerCashInsApi()
+ * @method static RetailDrawerCashOutsApi retailDrawerCashOutsApi()
+ * @method static RetailSalesReturnsApi retailSalesReturnsApi()
+ * @method static RetailShiftsApi retailShiftsApi()
+ * @method static SalesReturnsApi salesReturnsApi()
+ * @method static SuppliesApi suppliesApi()
  * @method static ProductEndpoint products()
  * @method static BundleEndpoint bundles()
  * @method static ProductFolderEndpoint productFolders()
