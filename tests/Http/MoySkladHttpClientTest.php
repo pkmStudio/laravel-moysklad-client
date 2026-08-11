@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Redis;
 use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladApiDisabledException;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
@@ -92,4 +93,13 @@ it('throws when the local Redis throttle denies a slot on every attempt', functi
         ->toThrow(MoySkladException::class);
 
     Http::assertNothingSent();
+});
+
+it('falls back to pass-through rate limiter when auto Redis guard is unavailable', function () {
+    Redis::shouldReceive('throttle')->once()->andThrow(new RuntimeException('redis is down'));
+    Redis::shouldReceive('funnel')->never();
+    Http::fake(['*' => Http::response(['id' => 'p-1'], 200)]);
+
+    expect($this->client->get('entity/product'))->toBe(['id' => 'p-1']);
+    Http::assertSentCount(1);
 });

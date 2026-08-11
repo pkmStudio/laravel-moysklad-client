@@ -9,7 +9,7 @@
 - [Документы](documents.md) - заказ покупателя, позиции, статусы, файлы и важные правила update.
 - [API index](api-index.md) - какие accessor-методы есть и к каким разделам Remap они относятся.
 - [Архитектура](architecture.md) - как разложены `Api`, `DTOs`, `Filters`, `Contracts`, transport и legacy.
-- [Transport](transport.md) - retry, Redis guards, cache, circuit breaker, queue middleware и events.
+- [Transport](transport.md) - retry, optional Redis guards, cache, circuit breaker, queue middleware и events.
 - [Миграция](migration.md) - как переходить со старых `products()`/`customerOrders()` на DTO-first `*Api()`.
 
 ## Официальные Источники

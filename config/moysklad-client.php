@@ -47,12 +47,15 @@ return [
      * Если X-RateLimit-Remaining опускается до порогового значения, клиент сам засыпает
      * до получения 429 (проактивное торможение).
      *
-     * redis_requests / redis_window - параметры Redis::throttle, защищают от параллельных
-     * запросов нескольких воркеров одного процесса. Требует настроенное Redis-соединение,
-     * доступное Illuminate\Support\Facades\Redis (для throttle нужен именно Redis, а не
-     * произвольный cache-драйвер).
+     * driver:
+     * - auto: использовать Redis limiter, если illuminate/redis доступен, иначе pass-through.
+     * - redis: требовать Redis limiter и падать с понятной ошибкой, если Redis-пакет недоступен.
+     * - none: не использовать локальные distributed guards.
+     *
+     * redis_requests / redis_window - параметры Redis::throttle для Redis driver.
      */
     'rate_limit' => [
+        'driver' => env('MOYSKLAD_RATE_LIMIT_DRIVER', 'auto'),
         'remaining_threshold' => (int) env('MOYSKLAD_RATE_LIMIT_THRESHOLD', 5),
         'redis_requests' => (int) env('MOYSKLAD_REDIS_REQUESTS', 45),
         'redis_window' => (int) env('MOYSKLAD_REDIS_WINDOW', 3),

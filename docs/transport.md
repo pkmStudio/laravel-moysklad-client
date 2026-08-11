@@ -22,6 +22,7 @@ return [
     ],
 
     'rate_limit' => [
+        'driver' => env('MOYSKLAD_RATE_LIMIT_DRIVER', 'auto'), // auto|redis|none
         'remaining_threshold' => (int) env('MOYSKLAD_RATE_LIMIT_THRESHOLD', 5),
         'redis_requests' => (int) env('MOYSKLAD_REDIS_REQUESTS', 45),
         'redis_window' => (int) env('MOYSKLAD_REDIS_WINDOW', 3),
@@ -39,11 +40,26 @@ return [
 
 ## Retry И Rate Limit
 
-Transport повторяет запросы для `429`, внутреннего rate-limit кода `1073` и `5xx`. Перед каждым запросом используются Redis guards:
+Transport повторяет запросы для `429`, внутреннего rate-limit кода `1073` и `5xx`. Proactive backoff работает всегда и учитывает `X-RateLimit-Remaining`/`X-Lognex-Retry-After`.
 
-- `Redis::throttle()` ограничивает частоту запросов;
-- `Redis::funnel()` ограничивает параллельность на account и user уровне;
-- proactive backoff учитывает `X-RateLimit-Remaining` и `X-Lognex-Retry-After`.
+Redis guards опциональны:
+
+- `auto` - использует Redis limiter, если `illuminate/redis` доступен, иначе работает без distributed guards;
+- `redis` - явно требует Redis limiter;
+- `none` - отключает Redis guards и просто выполняет запрос.
+
+В `auto` режиме, если Redis установлен, но недоступен в момент запроса, SDK один раз пишет warning в log и продолжает через pass-through limiter. В `redis` режиме такая проблема считается ошибкой конфигурации.
+
+При `redis` driver используются:
+
+- `Redis::throttle()` для частоты запросов;
+- `Redis::funnel()` для параллельности на account и user уровне.
+
+Чтобы включить Redis guards в production:
+
+```dotenv
+MOYSKLAD_RATE_LIMIT_DRIVER=redis
+```
 
 Официально по ограничениям: [лимиты Remap](https://dev.moysklad.ru/doc/api/remap/1.2/#/restrictions).
 

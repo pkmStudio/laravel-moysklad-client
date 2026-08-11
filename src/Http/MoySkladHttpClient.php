@@ -28,14 +28,14 @@ use PkmStudio\MoySkladClient\Traits\HidesTokensInLogs;
  *  - Bearer-авторизация и обязательный gzip;
  *  - retry при 429 / 1073 / 5xx с паузами через usleep;
  *  - превентивное торможение по X-RateLimit-Remaining;
- *  - локальный rate/concurrency-limit через Redis;
+ *  - локальный rate/concurrency-limit через настраиваемый limiter;
  *  - проверки payload перед отправкой;
  *  - безопасное логирование (токен маскируется);
  *  - оповещение об исходе через {@see MoySkladRequestSucceeded}/{@see MoySkladRequestFailed}
  *    (без слушателей по умолчанию — точка расширения для потребителя пакета).
  *
  * ВАЖНО: usleep используется для ретраев — не вызывать этот клиент напрямую из web-запросов.
- * Rate-limit защита требует настроенное Redis-соединение (см. `config/moysklad-client.php`).
+ * Redis guards опциональны и включаются через `moysklad-client.rate_limit.driver`.
  */
 class MoySkladHttpClient implements MoySkladClientInterface
 {
@@ -59,7 +59,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
         ?MoySkladCacheRepositoryInterface $cache = null,
         ?MoySkladPayloadSerializerInterface $payloadSerializer = null,
     ) {
-        $this->rateLimiter = $rateLimiter ?? new MoySkladRateLimiter;
+        $this->rateLimiter = $rateLimiter ?? new AutoMoySkladRateLimiter;
         $this->payloadGuard = $payloadGuard ?? new MoySkladPayloadGuard;
         $this->cache = $cache ?? new MoySkladCacheRepository;
         $this->payloadSerializer = $payloadSerializer ?? new MoySkladPayloadSerializer;
@@ -163,7 +163,7 @@ class MoySkladHttpClient implements MoySkladClientInterface
      *
      * Шаги:
      * - Проверить circuit breaker перед каждой попыткой.
-     * - Отправить запрос через MoySkladRateLimiter (Redis rate/concurrency limits).
+     * - Отправить запрос через MoySkladRateLimiterInterface.
      * - При 2xx — зафиксировать успех в circuit breaker и вернуть тело ответа.
      * - При 401 — открыть auth-предохранитель и бросить MoySkladApiDisabledException.
      * - При 429/1073 — ждать и повторить; при исчерпании попыток бросить исключение.

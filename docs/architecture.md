@@ -6,7 +6,7 @@
 - `src/Api/Dictionaries/{Group}` - справочники Remap.
 - `src/Api/Documents/{Group}` - документы Remap.
 - `src/Contracts` - публичные extension contracts транспортного и SDK-уровня.
-- `src/Http` - transport, serializer, retry, cache, throttling, circuit breaker.
+- `src/Http` - transport, serializer, retry, cache, optional throttling, circuit breaker.
 - `src/OpenApi` - route registry и tooling для manifest.
 - `src/Legacy/Endpoints` - старый array-based слой, помеченный deprecated.
 
@@ -49,6 +49,7 @@ API-класс остается в корне группы, потому что 
 - Redis throttle/funnel;
 - circuit breaker;
 - optional GET cache;
+- optional Redis rate/concurrency guards;
 - события `MoySkladRequestSucceeded` и `MoySkladRequestFailed`.
 
 SDK не должен содержать бизнес-логику приложения: upsert-стратегии, соответствие Eloquent-моделей Remap DTO и правила синхронизации должны жить выше.

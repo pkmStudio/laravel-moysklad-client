@@ -12,15 +12,18 @@ use PkmStudio\MoySkladClient\Contracts\MoySkladNotifierInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladPayloadSerializerInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladRateLimiterInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladRouteRegistryInterface;
+use PkmStudio\MoySkladClient\Http\AutoMoySkladRateLimiter;
 use PkmStudio\MoySkladClient\Http\MoySkladCacheRepository;
 use PkmStudio\MoySkladClient\Http\MoySkladCircuitBreaker;
 use PkmStudio\MoySkladClient\Http\MoySkladHttpClient;
 use PkmStudio\MoySkladClient\Http\MoySkladPayloadGuard;
 use PkmStudio\MoySkladClient\Http\MoySkladPayloadSerializer;
-use PkmStudio\MoySkladClient\Http\MoySkladRateLimiter;
+use PkmStudio\MoySkladClient\Http\NullMoySkladRateLimiter;
+use PkmStudio\MoySkladClient\Http\RedisMoySkladRateLimiter;
 use PkmStudio\MoySkladClient\Http\NullMoySkladClient;
 use PkmStudio\MoySkladClient\Notifications\NullMoySkladNotifier;
 use PkmStudio\MoySkladClient\OpenApi\MoySkladRouteRegistry;
+use InvalidArgumentException;
 
 /**
  * Service Provider пакета `pkmstudio/moysklad-client`.
@@ -39,7 +42,16 @@ class MoySkladClientServiceProvider extends ServiceProvider
         );
 
         $this->app->bind(MoySkladNotifierInterface::class, NullMoySkladNotifier::class);
-        $this->app->bind(MoySkladRateLimiterInterface::class, MoySkladRateLimiter::class);
+        $this->app->bind(MoySkladRateLimiterInterface::class, static function (): MoySkladRateLimiterInterface {
+            return match ((string) config('moysklad-client.rate_limit.driver', 'auto')) {
+                'auto' => new AutoMoySkladRateLimiter,
+                'none' => new NullMoySkladRateLimiter,
+                'redis' => new RedisMoySkladRateLimiter,
+                default => throw new InvalidArgumentException(
+                    'Некорректный moysklad-client.rate_limit.driver. Допустимые значения: auto, redis, none.'
+                ),
+            };
+        });
         $this->app->bind(MoySkladCacheRepositoryInterface::class, MoySkladCacheRepository::class);
         $this->app->bind(MoySkladPayloadSerializerInterface::class, MoySkladPayloadSerializer::class);
         $this->app->singleton(MoySkladRouteRegistryInterface::class, MoySkladRouteRegistry::class);

@@ -1,18 +1,21 @@
 {
     "name": "pkmstudio/moysklad-client",
-    "description": "Laravel-friendly SDK client for the MoySklad (МойСклад) JSON API v1.2: DTO APIs, retry, circuit breaker, proactive + Redis rate-limit, and optional GET cache.",
+    "description": "Laravel-friendly SDK client for the MoySklad (МойСклад) JSON API v1.2: DTO APIs, retry, circuit breaker, optional Redis rate-limit, and optional GET cache.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.3 || ^8.4",
+        "php": "^8.3",
         "illuminate/support": "^12.0 || ^13.0",
         "illuminate/http": "^12.0 || ^13.0",
-        "illuminate/redis": "^12.0 || ^13.0",
         "nesbot/carbon": "^2.72 || ^3.0"
     },
     "require-dev": {
+        "illuminate/redis": "^12.0 || ^13.0",
         "orchestra/testbench": "^10.0",
         "pestphp/pest": "^3.0"
+    },
+    "suggest": {
+        "illuminate/redis": "Нужен только для Redis rate-limit/concurrency guards."
     },
     "autoload": {
         "psr-4": {

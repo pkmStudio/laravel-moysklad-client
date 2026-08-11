@@ -215,7 +215,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `./vendor/bin/pest` -> 424 теста passed, 2 skipped, 1347 assertions.
+- `./vendor/bin/pest` -> 427 тестов passed, 2 skipped, 1353 assertions.
 - `REMAP_OPENAPI_SPEC_PATH=/path/to/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api/OpenApiCoverageTest.php` должен подтверждать `1141/1141` operationId при наличии локального клона спеки.
 
 ## Release Hardening После Полного Coverage
@@ -480,6 +480,7 @@ DTO должны быть настоящими, а не пустыми загл�
 - Сформирован committed manifest `resources/remap-1.2/routes.php` на `1141` операций.
 - Добавлен `MoySkladRouteRegistryInterface` и default registry.
 - Добавлены инфраструктурные интерфейсы для rate limiter, circuit breaker, cache, payload serializer и filter builders.
+- Redis guards сделаны опциональными через `moysklad-client.rate_limit.driver` (`auto|redis|none`).
 
 ### Справочники
 

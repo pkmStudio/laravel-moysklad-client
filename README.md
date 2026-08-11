@@ -30,9 +30,9 @@ SDK ориентируется на официальную OpenAPI-специф�
 
 ## Требования
 
-- PHP `^8.3 || ^8.4`
+- PHP `^8.3`
 - Laravel components `^12.0 || ^13.0`
-- Redis connection для `Redis::throttle()` и `Redis::funnel()`
+- Redis опционален: нужен только для distributed rate/concurrency guards.
 
 ## Установка
 
@@ -74,6 +74,7 @@ php artisan vendor:publish --tag=moysklad-client-config
 MOYSKLAD_ENABLED=true
 MOYSKLAD_TOKEN=your-token
 MOYSKLAD_BASE_URL=https://api.moysklad.ru/api/remap/1.2
+MOYSKLAD_RATE_LIMIT_DRIVER=auto
 ```
 
 Если `MOYSKLAD_ENABLED=false`, контейнер отдаст `NullMoySkladClient`: сетевых запросов не будет, read/write методы вернут пустые ответы.
