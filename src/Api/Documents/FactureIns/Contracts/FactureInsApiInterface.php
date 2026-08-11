@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\FactureIns\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -13,7 +15,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
 use PkmStudio\MoySkladClient\Api\Documents\FactureIns\DTOs\FactureInDto;
 use PkmStudio\MoySkladClient\Api\Documents\FactureIns\DTOs\FactureInListDto;
 
-interface FactureInsApiInterface
+interface FactureInsApiInterface extends MoySkladApiInterface
 {
 
     /**

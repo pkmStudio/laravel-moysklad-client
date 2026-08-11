@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\Prepayments\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 
-interface PrepaymentsApiInterface
+interface PrepaymentsApiInterface extends MoySkladApiInterface
 {
 
     /**

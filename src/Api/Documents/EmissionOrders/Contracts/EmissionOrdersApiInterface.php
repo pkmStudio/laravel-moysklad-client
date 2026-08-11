@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -12,7 +14,7 @@ use PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\DTOs\EmissionOrderList
 use PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\DTOs\EmissionOrderPositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\EmissionOrders\DTOs\EmissionOrderPositionListDto;
 
-interface EmissionOrdersApiInterface
+interface EmissionOrdersApiInterface extends MoySkladApiInterface
 {
 
     /**

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\SalesReturns\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -15,7 +17,7 @@ use PkmStudio\MoySkladClient\Api\Documents\SalesReturns\DTOs\SalesReturnListDto;
 use PkmStudio\MoySkladClient\Api\Documents\SalesReturns\DTOs\SalesReturnPositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\SalesReturns\DTOs\SalesReturnPositionListDto;
 
-interface SalesReturnsApiInterface
+interface SalesReturnsApiInterface extends MoySkladApiInterface
 {
 
     /**

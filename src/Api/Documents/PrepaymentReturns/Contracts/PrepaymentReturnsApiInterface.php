@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
@@ -14,7 +16,7 @@ use PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\DTOs\PrepaymentRetu
 use PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\DTOs\PrepaymentReturnPositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\PrepaymentReturns\DTOs\PrepaymentReturnPositionListDto;
 
-interface PrepaymentReturnsApiInterface
+interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
 {
 
     /**

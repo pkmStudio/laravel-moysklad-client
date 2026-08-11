@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\Moves\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -18,7 +20,7 @@ use PkmStudio\MoySkladClient\Api\Documents\Moves\DTOs\MoveListDto;
 use PkmStudio\MoySkladClient\Api\Documents\Moves\DTOs\MovePositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\Moves\DTOs\MovePositionListDto;
 
-interface MovesApiInterface
+interface MovesApiInterface extends MoySkladApiInterface
 {
 
     /**

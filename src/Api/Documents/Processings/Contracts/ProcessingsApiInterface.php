@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\Processings\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -20,7 +22,7 @@ use PkmStudio\MoySkladClient\Api\Documents\Processings\DTOs\ProcessingMaterialLi
 use PkmStudio\MoySkladClient\Api\Documents\Processings\DTOs\ProcessingProductDto;
 use PkmStudio\MoySkladClient\Api\Documents\Processings\DTOs\ProcessingProductListDto;
 
-interface ProcessingsApiInterface
+interface ProcessingsApiInterface extends MoySkladApiInterface
 {
 
     /**

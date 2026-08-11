@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\RetailShifts\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -12,7 +14,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Documents\RetailShifts\DTOs\RetailShiftDto;
 use PkmStudio\MoySkladClient\Api\Documents\RetailShifts\DTOs\RetailShiftListDto;
 
-interface RetailShiftsApiInterface
+interface RetailShiftsApiInterface extends MoySkladApiInterface
 {
 
     /**

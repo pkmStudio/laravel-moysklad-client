@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\PaymentOuts\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -16,7 +18,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
 use PkmStudio\MoySkladClient\Api\Documents\PaymentOuts\DTOs\PaymentOutDto;
 use PkmStudio\MoySkladClient\Api\Documents\PaymentOuts\DTOs\PaymentOutListDto;
 
-interface PaymentOutsApiInterface
+interface PaymentOutsApiInterface extends MoySkladApiInterface
 {
 
     /**

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\Contracts;
 
+use PkmStudio\MoySkladClient\Contracts\MoySkladApiInterface;
+
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
@@ -17,7 +19,7 @@ use PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\DTOs\PurchaseOrderList
 use PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\DTOs\PurchaseOrderPositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\PurchaseOrders\DTOs\PurchaseOrderPositionListDto;
 
-interface PurchaseOrdersApiInterface
+interface PurchaseOrdersApiInterface extends MoySkladApiInterface
 {
 
     /**
