@@ -1,6 +1,6 @@
 # План полной поддержки API МойСклад Remap 1.2
 
-Дата актуализации: 2026-07-23.
+Дата актуализации: 2026-08-11.
 
 ## Цель
 
@@ -34,6 +34,7 @@
 - `src/Api/Documents/{Group}` - API-класс документа в корне группы;
 - `src/Api/Documents/{Group}/DTOs` - DTO документа;
 - `src/Api/Documents/{Group}/Filters` - filter builders документа.
+- `docs` - пользовательская документация SDK: быстрый старт, концепции Remap, документы, API index, архитектура и миграция.
 
 Корень `src` оставлен для инфраструктуры Laravel-пакета:
 
@@ -48,10 +49,11 @@
 
 - `src/Api/Dictionaries`: 41 API-класс.
 - `src/Api/Documents`: 32 API-класса групп документов и общий document foundation.
-- Публичных методов нового API-слоя: 1145.
+- Публичных методов нового API-слоя: 1186.
 - Покрытых операций OpenAPI: 1141 из 1141.
-- Ручных DTO: 230.
+- DTO в `src/Api/*/*/DTOs`: 250.
 - Filter builders: 67.
+- Contract interfaces в `src/Api/*/*/Contracts`: 62.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -213,8 +215,19 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api` -> 358 тестов, 1273 assertions.
-- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest` -> 423 теста, 4830 assertions.
+- `./vendor/bin/pest` -> 424 теста passed, 2 skipped, 1347 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/path/to/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api/OpenApiCoverageTest.php` должен подтверждать `1141/1141` operationId при наличии локального клона спеки.
+
+## Release Hardening После Полного Coverage
+
+Полнота route coverage закрыта, но перед публичным релизом остаются задачи качества SDK:
+
+- Довести `Contracts/*ApiInterface` до всех dictionaries, где они еще отсутствуют: `Bundles`, `Counterparties`, `Countries`, `Currencies`, `Organizations`, `ProductFolders`, `Products`, `Regions`, `Services`, `Stores`, `Uoms`.
+- Описать batch oneOf responses отдельными DTO для частичных ошибок: `BatchResultDto`, `DeleteRowResultDto`, `StateRowResultDto`.
+- Пройти generated PHPDoc и заменить generic-фразы на summary/description из OpenAPI там, где они плохо объясняют метод.
+- Добавить query validation helpers для частых ограничений Remap: `limit`, `expand` depth, `fields`, batch size.
+- Расширить contract-style тесты для batch delete, metadata states batch, files и positions по route manifest.
+- Продолжать наполнять `docs/` примерами по группам, если появятся реальные user сценарии.
 
 ## Матрица покрытия OpenAPI
 
