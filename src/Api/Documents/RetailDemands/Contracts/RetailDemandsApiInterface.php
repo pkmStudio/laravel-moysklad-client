@@ -21,7 +21,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemand`.
+     * Создает розничную продажу через `createRetailDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand` и подставляет path-параметры.
@@ -33,7 +33,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailDemandDto;
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandBatch`.
+     * Создает розничную продажу пачкой через `createRetailDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/batch` и подставляет path-параметры.
@@ -47,7 +47,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandMetadataAttribute`.
+     * Создает дополнительное поле metadata для розничную продажу через `createRetailDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes` и подставляет path-параметры.
@@ -58,7 +58,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandMetadataState`.
+     * Создает статус metadata для розничную продажу через `createRetailDemandMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states` и подставляет path-параметры.
@@ -69,7 +69,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandPosition`.
+     * Создает строки документа для розничную продажу через `createRetailDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions` и подставляет path-параметры.
@@ -82,7 +82,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailDemandPositionDto;
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandPositions`.
+     * Создает строки документа для розничную продажу через `createRetailDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/batch` и подставляет path-параметры.
@@ -108,7 +108,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет розничную продажу через `deleteRetailDemandBatch`.
+     * Удаляет розничную продажу пачкой через `deleteRetailDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/delete` и подставляет path-параметры.
@@ -121,7 +121,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $retailDemands
     ): MoySkladDtoCollection;
     /**
-     * Удаляет розничную продажу через `deleteRetailDemandMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для розничную продажу через `deleteRetailDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -132,7 +132,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет розничную продажу через `deleteRetailDemandMetadataStateById`.
+     * Удаляет статус metadata для розничную продажу через `deleteRetailDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states/{id}` и подставляет path-параметры.
@@ -143,7 +143,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет розничную продажу через `deleteRetailDemandPosition`.
+     * Удаляет строки документа для розничную продажу через `deleteRetailDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -156,7 +156,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет розничную продажу через `deleteRetailDemandPositionsBatch`.
+     * Удаляет строки документа для розничную продажу пачкой через `deleteRetailDemandPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/delete` и подставляет path-параметры.
@@ -211,7 +211,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает розничную продажу через `getRetailDemandMetadataAttribute`.
+     * Получает дополнительное поле metadata для розничную продажу через `getRetailDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes` и подставляет path-параметры.
@@ -223,7 +223,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает розничную продажу через `getRetailDemandMetadataAttributeById`.
+     * Получает дополнительное поле metadata для розничную продажу через `getRetailDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -234,7 +234,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает розничную продажу через `getRetailDemandMetadataStateById`.
+     * Получает статус metadata для розничную продажу через `getRetailDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states/{id}` и подставляет path-параметры.
@@ -259,7 +259,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailDemandPositionDto;
     /**
-     * Получает розничную продажу через `getRetailDemandPositions`.
+     * Получает строки документа для розничную продажу через `getRetailDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions` и подставляет path-параметры.
@@ -274,7 +274,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailDemandPositionListDto;
     /**
-     * Обновляет или формирует розничную продажу через `getRetailDemandTemplate`.
+     * Получает шаблон для розничную продажу через `getRetailDemandTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/new` и подставляет path-параметры.
@@ -285,7 +285,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         
     ): RetailDemandDto;
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemand`.
+     * Обновляет розничную продажу через `updateRetailDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}` и подставляет path-параметры.
@@ -299,7 +299,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailDemandDto;
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemandMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для розничную продажу через `updateRetailDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -311,7 +311,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemandMetadataStateById`.
+     * Обновляет статус metadata для розничную продажу через `updateRetailDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states/{id}` и подставляет path-параметры.
@@ -323,7 +323,7 @@ interface RetailDemandsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemandPosition`.
+     * Обновляет строки документа для розничную продажу через `updateRetailDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/{positionId}` и подставляет path-параметры.

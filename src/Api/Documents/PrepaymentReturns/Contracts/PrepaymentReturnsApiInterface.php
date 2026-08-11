@@ -20,7 +20,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет возврат предоплаты через `createPrepaymentReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для возврат предоплаты через `createPrepaymentReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes` и подставляет path-параметры.
@@ -31,7 +31,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет возврат предоплаты через `createPrepaymentReturnMetadataState`.
+     * Создает статус metadata для возврат предоплаты через `createPrepaymentReturnMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states` и подставляет path-параметры.
@@ -42,7 +42,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет возврат предоплаты через `createPrepaymentReturnMetadataStatesBatch`.
+     * Создает статусы metadata для возврат предоплаты пачкой через `createPrepaymentReturnMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/batch` и подставляет path-параметры.
@@ -66,7 +66,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет возврат предоплаты через `deletePrepaymentReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для возврат предоплаты через `deletePrepaymentReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -77,7 +77,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет возврат предоплаты через `deletePrepaymentReturnMetadataStateById`.
+     * Удаляет статус metadata для возврат предоплаты через `deletePrepaymentReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -129,7 +129,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для возврат предоплаты через `getPrepaymentReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes` и подставляет path-параметры.
@@ -141,7 +141,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для возврат предоплаты через `getPrepaymentReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -152,7 +152,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnMetadataStateById`.
+     * Получает статус metadata для возврат предоплаты через `getPrepaymentReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -177,7 +177,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): PrepaymentReturnPositionDto;
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnPositions`.
+     * Получает строки документа для возврат предоплаты через `getPrepaymentReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/{id}/positions` и подставляет path-параметры.
@@ -192,7 +192,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): PrepaymentReturnPositionListDto;
     /**
-     * Обновляет или формирует возврат предоплаты через `updatePrepaymentReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для возврат предоплаты через `updatePrepaymentReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -204,7 +204,7 @@ interface PrepaymentReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует возврат предоплаты через `updatePrepaymentReturnMetadataStateById`.
+     * Обновляет статус metadata для возврат предоплаты через `updatePrepaymentReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/{id}` и подставляет path-параметры.

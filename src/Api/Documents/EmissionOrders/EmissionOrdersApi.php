@@ -19,7 +19,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
 {
 
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrder`.
+     * Создает заказ на эмиссию кодов маркировки через `createEmissionOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder` и подставляет path-параметры.
@@ -33,7 +33,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->postDto(EntityType::EmissionOrder->endpoint(), $emissionOrder, compact('expand'), EmissionOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrderBatch`.
+     * Создает заказ на эмиссию кодов маркировки пачкой через `createEmissionOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/batch` и подставляет path-параметры.
@@ -49,7 +49,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->postCollection(EntityType::EmissionOrder->endpoint().'/batch', $emissionOrders, compact('expand'), EmissionOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrderPosition`.
+     * Создает строки документа для заказ на эмиссию кодов маркировки через `createEmissionOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions` и подставляет path-параметры.
@@ -64,7 +64,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->postDto(EntityType::EmissionOrder->endpoint()."/${id}".'/positions', $emissionOrderPosition, compact('expand'), EmissionOrderPositionDto::class);
     }
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrderPositions`.
+     * Создает строки документа для заказ на эмиссию кодов маркировки через `createEmissionOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions/batch` и подставляет path-параметры.
@@ -81,7 +81,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->postCollection(EntityType::EmissionOrder->endpoint()."/${id}".'/positions'.'/batch', $emissionOrderPositions, compact('expand'), EmissionOrderPositionDto::class);
     }
     /**
-     * Удаляет заказ на эмиссию кодов маркировки через `deleteEmissionOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ на эмиссию кодов маркировки через `deleteEmissionOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/metadata/states/{id}` и подставляет path-параметры.
@@ -141,7 +141,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->getDto(EntityType::EmissionOrder->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает заказ на эмиссию кодов маркировки через `getEmissionOrderMetadataStateById`.
+     * Получает статус metadata для заказ на эмиссию кодов маркировки через `getEmissionOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/metadata/states/{id}` и подставляет path-параметры.
@@ -170,7 +170,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->getDto(EntityType::EmissionOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), EmissionOrderPositionDto::class);
     }
     /**
-     * Получает заказ на эмиссию кодов маркировки через `getEmissionOrderPositions`.
+     * Получает строки документа для заказ на эмиссию кодов маркировки через `getEmissionOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions` и подставляет path-параметры.
@@ -187,7 +187,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->getDto(EntityType::EmissionOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), EmissionOrderPositionListDto::class);
     }
     /**
-     * Обновляет или формирует заказ на эмиссию кодов маркировки через `updateEmissionOrder`.
+     * Обновляет заказ на эмиссию кодов маркировки через `updateEmissionOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}` и подставляет path-параметры.
@@ -203,7 +203,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->putDto(EntityType::EmissionOrder->endpoint()."/${id}", $emissionOrder, compact('expand', 'fields'), EmissionOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ на эмиссию кодов маркировки через `updateEmissionOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ на эмиссию кодов маркировки через `updateEmissionOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/metadata/states/{id}` и подставляет path-параметры.
@@ -217,7 +217,7 @@ final readonly class EmissionOrdersApi extends AbstractDocumentsApi implements E
         return $this->putDto(EntityType::EmissionOrder->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует заказ на эмиссию кодов маркировки через `updateEmissionOrderPosition`.
+     * Обновляет строки документа для заказ на эмиссию кодов маркировки через `updateEmissionOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions/{positionId}` и подставляет path-параметры.

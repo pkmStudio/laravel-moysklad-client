@@ -19,7 +19,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureIn`.
+     * Создает полученный счет-фактуру через `createFactureIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein` и подставляет path-параметры.
@@ -31,7 +31,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): FactureInDto;
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInMetadataAttribute`.
+     * Создает дополнительное поле metadata для полученный счет-фактуру через `createFactureInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes` и подставляет path-параметры.
@@ -42,7 +42,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInMetadataState`.
+     * Создает статус metadata для полученный счет-фактуру через `createFactureInMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states` и подставляет path-параметры.
@@ -53,7 +53,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInMetadataStatesBatch`.
+     * Создает статусы metadata для полученный счет-фактуру пачкой через `createFactureInMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/batch` и подставляет path-параметры.
@@ -66,7 +66,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInsBatch`.
+     * Создает полученный счет-фактуру пачкой через `createFactureInsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/batch` и подставляет path-параметры.
@@ -91,7 +91,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет полученный счет-фактуру через `deleteFactureInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для полученный счет-фактуру через `deleteFactureInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -102,7 +102,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет полученный счет-фактуру через `deleteFactureInMetadataStateById`.
+     * Удаляет статус metadata для полученный счет-фактуру через `deleteFactureInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/{id}` и подставляет path-параметры.
@@ -113,7 +113,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет полученный счет-фактуру через `deleteFactureInsBatch`.
+     * Удаляет полученный счет-фактуру пачкой через `deleteFactureInsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/delete` и подставляет path-параметры.
@@ -149,7 +149,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MetadataDto;
     /**
-     * Получает полученный счет-фактуру через `getFactureInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для полученный счет-фактуру через `getFactureInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -160,7 +160,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает полученный счет-фактуру через `getFactureInMetadataAttributes`.
+     * Получает список дополнительных полей metadata для полученный счет-фактуру через `getFactureInMetadataAttributes`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает полученный счет-фактуру через `getFactureInMetadataStateById`.
+     * Получает статус metadata для полученный счет-фактуру через `getFactureInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/{id}` и подставляет path-параметры.
@@ -183,7 +183,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         string $id
     ): StateDto;
     /**
-     * Обновляет или формирует полученный счет-фактуру через `getFactureInTemplate`.
+     * Получает шаблон для полученный счет-фактуру через `getFactureInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/new` и подставляет path-параметры.
@@ -211,7 +211,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): FactureInListDto;
     /**
-     * Обновляет или формирует полученный счет-фактуру через `updateFactureIn`.
+     * Обновляет полученный счет-фактуру через `updateFactureIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/{id}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): FactureInDto;
     /**
-     * Обновляет или формирует полученный счет-фактуру через `updateFactureInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для полученный счет-фактуру через `updateFactureInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -236,7 +236,7 @@ interface FactureInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует полученный счет-фактуру через `updateFactureInMetadataStateById`.
+     * Обновляет статус metadata для полученный счет-фактуру через `updateFactureInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/{id}` и подставляет path-параметры.

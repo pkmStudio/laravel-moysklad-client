@@ -19,7 +19,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет расходный ордер через `createCashOut`.
+     * Создает расходный ордер через `createCashOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout` и подставляет path-параметры.
@@ -31,7 +31,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CashOutDto;
     /**
-     * Создает или выполняет расходный ордер через `createCashOutBatch`.
+     * Создает расходный ордер пачкой через `createCashOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/batch` и подставляет path-параметры.
@@ -45,7 +45,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет расходный ордер через `createCashOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для расходный ордер через `createCashOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/attributes` и подставляет path-параметры.
@@ -56,7 +56,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет расходный ордер через `createCashOutMetadataState`.
+     * Создает статус metadata для расходный ордер через `createCashOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/states` и подставляет path-параметры.
@@ -67,7 +67,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет расходный ордер через `createCashOutMetadataStatesBatch`.
+     * Создает статусы metadata для расходный ордер пачкой через `createCashOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/states/batch` и подставляет path-параметры.
@@ -91,7 +91,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет расходный ордер через `deleteCashOutBatch`.
+     * Удаляет расходный ордер пачкой через `deleteCashOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/delete` и подставляет path-параметры.
@@ -104,7 +104,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $cashOuts
     ): MoySkladDtoCollection;
     /**
-     * Удаляет расходный ордер через `deleteCashOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для расходный ордер через `deleteCashOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -115,7 +115,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет расходный ордер через `deleteCashOutMetadataStateById`.
+     * Удаляет статус metadata для расходный ордер через `deleteCashOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/states/{id}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает расходный ордер через `getCashOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для расходный ордер через `getCashOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/attributes` и подставляет path-параметры.
@@ -178,7 +178,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает расходный ордер через `getCashOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для расходный ордер через `getCashOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -189,7 +189,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает расходный ордер через `getCashOutMetadataStateById`.
+     * Получает статус metadata для расходный ордер через `getCashOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/states/{id}` и подставляет path-параметры.
@@ -200,7 +200,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         string $id
     ): StateDto;
     /**
-     * Обновляет или формирует расходный ордер через `getCashOutTemplate`.
+     * Получает шаблон для расходный ордер через `getCashOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/new` и подставляет path-параметры.
@@ -211,7 +211,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         
     ): CashOutDto;
     /**
-     * Обновляет или формирует расходный ордер через `updateCashOut`.
+     * Обновляет расходный ордер через `updateCashOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/{id}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CashOutDto;
     /**
-     * Обновляет или формирует расходный ордер через `updateCashOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для расходный ордер через `updateCashOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -236,7 +236,7 @@ interface CashOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует расходный ордер через `updateCashOutMetadataStateById`.
+     * Обновляет статус metadata для расходный ордер через `updateCashOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashout/metadata/states/{id}` и подставляет path-параметры.

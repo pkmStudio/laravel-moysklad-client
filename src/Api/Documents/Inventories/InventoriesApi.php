@@ -25,7 +25,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
 {
 
     /**
-     * Создает или выполняет инвентаризацию через `addInventoryFiles`.
+     * Добавляет файлы для инвентаризацию через `addInventoryFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postCollection(EntityType::Inventory->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventoriesBatch`.
+     * Создает инвентаризацию пачкой через `createInventoriesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/batch` и подставляет path-параметры.
@@ -55,7 +55,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postCollection(EntityType::Inventory->endpoint().'/batch', $inventories, compact('expand'), InventoryDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventory`.
+     * Создает инвентаризацию через `createInventory`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postDto(EntityType::Inventory->endpoint(), $inventory, compact('expand'), InventoryDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventoryMetadataAttribute`.
+     * Создает дополнительное поле metadata для инвентаризацию через `createInventoryMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postDto(EntityType::Inventory->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventoryMetadataState`.
+     * Создает статус metadata для инвентаризацию через `createInventoryMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/states` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postDto(EntityType::Inventory->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventoryMetadataStatesBatch`.
+     * Создает статусы metadata для инвентаризацию пачкой через `createInventoryMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/states/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postCollection(EntityType::Inventory->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventoryPosition`.
+     * Создает строки документа для инвентаризацию через `createInventoryPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/positions` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postDto(EntityType::Inventory->endpoint()."/${id}".'/positions', $inventoryPosition, compact('expand'), InventoryPositionDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `createInventoryPositions`.
+     * Создает строки документа для инвентаризацию через `createInventoryPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/positions/batch` и подставляет path-параметры.
@@ -142,7 +142,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->postCollection(EntityType::Inventory->endpoint()."/${id}".'/positions'.'/batch', $inventoryPositions, compact('expand'), InventoryPositionDto::class);
     }
     /**
-     * Создает или выполняет инвентаризацию через `deleteInventoriesBatch`.
+     * Удаляет инвентаризацию пачкой через `deleteInventoriesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/delete` и подставляет path-параметры.
@@ -184,7 +184,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         $this->deleteVoid(EntityType::Inventory->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет инвентаризацию через `deleteInventoryMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для инвентаризацию через `deleteInventoryMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/attributes/{id}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         $this->deleteVoid(EntityType::Inventory->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет инвентаризацию через `deleteInventoryMetadataStateById`.
+     * Удаляет статус metadata для инвентаризацию через `deleteInventoryMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/states/{id}` и подставляет path-параметры.
@@ -210,7 +210,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         $this->deleteVoid(EntityType::Inventory->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет инвентаризацию через `deleteInventoryPosition`.
+     * Удаляет строки документа для инвентаризацию через `deleteInventoryPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         $this->deleteVoid(EntityType::Inventory->endpoint()."/${id}".'/positions'."/${positionId}", []);
     }
     /**
-     * Создает или выполняет инвентаризацию через `deleteInventoryPositionsBatch`.
+     * Удаляет строки документа для инвентаризацию пачкой через `deleteInventoryPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/positions/delete` и подставляет path-параметры.
@@ -301,7 +301,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->getDto(EntityType::Inventory->endpoint().'/metadata', compact('expand'), MetadataDto::class);
     }
     /**
-     * Получает инвентаризацию через `getInventoryMetadataAttribute`.
+     * Получает дополнительное поле metadata для инвентаризацию через `getInventoryMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/attributes` и подставляет path-параметры.
@@ -315,7 +315,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->getDto(EntityType::Inventory->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает инвентаризацию через `getInventoryMetadataAttributeById`.
+     * Получает дополнительное поле metadata для инвентаризацию через `getInventoryMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/attributes/{id}` и подставляет path-параметры.
@@ -328,7 +328,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->getDto(EntityType::Inventory->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает инвентаризацию через `getInventoryMetadataStateById`.
+     * Получает статус metadata для инвентаризацию через `getInventoryMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/states/{id}` и подставляет path-параметры.
@@ -356,7 +356,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->getDto(EntityType::Inventory->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'), InventoryPositionDto::class);
     }
     /**
-     * Получает инвентаризацию через `getInventoryPositions`.
+     * Получает строки документа для инвентаризацию через `getInventoryPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/positions` и подставляет path-параметры.
@@ -372,7 +372,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->getDto(EntityType::Inventory->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), InventoryPositionListDto::class);
     }
     /**
-     * Обновляет или формирует инвентаризацию через `getInventoryTemplate`.
+     * Получает шаблон для инвентаризацию через `getInventoryTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/new` и подставляет path-параметры.
@@ -385,7 +385,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->putDto(EntityType::Inventory->endpoint().'/new', null, [], InventoryDto::class);
     }
     /**
-     * Обновляет или формирует инвентаризацию через `recalculateInventoryCalculatedQuantity`.
+     * Пересчитывает расчетный остаток инвентаризации через `recalculateInventoryCalculatedQuantity`.
      *
      * Шаги:
      * 1. Собирает path `rpc/inventory/{id}/recalcCalculatedQuantity` и подставляет path-параметры.
@@ -398,7 +398,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         $this->deleteVoid("rpc/inventory/{$id}/recalcCalculatedQuantity", []);
     }
     /**
-     * Обновляет или формирует инвентаризацию через `updateInventory`.
+     * Обновляет инвентаризацию через `updateInventory`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}` и подставляет path-параметры.
@@ -413,7 +413,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->putDto(EntityType::Inventory->endpoint()."/${id}", $inventory, compact('expand'), InventoryDto::class);
     }
     /**
-     * Обновляет или формирует инвентаризацию через `updateInventoryMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для инвентаризацию через `updateInventoryMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/attributes/{id}` и подставляет path-параметры.
@@ -427,7 +427,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->putDto(EntityType::Inventory->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует инвентаризацию через `updateInventoryMetadataStateById`.
+     * Обновляет статус metadata для инвентаризацию через `updateInventoryMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/metadata/states/{id}` и подставляет path-параметры.
@@ -441,7 +441,7 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
         return $this->putDto(EntityType::Inventory->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует инвентаризацию через `updateInventoryPosition`.
+     * Обновляет строки документа для инвентаризацию через `updateInventoryPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/positions/{positionId}` и подставляет path-параметры.

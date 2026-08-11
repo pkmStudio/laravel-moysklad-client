@@ -22,7 +22,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
 {
 
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturn`.
+     * Создает возврат покупателя через `createSalesReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn` и подставляет path-параметры.
@@ -36,7 +36,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->postDto(EntityType::SalesReturn->endpoint(), $salesReturn, compact('expand'), SalesReturnDto::class);
     }
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnBatch`.
+     * Создает возврат покупателя пачкой через `createSalesReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/batch` и подставляет path-параметры.
@@ -52,7 +52,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->postCollection(EntityType::SalesReturn->endpoint().'/batch', $salesReturns, compact('expand'), SalesReturnDto::class);
     }
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для возврат покупателя через `createSalesReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes` и подставляет path-параметры.
@@ -65,7 +65,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->postDto(EntityType::SalesReturn->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnPosition`.
+     * Создает строки документа для возврат покупателя через `createSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->postDto(EntityType::SalesReturn->endpoint()."/${id}".'/positions', $salesReturnPosition, compact('expand'), SalesReturnPositionDto::class);
     }
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnPositions`.
+     * Создает строки документа для возврат покупателя через `createSalesReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         $this->deleteVoid(EntityType::SalesReturn->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет возврат покупателя через `deleteSalesReturnBatch`.
+     * Удаляет возврат покупателя пачкой через `deleteSalesReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/delete` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->postCollection(EntityType::SalesReturn->endpoint().'/delete', $salesReturns, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет возврат покупателя через `deleteSalesReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для возврат покупателя через `deleteSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -138,7 +138,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         $this->deleteVoid(EntityType::SalesReturn->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет возврат покупателя через `deleteSalesReturnMetadataStateById`.
+     * Удаляет статус metadata для возврат покупателя через `deleteSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -151,7 +151,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         $this->deleteVoid(EntityType::SalesReturn->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет возврат покупателя через `deleteSalesReturnPosition`.
+     * Удаляет строки документа для возврат покупателя через `deleteSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         $this->deleteVoid(EntityType::SalesReturn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет возврат покупателя через `deleteSalesReturnPositionsBatch`.
+     * Удаляет строки документа для возврат покупателя пачкой через `deleteSalesReturnPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/delete` и подставляет path-параметры.
@@ -229,7 +229,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->getDto(EntityType::SalesReturn->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает возврат покупателя через `getSalesReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для возврат покупателя через `getSalesReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes` и подставляет path-параметры.
@@ -243,7 +243,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->getDto(EntityType::SalesReturn->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает возврат покупателя через `getSalesReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для возврат покупателя через `getSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -256,7 +256,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->getDto(EntityType::SalesReturn->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает возврат покупателя через `getSalesReturnMetadataStateById`.
+     * Получает статус metadata для возврат покупателя через `getSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -285,7 +285,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->getDto(EntityType::SalesReturn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), SalesReturnPositionDto::class);
     }
     /**
-     * Получает возврат покупателя через `getSalesReturnPositions`.
+     * Получает строки документа для возврат покупателя через `getSalesReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions` и подставляет path-параметры.
@@ -302,7 +302,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->getDto(EntityType::SalesReturn->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), SalesReturnPositionListDto::class);
     }
     /**
-     * Обновляет или формирует возврат покупателя через `getSalesReturnTemplate`.
+     * Получает шаблон для возврат покупателя через `getSalesReturnTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/new` и подставляет path-параметры.
@@ -315,7 +315,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->putDto(EntityType::SalesReturn->endpoint().'/new', null, [], SalesReturnDto::class);
     }
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturn`.
+     * Обновляет возврат покупателя через `updateSalesReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}` и подставляет path-параметры.
@@ -331,7 +331,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->putDto(EntityType::SalesReturn->endpoint()."/${id}", $salesReturn, compact('expand', 'fields'), SalesReturnDto::class);
     }
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для возврат покупателя через `updateSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -345,7 +345,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->putDto(EntityType::SalesReturn->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturnMetadataStateById`.
+     * Обновляет статус metadata для возврат покупателя через `updateSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ final readonly class SalesReturnsApi extends AbstractDocumentsApi implements Sal
         return $this->putDto(EntityType::SalesReturn->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturnPosition`.
+     * Обновляет строки документа для возврат покупателя через `updateSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/{positionId}` и подставляет path-параметры.

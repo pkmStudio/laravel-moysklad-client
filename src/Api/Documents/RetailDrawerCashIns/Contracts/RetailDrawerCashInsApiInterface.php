@@ -22,7 +22,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет внесение денег в кассу через `addRetailDrawerCashInFiles`.
+     * Добавляет файлы для внесение денег в кассу через `addRetailDrawerCashInFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/{id}/files` и подставляет path-параметры.
@@ -34,7 +34,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет внесение денег в кассу через `createRetailDrawerCashIn`.
+     * Создает внесение денег в кассу через `createRetailDrawerCashIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin` и подставляет path-параметры.
@@ -46,7 +46,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailDrawerCashInDto;
     /**
-     * Создает или выполняет внесение денег в кассу через `createRetailDrawerCashInBatch`.
+     * Создает внесение денег в кассу пачкой через `createRetailDrawerCashInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/batch` и подставляет path-параметры.
@@ -60,7 +60,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет внесение денег в кассу через `createRetailDrawerCashInMetadataAttribute`.
+     * Создает дополнительное поле metadata для внесение денег в кассу через `createRetailDrawerCashInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/attributes` и подставляет path-параметры.
@@ -71,7 +71,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет внесение денег в кассу через `createRetailDrawerCashInMetadataState`.
+     * Создает статус metadata для внесение денег в кассу через `createRetailDrawerCashInMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/states` и подставляет path-параметры.
@@ -82,7 +82,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет внесение денег в кассу через `createRetailDrawerCashInMetadataStatesBatch`.
+     * Создает статусы metadata для внесение денег в кассу пачкой через `createRetailDrawerCashInMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/states/batch` и подставляет path-параметры.
@@ -106,7 +106,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет внесение денег в кассу через `deleteRetailDrawerCashInBatch`.
+     * Удаляет внесение денег в кассу пачкой через `deleteRetailDrawerCashInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/delete` и подставляет path-параметры.
@@ -131,7 +131,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет внесение денег в кассу через `deleteRetailDrawerCashInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для внесение денег в кассу через `deleteRetailDrawerCashInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -142,7 +142,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет внесение денег в кассу через `deleteRetailDrawerCashInMetadataStateById`.
+     * Удаляет статус metadata для внесение денег в кассу через `deleteRetailDrawerCashInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/states/{id}` и подставляет path-параметры.
@@ -206,7 +206,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MetadataDto;
     /**
-     * Получает внесение денег в кассу через `getRetailDrawerCashInMetadataAttribute`.
+     * Получает дополнительное поле metadata для внесение денег в кассу через `getRetailDrawerCashInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/attributes` и подставляет path-параметры.
@@ -218,7 +218,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает внесение денег в кассу через `getRetailDrawerCashInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для внесение денег в кассу через `getRetailDrawerCashInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -229,7 +229,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает внесение денег в кассу через `getRetailDrawerCashInMetadataStateById`.
+     * Получает статус metadata для внесение денег в кассу через `getRetailDrawerCashInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/states/{id}` и подставляет path-параметры.
@@ -240,7 +240,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         string $id
     ): StateDto;
     /**
-     * Обновляет или формирует внесение денег в кассу через `getRetailDrawerCashInTemplate`.
+     * Получает шаблон для внесение денег в кассу через `getRetailDrawerCashInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/new` и подставляет path-параметры.
@@ -251,7 +251,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         
     ): RetailDrawerCashInDto;
     /**
-     * Обновляет или формирует внесение денег в кассу через `updateRetailDrawerCashIn`.
+     * Обновляет внесение денег в кассу через `updateRetailDrawerCashIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/{id}` и подставляет path-параметры.
@@ -264,7 +264,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailDrawerCashInDto;
     /**
-     * Обновляет или формирует внесение денег в кассу через `updateRetailDrawerCashInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для внесение денег в кассу через `updateRetailDrawerCashInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -276,7 +276,7 @@ interface RetailDrawerCashInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует внесение денег в кассу через `updateRetailDrawerCashInMetadataStateById`.
+     * Обновляет статус metadata для внесение денег в кассу через `updateRetailDrawerCashInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashin/metadata/states/{id}` и подставляет path-параметры.

@@ -22,7 +22,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
 {
 
     /**
-     * Создает или выполняет отгрузку через `createDemand`.
+     * Создает отгрузку через `createDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand` и подставляет path-параметры.
@@ -36,7 +36,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->postDto(EntityType::Demand->endpoint(), $demand, compact('expand'), DemandDto::class);
     }
     /**
-     * Создает или выполняет отгрузку через `createDemandBatch`.
+     * Создает отгрузку пачкой через `createDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/batch` и подставляет path-параметры.
@@ -52,7 +52,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->postCollection(EntityType::Demand->endpoint().'/batch', $demands, compact('expand'), DemandDto::class);
     }
     /**
-     * Создает или выполняет отгрузку через `createDemandMetadataAttribute`.
+     * Создает дополнительное поле metadata для отгрузку через `createDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes` и подставляет path-параметры.
@@ -65,7 +65,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->postDto(EntityType::Demand->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет отгрузку через `createDemandPosition`.
+     * Создает строки документа для отгрузку через `createDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->postDto(EntityType::Demand->endpoint()."/${id}".'/positions', $demandPosition, compact('expand'), DemandPositionDto::class);
     }
     /**
-     * Создает или выполняет отгрузку через `createDemandPositions`.
+     * Создает строки документа для отгрузку через `createDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         $this->deleteVoid(EntityType::Demand->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет отгрузку через `deleteDemandBatch`.
+     * Удаляет отгрузку пачкой через `deleteDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/delete` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->postCollection(EntityType::Demand->endpoint().'/delete', $demands, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет отгрузку через `deleteDemandMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для отгрузку через `deleteDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -138,7 +138,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         $this->deleteVoid(EntityType::Demand->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет отгрузку через `deleteDemandMetadataStateById`.
+     * Удаляет статус metadata для отгрузку через `deleteDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/states/{id}` и подставляет path-параметры.
@@ -151,7 +151,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         $this->deleteVoid(EntityType::Demand->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет отгрузку через `deleteDemandPosition`.
+     * Удаляет строки документа для отгрузку через `deleteDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         $this->deleteVoid(EntityType::Demand->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет отгрузку через `deleteDemandPositionsBatch`.
+     * Удаляет строки документа для отгрузку пачкой через `deleteDemandPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/delete` и подставляет path-параметры.
@@ -229,7 +229,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->getDto(EntityType::Demand->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает отгрузку через `getDemandMetadataAttribute`.
+     * Получает дополнительное поле metadata для отгрузку через `getDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes` и подставляет path-параметры.
@@ -243,7 +243,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->getDto(EntityType::Demand->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает отгрузку через `getDemandMetadataAttributeById`.
+     * Получает дополнительное поле metadata для отгрузку через `getDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -256,7 +256,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->getDto(EntityType::Demand->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает отгрузку через `getDemandMetadataStateById`.
+     * Получает статус metadata для отгрузку через `getDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/states/{id}` и подставляет path-параметры.
@@ -285,7 +285,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->getDto(EntityType::Demand->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), DemandPositionDto::class);
     }
     /**
-     * Получает отгрузку через `getDemandPositions`.
+     * Получает строки документа для отгрузку через `getDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions` и подставляет path-параметры.
@@ -302,7 +302,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->getDto(EntityType::Demand->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), DemandPositionListDto::class);
     }
     /**
-     * Обновляет или формирует отгрузку через `getDemandTemplate`.
+     * Получает шаблон для отгрузку через `getDemandTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/new` и подставляет path-параметры.
@@ -315,7 +315,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->putDto(EntityType::Demand->endpoint().'/new', null, [], DemandDto::class);
     }
     /**
-     * Обновляет или формирует отгрузку через `updateDemand`.
+     * Обновляет отгрузку через `updateDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}` и подставляет path-параметры.
@@ -331,7 +331,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->putDto(EntityType::Demand->endpoint()."/${id}", $demand, compact('expand', 'fields'), DemandDto::class);
     }
     /**
-     * Обновляет или формирует отгрузку через `updateDemandMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для отгрузку через `updateDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -345,7 +345,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->putDto(EntityType::Demand->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует отгрузку через `updateDemandMetadataStateById`.
+     * Обновляет статус metadata для отгрузку через `updateDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/states/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ final readonly class DemandsApi extends AbstractDocumentsApi implements DemandsA
         return $this->putDto(EntityType::Demand->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует отгрузку через `updateDemandPosition`.
+     * Обновляет строки документа для отгрузку через `updateDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/{positionId}` и подставляет path-параметры.

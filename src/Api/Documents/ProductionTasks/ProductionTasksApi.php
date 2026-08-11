@@ -15,7 +15,7 @@ final readonly class ProductionTasksApi extends AbstractDocumentsApi implements 
 {
 
     /**
-     * Создает или выполняет производственное задание через `createProductionTaskMetadataAttribute`.
+     * Создает дополнительное поле metadata для производственное задание через `createProductionTaskMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/productiontask/metadata/attributes` и подставляет path-параметры.
@@ -28,7 +28,7 @@ final readonly class ProductionTasksApi extends AbstractDocumentsApi implements 
         return $this->postDto(EntityType::ProductionTask->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает производственное задание через `getProductionTaskMetadataAttribute`.
+     * Получает дополнительное поле metadata для производственное задание через `getProductionTaskMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/productiontask/metadata/attributes` и подставляет path-параметры.

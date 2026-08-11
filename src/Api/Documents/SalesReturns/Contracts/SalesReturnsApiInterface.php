@@ -21,7 +21,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturn`.
+     * Создает возврат покупателя через `createSalesReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn` и подставляет path-параметры.
@@ -33,7 +33,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): SalesReturnDto;
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnBatch`.
+     * Создает возврат покупателя пачкой через `createSalesReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/batch` и подставляет path-параметры.
@@ -47,7 +47,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для возврат покупателя через `createSalesReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes` и подставляет path-параметры.
@@ -58,7 +58,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnPosition`.
+     * Создает строки документа для возврат покупателя через `createSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions` и подставляет path-параметры.
@@ -71,7 +71,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): SalesReturnPositionDto;
     /**
-     * Создает или выполняет возврат покупателя через `createSalesReturnPositions`.
+     * Создает строки документа для возврат покупателя через `createSalesReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет возврат покупателя через `deleteSalesReturnBatch`.
+     * Удаляет возврат покупателя пачкой через `deleteSalesReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/delete` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $salesReturns
     ): MoySkladDtoCollection;
     /**
-     * Удаляет возврат покупателя через `deleteSalesReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для возврат покупателя через `deleteSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -121,7 +121,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет возврат покупателя через `deleteSalesReturnMetadataStateById`.
+     * Удаляет статус metadata для возврат покупателя через `deleteSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -132,7 +132,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет возврат покупателя через `deleteSalesReturnPosition`.
+     * Удаляет строки документа для возврат покупателя через `deleteSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -145,7 +145,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет возврат покупателя через `deleteSalesReturnPositionsBatch`.
+     * Удаляет строки документа для возврат покупателя пачкой через `deleteSalesReturnPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/delete` и подставляет path-параметры.
@@ -200,7 +200,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает возврат покупателя через `getSalesReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для возврат покупателя через `getSalesReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes` и подставляет path-параметры.
@@ -212,7 +212,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает возврат покупателя через `getSalesReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для возврат покупателя через `getSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -223,7 +223,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает возврат покупателя через `getSalesReturnMetadataStateById`.
+     * Получает статус metadata для возврат покупателя через `getSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -248,7 +248,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): SalesReturnPositionDto;
     /**
-     * Получает возврат покупателя через `getSalesReturnPositions`.
+     * Получает строки документа для возврат покупателя через `getSalesReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions` и подставляет path-параметры.
@@ -263,7 +263,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): SalesReturnPositionListDto;
     /**
-     * Обновляет или формирует возврат покупателя через `getSalesReturnTemplate`.
+     * Получает шаблон для возврат покупателя через `getSalesReturnTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/new` и подставляет path-параметры.
@@ -274,7 +274,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         
     ): SalesReturnDto;
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturn`.
+     * Обновляет возврат покупателя через `updateSalesReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}` и подставляет path-параметры.
@@ -288,7 +288,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): SalesReturnDto;
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для возврат покупателя через `updateSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -300,7 +300,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturnMetadataStateById`.
+     * Обновляет статус metadata для возврат покупателя через `updateSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -312,7 +312,7 @@ interface SalesReturnsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует возврат покупателя через `updateSalesReturnPosition`.
+     * Обновляет строки документа для возврат покупателя через `updateSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/salesreturn/{id}/positions/{positionId}` и подставляет path-параметры.

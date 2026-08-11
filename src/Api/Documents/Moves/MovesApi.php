@@ -25,7 +25,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
 {
 
     /**
-     * Создает или выполняет перемещение через `addMoveFiles`.
+     * Добавляет файлы для перемещение через `addMoveFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->postCollection(EntityType::Move->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет перемещение через `createMove`.
+     * Создает перемещение через `createMove`.
      *
      * Шаги:
      * 1. Собирает path `entity/move` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->postDto(EntityType::Move->endpoint(), $move, compact('expand'), MoveDto::class);
     }
     /**
-     * Создает или выполняет перемещение через `createMoveBatch`.
+     * Создает перемещение пачкой через `createMoveBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->postCollection(EntityType::Move->endpoint().'/batch', $moves, compact('expand'), MoveDto::class);
     }
     /**
-     * Создает или выполняет перемещение через `createMoveMetadataAttribute`.
+     * Создает дополнительное поле metadata для перемещение через `createMoveMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->postDto(EntityType::Move->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет перемещение через `createMovePosition`.
+     * Создает строки документа для перемещение через `createMovePosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/positions` и подставляет path-параметры.
@@ -97,7 +97,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->postDto(EntityType::Move->endpoint()."/${id}".'/positions', $movePosition, compact('expand'), MovePositionDto::class);
     }
     /**
-     * Создает или выполняет перемещение через `createMovePositions`.
+     * Создает строки документа для перемещение через `createMovePositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/positions/batch` и подставляет path-параметры.
@@ -127,7 +127,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         $this->deleteVoid(EntityType::Move->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет перемещение через `deleteMoveBatch`.
+     * Удаляет перемещение пачкой через `deleteMoveBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/delete` и подставляет path-параметры.
@@ -156,7 +156,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         $this->deleteVoid(EntityType::Move->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет перемещение через `deleteMoveMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для перемещение через `deleteMoveMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/attributes/{id}` и подставляет path-параметры.
@@ -169,7 +169,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         $this->deleteVoid(EntityType::Move->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет перемещение через `deleteMoveMetadataStateById`.
+     * Удаляет статус metadata для перемещение через `deleteMoveMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/states/{id}` и подставляет path-параметры.
@@ -182,7 +182,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         $this->deleteVoid(EntityType::Move->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет перемещение через `deleteMovePosition`.
+     * Удаляет строки документа для перемещение через `deleteMovePosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         $this->deleteVoid(EntityType::Move->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет перемещение через `deleteMovePositionsBatch`.
+     * Удаляет строки документа для перемещение пачкой через `deleteMovePositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/positions/delete` и подставляет path-параметры.
@@ -275,7 +275,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->getDto(EntityType::Move->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает перемещение через `getMoveMetadataAttribute`.
+     * Получает дополнительное поле metadata для перемещение через `getMoveMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/attributes` и подставляет path-параметры.
@@ -289,7 +289,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->getDto(EntityType::Move->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает перемещение через `getMoveMetadataAttributeById`.
+     * Получает дополнительное поле metadata для перемещение через `getMoveMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/attributes/{id}` и подставляет path-параметры.
@@ -302,7 +302,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->getDto(EntityType::Move->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает перемещение через `getMoveMetadataStateById`.
+     * Получает статус metadata для перемещение через `getMoveMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/states/{id}` и подставляет path-параметры.
@@ -331,7 +331,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->getDto(EntityType::Move->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), MovePositionDto::class);
     }
     /**
-     * Получает перемещение через `getMovePositions`.
+     * Получает строки документа для перемещение через `getMovePositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/positions` и подставляет path-параметры.
@@ -349,7 +349,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->getDto(EntityType::Move->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'search', 'expand', 'fields'), MovePositionListDto::class);
     }
     /**
-     * Обновляет или формирует перемещение через `getMoveTemplate`.
+     * Получает шаблон для перемещение через `getMoveTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/new` и подставляет path-параметры.
@@ -362,7 +362,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->putDto(EntityType::Move->endpoint().'/new', null, [], MoveDto::class);
     }
     /**
-     * Обновляет или формирует перемещение через `updateMove`.
+     * Обновляет перемещение через `updateMove`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}` и подставляет path-параметры.
@@ -378,7 +378,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->putDto(EntityType::Move->endpoint()."/${id}", $move, compact('expand', 'fields'), MoveDto::class);
     }
     /**
-     * Обновляет или формирует перемещение через `updateMoveMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для перемещение через `updateMoveMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/attributes/{id}` и подставляет path-параметры.
@@ -392,7 +392,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->putDto(EntityType::Move->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует перемещение через `updateMoveMetadataStateById`.
+     * Обновляет статус metadata для перемещение через `updateMoveMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/metadata/states/{id}` и подставляет path-параметры.
@@ -406,7 +406,7 @@ final readonly class MovesApi extends AbstractDocumentsApi implements MovesApiIn
         return $this->putDto(EntityType::Move->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует перемещение через `updateMovePosition`.
+     * Обновляет строки документа для перемещение через `updateMovePosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/move/{id}/positions/{positionId}` и подставляет path-параметры.

@@ -18,7 +18,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrder`.
+     * Создает заказ на эмиссию кодов маркировки через `createEmissionOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder` и подставляет path-параметры.
@@ -30,7 +30,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EmissionOrderDto;
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrderBatch`.
+     * Создает заказ на эмиссию кодов маркировки пачкой через `createEmissionOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/batch` и подставляет path-параметры.
@@ -44,7 +44,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrderPosition`.
+     * Создает строки документа для заказ на эмиссию кодов маркировки через `createEmissionOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions` и подставляет path-параметры.
@@ -57,7 +57,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EmissionOrderPositionDto;
     /**
-     * Создает или выполняет заказ на эмиссию кодов маркировки через `createEmissionOrderPositions`.
+     * Создает строки документа для заказ на эмиссию кодов маркировки через `createEmissionOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions/batch` и подставляет path-параметры.
@@ -72,7 +72,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Удаляет заказ на эмиссию кодов маркировки через `deleteEmissionOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ на эмиссию кодов маркировки через `deleteEmissionOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/metadata/states/{id}` и подставляет path-параметры.
@@ -124,7 +124,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает заказ на эмиссию кодов маркировки через `getEmissionOrderMetadataStateById`.
+     * Получает статус metadata для заказ на эмиссию кодов маркировки через `getEmissionOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/metadata/states/{id}` и подставляет path-параметры.
@@ -149,7 +149,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): EmissionOrderPositionDto;
     /**
-     * Получает заказ на эмиссию кодов маркировки через `getEmissionOrderPositions`.
+     * Получает строки документа для заказ на эмиссию кодов маркировки через `getEmissionOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions` и подставляет path-параметры.
@@ -164,7 +164,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): EmissionOrderPositionListDto;
     /**
-     * Обновляет или формирует заказ на эмиссию кодов маркировки через `updateEmissionOrder`.
+     * Обновляет заказ на эмиссию кодов маркировки через `updateEmissionOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}` и подставляет path-параметры.
@@ -178,7 +178,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): EmissionOrderDto;
     /**
-     * Обновляет или формирует заказ на эмиссию кодов маркировки через `updateEmissionOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ на эмиссию кодов маркировки через `updateEmissionOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/metadata/states/{id}` и подставляет path-параметры.
@@ -190,7 +190,7 @@ interface EmissionOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует заказ на эмиссию кодов маркировки через `updateEmissionOrderPosition`.
+     * Обновляет строки документа для заказ на эмиссию кодов маркировки через `updateEmissionOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/emissionorder/{id}/positions/{positionId}` и подставляет path-параметры.

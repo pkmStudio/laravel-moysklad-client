@@ -25,7 +25,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
 {
 
     /**
-     * Создает или выполняет выданный отчет комиссионера через `addCommissionReportOutFiles`.
+     * Добавляет файлы для выданный отчет комиссионера через `addCommissionReportOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postCollection(EntityType::CommissionReportOut->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOut`.
+     * Создает выданный отчет комиссионера через `createCommissionReportOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::CommissionReportOut->endpoint(), $commissionReportOut, compact('expand'), CommissionReportOutDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutBatch`.
+     * Создает выданный отчет комиссионера пачкой через `createCommissionReportOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postCollection(EntityType::CommissionReportOut->endpoint().'/batch', $commissionReportOuts, compact('expand'), CommissionReportOutDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для выданный отчет комиссионера через `createCommissionReportOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::CommissionReportOut->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutMetadataState`.
+     * Создает статус metadata для выданный отчет комиссионера через `createCommissionReportOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::CommissionReportOut->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutMetadataStatesBatch`.
+     * Создает статусы metadata для выданный отчет комиссионера пачкой через `createCommissionReportOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postCollection(EntityType::CommissionReportOut->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutPosition`.
+     * Создает строки документа для выданный отчет комиссионера через `createCommissionReportOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/positions', $commissionReportOutPosition, compact('expand'), CommissionReportOutPositionDto::class);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutPositions`.
+     * Создает строки документа для выданный отчет комиссионера через `createCommissionReportOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/batch` и подставляет path-параметры.
@@ -155,7 +155,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::CommissionReportOut->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `deleteCommissionReportOutBatch`.
+     * Удаляет выданный отчет комиссионера пачкой через `deleteCommissionReportOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/delete` и подставляет path-параметры.
@@ -184,7 +184,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::CommissionReportOut->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет выданный отчет комиссионера через `deleteCommissionReportOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для выданный отчет комиссионера через `deleteCommissionReportOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::CommissionReportOut->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет выданный отчет комиссионера через `deleteCommissionReportOutMetadataStateById`.
+     * Удаляет статус metadata для выданный отчет комиссионера через `deleteCommissionReportOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/{id}` и подставляет path-параметры.
@@ -210,7 +210,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::CommissionReportOut->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет выданный отчет комиссионера через `deleteCommissionReportOutPosition`.
+     * Удаляет строки документа для выданный отчет комиссионера через `deleteCommissionReportOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -225,7 +225,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::CommissionReportOut->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет выданный отчет комиссионера через `deleteCommissionReportOutPositionsBatch`.
+     * Удаляет строки документа для выданный отчет комиссионера пачкой через `deleteCommissionReportOutPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/delete` и подставляет path-параметры.
@@ -302,7 +302,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::CommissionReportOut->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для выданный отчет комиссионера через `getCommissionReportOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes` и подставляет path-параметры.
@@ -316,7 +316,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::CommissionReportOut->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для выданный отчет комиссионера через `getCommissionReportOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -329,7 +329,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::CommissionReportOut->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutMetadataStateById`.
+     * Получает статус metadata для выданный отчет комиссионера через `getCommissionReportOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/{id}` и подставляет path-параметры.
@@ -357,7 +357,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'), CommissionReportOutPositionDto::class);
     }
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutPositions`.
+     * Получает строки документа для выданный отчет комиссионера через `getCommissionReportOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions` и подставляет path-параметры.
@@ -373,7 +373,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), CommissionReportOutPositionListDto::class);
     }
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOut`.
+     * Обновляет выданный отчет комиссионера через `updateCommissionReportOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}` и подставляет path-параметры.
@@ -388,7 +388,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->putDto(EntityType::CommissionReportOut->endpoint()."/${id}", $commissionReportOut, compact('expand'), CommissionReportOutDto::class);
     }
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для выданный отчет комиссионера через `updateCommissionReportOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -402,7 +402,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->putDto(EntityType::CommissionReportOut->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOutMetadataStateById`.
+     * Обновляет статус metadata для выданный отчет комиссионера через `updateCommissionReportOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/{id}` и подставляет path-параметры.
@@ -416,7 +416,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         return $this->putDto(EntityType::CommissionReportOut->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOutPosition`.
+     * Обновляет строки документа для выданный отчет комиссионера через `updateCommissionReportOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/{positionId}` и подставляет path-параметры.

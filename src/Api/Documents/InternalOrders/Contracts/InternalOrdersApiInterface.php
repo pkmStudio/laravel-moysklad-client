@@ -21,7 +21,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrder`.
+     * Создает внутренний заказ через `createInternalOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder` и подставляет path-параметры.
@@ -33,7 +33,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InternalOrderDto;
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderBatch`.
+     * Создает внутренний заказ пачкой через `createInternalOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/batch` и подставляет path-параметры.
@@ -47,7 +47,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для внутренний заказ через `createInternalOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes` и подставляет path-параметры.
@@ -58,7 +58,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderMetadataState`.
+     * Создает статус metadata для внутренний заказ через `createInternalOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states` и подставляет path-параметры.
@@ -69,7 +69,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderMetadataStatesBatch`.
+     * Создает статусы metadata для внутренний заказ пачкой через `createInternalOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/batch` и подставляет path-параметры.
@@ -82,7 +82,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderPosition`.
+     * Создает строки документа для внутренний заказ через `createInternalOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions` и подставляет path-параметры.
@@ -95,7 +95,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InternalOrderPositionDto;
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderPositions`.
+     * Создает строки документа для внутренний заказ через `createInternalOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/batch` и подставляет path-параметры.
@@ -121,7 +121,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет внутренний заказ через `deleteInternalOrderBatch`.
+     * Удаляет внутренний заказ пачкой через `deleteInternalOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/delete` и подставляет path-параметры.
@@ -134,7 +134,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $internalOrders
     ): MoySkladDtoCollection;
     /**
-     * Удаляет внутренний заказ через `deleteInternalOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для внутренний заказ через `deleteInternalOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -145,7 +145,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет внутренний заказ через `deleteInternalOrderMetadataStateById`.
+     * Удаляет статус metadata для внутренний заказ через `deleteInternalOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/{id}` и подставляет path-параметры.
@@ -156,7 +156,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет внутренний заказ через `deleteInternalOrderPosition`.
+     * Удаляет строки документа для внутренний заказ через `deleteInternalOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -169,7 +169,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет внутренний заказ через `deleteInternalOrderPositionsBatch`.
+     * Удаляет строки документа для внутренний заказ пачкой через `deleteInternalOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/delete` и подставляет path-параметры.
@@ -223,7 +223,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает внутренний заказ через `getInternalOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для внутренний заказ через `getInternalOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes` и подставляет path-параметры.
@@ -235,7 +235,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает внутренний заказ через `getInternalOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для внутренний заказ через `getInternalOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -246,7 +246,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает внутренний заказ через `getInternalOrderMetadataStateById`.
+     * Получает статус metadata для внутренний заказ через `getInternalOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/{id}` и подставляет path-параметры.
@@ -270,7 +270,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InternalOrderPositionDto;
     /**
-     * Получает внутренний заказ через `getInternalOrderPositions`.
+     * Получает строки документа для внутренний заказ через `getInternalOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions` и подставляет path-параметры.
@@ -284,7 +284,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InternalOrderPositionListDto;
     /**
-     * Обновляет или формирует внутренний заказ через `getInternalOrderTemplate`.
+     * Получает шаблон для внутренний заказ через `getInternalOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/new` и подставляет path-параметры.
@@ -295,7 +295,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         
     ): InternalOrderDto;
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrder`.
+     * Обновляет внутренний заказ через `updateInternalOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}` и подставляет path-параметры.
@@ -308,7 +308,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InternalOrderDto;
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для внутренний заказ через `updateInternalOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -320,7 +320,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrderMetadataStateById`.
+     * Обновляет статус metadata для внутренний заказ через `updateInternalOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/{id}` и подставляет path-параметры.
@@ -332,7 +332,7 @@ interface InternalOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrderPosition`.
+     * Обновляет строки документа для внутренний заказ через `updateInternalOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/{positionId}` и подставляет path-параметры.

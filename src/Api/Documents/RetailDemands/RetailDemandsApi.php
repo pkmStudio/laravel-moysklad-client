@@ -22,7 +22,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
 {
 
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemand`.
+     * Создает розничную продажу через `createRetailDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand` и подставляет path-параметры.
@@ -36,7 +36,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->postDto(EntityType::RetailDemand->endpoint(), $retailDemand, compact('expand'), RetailDemandDto::class);
     }
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandBatch`.
+     * Создает розничную продажу пачкой через `createRetailDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/batch` и подставляет path-параметры.
@@ -52,7 +52,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->postCollection(EntityType::RetailDemand->endpoint().'/batch', $retailDemands, compact('expand'), RetailDemandDto::class);
     }
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandMetadataAttribute`.
+     * Создает дополнительное поле metadata для розничную продажу через `createRetailDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes` и подставляет path-параметры.
@@ -65,7 +65,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->postDto(EntityType::RetailDemand->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandMetadataState`.
+     * Создает статус metadata для розничную продажу через `createRetailDemandMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states` и подставляет path-параметры.
@@ -78,7 +78,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->postDto(EntityType::RetailDemand->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandPosition`.
+     * Создает строки документа для розничную продажу через `createRetailDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions` и подставляет path-параметры.
@@ -93,7 +93,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->postDto(EntityType::RetailDemand->endpoint()."/${id}".'/positions', $retailDemandPosition, compact('expand'), RetailDemandPositionDto::class);
     }
     /**
-     * Создает или выполняет розничную продажу через `createRetailDemandPositions`.
+     * Создает строки документа для розничную продажу через `createRetailDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/batch` и подставляет path-параметры.
@@ -123,7 +123,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         $this->deleteVoid(EntityType::RetailDemand->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет розничную продажу через `deleteRetailDemandBatch`.
+     * Удаляет розничную продажу пачкой через `deleteRetailDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/delete` и подставляет path-параметры.
@@ -138,7 +138,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->postCollection(EntityType::RetailDemand->endpoint().'/delete', $retailDemands, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет розничную продажу через `deleteRetailDemandMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для розничную продажу через `deleteRetailDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -151,7 +151,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         $this->deleteVoid(EntityType::RetailDemand->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет розничную продажу через `deleteRetailDemandMetadataStateById`.
+     * Удаляет статус metadata для розничную продажу через `deleteRetailDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states/{id}` и подставляет path-параметры.
@@ -164,7 +164,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         $this->deleteVoid(EntityType::RetailDemand->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет розничную продажу через `deleteRetailDemandPosition`.
+     * Удаляет строки документа для розничную продажу через `deleteRetailDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -179,7 +179,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         $this->deleteVoid(EntityType::RetailDemand->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет розничную продажу через `deleteRetailDemandPositionsBatch`.
+     * Удаляет строки документа для розничную продажу пачкой через `deleteRetailDemandPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/delete` и подставляет path-параметры.
@@ -242,7 +242,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->getDto(EntityType::RetailDemand->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает розничную продажу через `getRetailDemandMetadataAttribute`.
+     * Получает дополнительное поле metadata для розничную продажу через `getRetailDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes` и подставляет path-параметры.
@@ -256,7 +256,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->getDto(EntityType::RetailDemand->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает розничную продажу через `getRetailDemandMetadataAttributeById`.
+     * Получает дополнительное поле metadata для розничную продажу через `getRetailDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -269,7 +269,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->getDto(EntityType::RetailDemand->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает розничную продажу через `getRetailDemandMetadataStateById`.
+     * Получает статус metadata для розничную продажу через `getRetailDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states/{id}` и подставляет path-параметры.
@@ -298,7 +298,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->getDto(EntityType::RetailDemand->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), RetailDemandPositionDto::class);
     }
     /**
-     * Получает розничную продажу через `getRetailDemandPositions`.
+     * Получает строки документа для розничную продажу через `getRetailDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions` и подставляет path-параметры.
@@ -315,7 +315,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->getDto(EntityType::RetailDemand->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), RetailDemandPositionListDto::class);
     }
     /**
-     * Обновляет или формирует розничную продажу через `getRetailDemandTemplate`.
+     * Получает шаблон для розничную продажу через `getRetailDemandTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/new` и подставляет path-параметры.
@@ -328,7 +328,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->putDto(EntityType::RetailDemand->endpoint().'/new', null, [], RetailDemandDto::class);
     }
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemand`.
+     * Обновляет розничную продажу через `updateRetailDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}` и подставляет path-параметры.
@@ -344,7 +344,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->putDto(EntityType::RetailDemand->endpoint()."/${id}", $retailDemand, compact('expand', 'fields'), RetailDemandDto::class);
     }
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemandMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для розничную продажу через `updateRetailDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -358,7 +358,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->putDto(EntityType::RetailDemand->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemandMetadataStateById`.
+     * Обновляет статус metadata для розничную продажу через `updateRetailDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/metadata/states/{id}` и подставляет path-параметры.
@@ -372,7 +372,7 @@ final readonly class RetailDemandsApi extends AbstractDocumentsApi implements Re
         return $this->putDto(EntityType::RetailDemand->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует розничную продажу через `updateRetailDemandPosition`.
+     * Обновляет строки документа для розничную продажу через `updateRetailDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildemand/{id}/positions/{positionId}` и подставляет path-параметры.

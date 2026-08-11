@@ -18,7 +18,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет розничную смену через `createRetailShift`.
+     * Создает розничную смену через `createRetailShift`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift` и подставляет path-параметры.
@@ -30,7 +30,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailShiftDto;
     /**
-     * Создает или выполняет розничную смену через `createRetailShiftBatch`.
+     * Создает розничную смену пачкой через `createRetailShiftBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/batch` и подставляет path-параметры.
@@ -44,7 +44,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет розничную смену через `createRetailShiftMetadataAttribute`.
+     * Создает дополнительное поле metadata для розничную смену через `createRetailShiftMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes` и подставляет path-параметры.
@@ -66,7 +66,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет розничную смену через `deleteRetailShiftBatch`.
+     * Удаляет розничную смену пачкой через `deleteRetailShiftBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/delete` и подставляет path-параметры.
@@ -79,7 +79,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $retailShifts
     ): MoySkladDtoCollection;
     /**
-     * Удаляет розничную смену через `deleteRetailShiftMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для розничную смену через `deleteRetailShiftMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes/{id}` и подставляет path-параметры.
@@ -113,7 +113,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает розничную смену через `getRetailShiftMetadataAttribute`.
+     * Получает дополнительное поле metadata для розничную смену через `getRetailShiftMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes` и подставляет path-параметры.
@@ -125,7 +125,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает розничную смену через `getRetailShiftMetadataAttributeById`.
+     * Получает дополнительное поле metadata для розничную смену через `getRetailShiftMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes/{id}` и подставляет path-параметры.
@@ -153,7 +153,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailShiftListDto;
     /**
-     * Обновляет или формирует розничную смену через `updateRetailShift`.
+     * Обновляет розничную смену через `updateRetailShift`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/{id}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ interface RetailShiftsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailShiftDto;
     /**
-     * Обновляет или формирует розничную смену через `updateRetailShiftMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для розничную смену через `updateRetailShiftMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes/{id}` и подставляет path-параметры.

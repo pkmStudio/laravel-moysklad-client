@@ -20,7 +20,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
 {
 
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureIn`.
+     * Создает полученный счет-фактуру через `createFactureIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein` и подставляет path-параметры.
@@ -34,7 +34,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->postDto(EntityType::FactureIn->endpoint(), $factureIn, compact('expand'), FactureInDto::class);
     }
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInMetadataAttribute`.
+     * Создает дополнительное поле metadata для полученный счет-фактуру через `createFactureInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes` и подставляет path-параметры.
@@ -47,7 +47,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->postDto(EntityType::FactureIn->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInMetadataState`.
+     * Создает статус metadata для полученный счет-фактуру через `createFactureInMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states` и подставляет path-параметры.
@@ -60,7 +60,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->postDto(EntityType::FactureIn->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInMetadataStatesBatch`.
+     * Создает статусы metadata для полученный счет-фактуру пачкой через `createFactureInMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/batch` и подставляет path-параметры.
@@ -75,7 +75,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->postCollection(EntityType::FactureIn->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет полученный счет-фактуру через `createFactureInsBatch`.
+     * Создает полученный счет-фактуру пачкой через `createFactureInsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/batch` и подставляет path-параметры.
@@ -104,7 +104,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         $this->deleteVoid(EntityType::FactureIn->endpoint()."/${id}", []);
     }
     /**
-     * Удаляет полученный счет-фактуру через `deleteFactureInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для полученный счет-фактуру через `deleteFactureInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -117,7 +117,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         $this->deleteVoid(EntityType::FactureIn->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет полученный счет-фактуру через `deleteFactureInMetadataStateById`.
+     * Удаляет статус metadata для полученный счет-фактуру через `deleteFactureInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/{id}` и подставляет path-параметры.
@@ -130,7 +130,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         $this->deleteVoid(EntityType::FactureIn->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Создает или выполняет полученный счет-фактуру через `deleteFactureInsBatch`.
+     * Удаляет полученный счет-фактуру пачкой через `deleteFactureInsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/delete` и подставляет path-параметры.
@@ -172,7 +172,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->getDto(EntityType::FactureIn->endpoint().'/metadata', compact('expand'), MetadataDto::class);
     }
     /**
-     * Получает полученный счет-фактуру через `getFactureInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для полученный счет-фактуру через `getFactureInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -185,7 +185,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->getDto(EntityType::FactureIn->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает полученный счет-фактуру через `getFactureInMetadataAttributes`.
+     * Получает список дополнительных полей metadata для полученный счет-фактуру через `getFactureInMetadataAttributes`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes` и подставляет path-параметры.
@@ -199,7 +199,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->getDto(EntityType::FactureIn->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает полученный счет-фактуру через `getFactureInMetadataStateById`.
+     * Получает статус metadata для полученный счет-фактуру через `getFactureInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/{id}` и подставляет path-параметры.
@@ -212,7 +212,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->getDto(EntityType::FactureIn->endpoint().'/metadata'.'/states'."/${id}", [], StateDto::class);
     }
     /**
-     * Обновляет или формирует полученный счет-фактуру через `getFactureInTemplate`.
+     * Получает шаблон для полученный счет-фактуру через `getFactureInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/new` и подставляет path-параметры.
@@ -244,7 +244,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->getDto(EntityType::FactureIn->endpoint(), compact('limit', 'offset', 'search', 'filter', 'expand', 'order', 'fields'), FactureInListDto::class);
     }
     /**
-     * Обновляет или формирует полученный счет-фактуру через `updateFactureIn`.
+     * Обновляет полученный счет-фактуру через `updateFactureIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/{id}` и подставляет path-параметры.
@@ -259,7 +259,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->putDto(EntityType::FactureIn->endpoint()."/${id}", $factureIn, compact('expand'), FactureInDto::class);
     }
     /**
-     * Обновляет или формирует полученный счет-фактуру через `updateFactureInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для полученный счет-фактуру через `updateFactureInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -273,7 +273,7 @@ final readonly class FactureInsApi extends AbstractDocumentsApi implements Factu
         return $this->putDto(EntityType::FactureIn->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует полученный счет-фактуру через `updateFactureInMetadataStateById`.
+     * Обновляет статус metadata для полученный счет-фактуру через `updateFactureInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/facturein/metadata/states/{id}` и подставляет path-параметры.

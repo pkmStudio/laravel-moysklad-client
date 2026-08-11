@@ -27,7 +27,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
 {
 
     /**
-     * Создает или выполняет техоперацию через `addProcessingFiles`.
+     * Добавляет файлы для техоперацию через `addProcessingFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/files` и подставляет path-параметры.
@@ -41,7 +41,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postCollection(EntityType::Processing->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessing`.
+     * Создает техоперацию через `createProcessing`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing` и подставляет path-параметры.
@@ -55,7 +55,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postDto(EntityType::Processing->endpoint(), $processing, compact('expand'), ProcessingDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessingBatch`.
+     * Создает техоперацию пачкой через `createProcessingBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/batch` и подставляет path-параметры.
@@ -71,7 +71,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postCollection(EntityType::Processing->endpoint().'/batch', $processings, compact('expand'), ProcessingDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessingMaterials`.
+     * Создает строки документа для техоперацию через `createProcessingMaterials`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials` и подставляет path-параметры.
@@ -86,7 +86,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postDto(EntityType::Processing->endpoint()."/${id}".'/materials', $processingMaterial, compact('expand'), ProcessingMaterialDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessingMetadataAttribute`.
+     * Создает дополнительное поле metadata для техоперацию через `createProcessingMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes` и подставляет path-параметры.
@@ -99,7 +99,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postDto(EntityType::Processing->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessingMetadataState`.
+     * Создает статус metadata для техоперацию через `createProcessingMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states` и подставляет path-параметры.
@@ -112,7 +112,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postDto(EntityType::Processing->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessingMetadataStatesBatch`.
+     * Создает статусы metadata для техоперацию пачкой через `createProcessingMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/batch` и подставляет path-параметры.
@@ -127,7 +127,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postCollection(EntityType::Processing->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет техоперацию через `createProcessingProducts`.
+     * Создает строки документа для техоперацию через `createProcessingProducts`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products` и подставляет path-параметры.
@@ -155,7 +155,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         $this->deleteVoid(EntityType::Processing->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет техоперацию через `deleteProcessingBatch`.
+     * Удаляет техоперацию пачкой через `deleteProcessingBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/delete` и подставляет path-параметры.
@@ -184,7 +184,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         $this->deleteVoid(EntityType::Processing->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет техоперацию через `deleteProcessingMaterial`.
+     * Удаляет строки документа для техоперацию через `deleteProcessingMaterial`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials/{positionId}` и подставляет path-параметры.
@@ -198,7 +198,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         $this->deleteVoid(EntityType::Processing->endpoint()."/${id}".'/materials'."/${positionId}", []);
     }
     /**
-     * Создает или выполняет техоперацию через `deleteProcessingMaterialsBatch`.
+     * Удаляет строки документа для техоперацию пачкой через `deleteProcessingMaterialsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials/delete` и подставляет path-параметры.
@@ -214,7 +214,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->postCollection(EntityType::Processing->endpoint()."/${id}".'/materials'.'/delete', $processingMaterials, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет техоперацию через `deleteProcessingMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для техоперацию через `deleteProcessingMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes/{id}` и подставляет path-параметры.
@@ -227,7 +227,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         $this->deleteVoid(EntityType::Processing->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет техоперацию через `deleteProcessingMetadataStateById`.
+     * Удаляет статус metadata для техоперацию через `deleteProcessingMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/{id}` и подставляет path-параметры.
@@ -240,7 +240,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         $this->deleteVoid(EntityType::Processing->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет техоперацию через `deleteProcessingProduct`.
+     * Удаляет строки документа для техоперацию через `deleteProcessingProduct`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products/{positionId}` и подставляет path-параметры.
@@ -254,7 +254,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         $this->deleteVoid(EntityType::Processing->endpoint()."/${id}".'/products'."/${positionId}", []);
     }
     /**
-     * Создает или выполняет техоперацию через `deleteProcessingProductsBatch`.
+     * Удаляет строки документа для техоперацию пачкой через `deleteProcessingProductsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products/delete` и подставляет path-параметры.
@@ -328,7 +328,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint()."/${id}".'/materials'."/${positionId}", compact('expand'), ProcessingMaterialDto::class);
     }
     /**
-     * Получает техоперацию через `getProcessingMaterials`.
+     * Получает строки документа для техоперацию через `getProcessingMaterials`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials` и подставляет path-параметры.
@@ -357,7 +357,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает техоперацию через `getProcessingMetadataAttribute`.
+     * Получает дополнительное поле metadata для техоперацию через `getProcessingMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes` и подставляет path-параметры.
@@ -371,7 +371,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает техоперацию через `getProcessingMetadataAttributeById`.
+     * Получает дополнительное поле metadata для техоперацию через `getProcessingMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes/{id}` и подставляет path-параметры.
@@ -384,7 +384,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает техоперацию через `getProcessingMetadataStateById`.
+     * Получает статус metadata для техоперацию через `getProcessingMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/{id}` и подставляет path-параметры.
@@ -412,7 +412,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint()."/${id}".'/products'."/${positionId}", compact('expand'), ProcessingProductDto::class);
     }
     /**
-     * Получает техоперацию через `getProcessingProducts`.
+     * Получает строки документа для техоперацию через `getProcessingProducts`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products` и подставляет path-параметры.
@@ -428,7 +428,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint()."/${id}".'/products', compact('limit', 'offset', 'expand'), ProcessingProductListDto::class);
     }
     /**
-     * Обновляет или формирует техоперацию через `getProcessingTemplate`.
+     * Получает шаблон для техоперацию через `getProcessingTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/new` и подставляет path-параметры.
@@ -460,7 +460,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->getDto(EntityType::Processing->endpoint(), compact('limit', 'offset', 'search', 'filter', 'expand', 'order', 'fields'), ProcessingListDto::class);
     }
     /**
-     * Обновляет или формирует техоперацию через `updateProcessing`.
+     * Обновляет техоперацию через `updateProcessing`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}` и подставляет path-параметры.
@@ -475,7 +475,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->putDto(EntityType::Processing->endpoint()."/${id}", $processing, compact('expand'), ProcessingDto::class);
     }
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingMaterial`.
+     * Обновляет строки документа для техоперацию через `updateProcessingMaterial`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials/{positionId}` и подставляет path-параметры.
@@ -491,7 +491,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->putDto(EntityType::Processing->endpoint()."/${id}".'/materials'."/${positionId}", $processingMaterial, compact('expand'), ProcessingMaterialDto::class);
     }
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для техоперацию через `updateProcessingMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes/{id}` и подставляет path-параметры.
@@ -505,7 +505,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->putDto(EntityType::Processing->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingMetadataStateById`.
+     * Обновляет статус metadata для техоперацию через `updateProcessingMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/{id}` и подставляет path-параметры.
@@ -519,7 +519,7 @@ final readonly class ProcessingsApi extends AbstractDocumentsApi implements Proc
         return $this->putDto(EntityType::Processing->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingProduct`.
+     * Обновляет строки документа для техоперацию через `updateProcessingProduct`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products/{positionId}` и подставляет path-параметры.

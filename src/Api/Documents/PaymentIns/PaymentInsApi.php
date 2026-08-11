@@ -23,7 +23,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
 {
 
     /**
-     * Создает или выполняет входящий платеж через `addPaymentInFiles`.
+     * Добавляет файлы для входящий платеж через `addPaymentInFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/{id}/files` и подставляет path-параметры.
@@ -37,7 +37,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->postCollection(EntityType::PaymentIn->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет входящий платеж через `createPaymentIn`.
+     * Создает входящий платеж через `createPaymentIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin` и подставляет path-параметры.
@@ -51,7 +51,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->postDto(EntityType::PaymentIn->endpoint(), $paymentIn, compact('expand'), PaymentInDto::class);
     }
     /**
-     * Создает или выполняет входящий платеж через `createPaymentInBatch`.
+     * Создает входящий платеж пачкой через `createPaymentInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/batch` и подставляет path-параметры.
@@ -67,7 +67,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->postCollection(EntityType::PaymentIn->endpoint().'/batch', $paymentIns, compact('expand'), PaymentInDto::class);
     }
     /**
-     * Создает или выполняет входящий платеж через `createPaymentInMetadataAttribute`.
+     * Создает дополнительное поле metadata для входящий платеж через `createPaymentInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/attributes` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->postDto(EntityType::PaymentIn->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет входящий платеж через `createPaymentInMetadataState`.
+     * Создает статус metadata для входящий платеж через `createPaymentInMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/states` и подставляет path-параметры.
@@ -93,7 +93,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->postDto(EntityType::PaymentIn->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет входящий платеж через `createPaymentInMetadataStatesBatch`.
+     * Создает статусы metadata для входящий платеж пачкой через `createPaymentInMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/states/batch` и подставляет path-параметры.
@@ -121,7 +121,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         $this->deleteVoid(EntityType::PaymentIn->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет входящий платеж через `deletePaymentInBatch`.
+     * Удаляет входящий платеж пачкой через `deletePaymentInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/delete` и подставляет path-параметры.
@@ -150,7 +150,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         $this->deleteVoid(EntityType::PaymentIn->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет входящий платеж через `deletePaymentInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для входящий платеж через `deletePaymentInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -163,7 +163,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         $this->deleteVoid(EntityType::PaymentIn->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет входящий платеж через `deletePaymentInMetadataStateById`.
+     * Удаляет статус metadata для входящий платеж через `deletePaymentInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/states/{id}` и подставляет path-параметры.
@@ -251,7 +251,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->getDto(EntityType::PaymentIn->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает входящий платеж через `getPaymentInMetadataAttribute`.
+     * Получает дополнительное поле metadata для входящий платеж через `getPaymentInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/attributes` и подставляет path-параметры.
@@ -265,7 +265,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->getDto(EntityType::PaymentIn->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает входящий платеж через `getPaymentInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для входящий платеж через `getPaymentInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -278,7 +278,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->getDto(EntityType::PaymentIn->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает входящий платеж через `getPaymentInMetadataStateById`.
+     * Получает статус metadata для входящий платеж через `getPaymentInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/states/{id}` и подставляет path-параметры.
@@ -291,7 +291,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->getDto(EntityType::PaymentIn->endpoint().'/metadata'.'/states'."/${id}", [], StateDto::class);
     }
     /**
-     * Обновляет или формирует входящий платеж через `getPaymentInTemplate`.
+     * Получает шаблон для входящий платеж через `getPaymentInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/new` и подставляет path-параметры.
@@ -304,7 +304,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->putDto(EntityType::PaymentIn->endpoint().'/new', null, [], PaymentInDto::class);
     }
     /**
-     * Обновляет или формирует входящий платеж через `updatePaymentIn`.
+     * Обновляет входящий платеж через `updatePaymentIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/{id}` и подставляет path-параметры.
@@ -319,7 +319,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->putDto(EntityType::PaymentIn->endpoint()."/${id}", $paymentIn, compact('expand'), PaymentInDto::class);
     }
     /**
-     * Обновляет или формирует входящий платеж через `updatePaymentInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для входящий платеж через `updatePaymentInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -333,7 +333,7 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
         return $this->putDto(EntityType::PaymentIn->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует входящий платеж через `updatePaymentInMetadataStateById`.
+     * Обновляет статус metadata для входящий платеж через `updatePaymentInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentin/metadata/states/{id}` и подставляет path-параметры.

@@ -22,7 +22,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
 {
 
     /**
-     * Создает или выполняет списание через `createLoss`.
+     * Создает списание через `createLoss`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss` и подставляет path-параметры.
@@ -36,7 +36,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->postDto(EntityType::Loss->endpoint(), $loss, compact('expand'), LossDto::class);
     }
     /**
-     * Создает или выполняет списание через `createLossBatch`.
+     * Создает списание пачкой через `createLossBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/batch` и подставляет path-параметры.
@@ -52,7 +52,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->postCollection(EntityType::Loss->endpoint().'/batch', $losses, compact('expand'), LossDto::class);
     }
     /**
-     * Создает или выполняет списание через `createLossMetadataAttribute`.
+     * Создает дополнительное поле metadata для списание через `createLossMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes` и подставляет path-параметры.
@@ -65,7 +65,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->postDto(EntityType::Loss->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет списание через `createLossPosition`.
+     * Создает строки документа для списание через `createLossPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->postDto(EntityType::Loss->endpoint()."/${id}".'/positions', $lossPosition, compact('expand'), LossPositionDto::class);
     }
     /**
-     * Создает или выполняет списание через `createLossPositions`.
+     * Создает строки документа для списание через `createLossPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         $this->deleteVoid(EntityType::Loss->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет списание через `deleteLossBatch`.
+     * Удаляет списание пачкой через `deleteLossBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/delete` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->postCollection(EntityType::Loss->endpoint().'/delete', $losses, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет списание через `deleteLossMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для списание через `deleteLossMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes/{id}` и подставляет path-параметры.
@@ -138,7 +138,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         $this->deleteVoid(EntityType::Loss->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет списание через `deleteLossMetadataStateById`.
+     * Удаляет статус metadata для списание через `deleteLossMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/states/{id}` и подставляет path-параметры.
@@ -151,7 +151,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         $this->deleteVoid(EntityType::Loss->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет списание через `deleteLossPosition`.
+     * Удаляет строки документа для списание через `deleteLossPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         $this->deleteVoid(EntityType::Loss->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет списание через `deleteLossPositionsBatch`.
+     * Удаляет строки документа для списание пачкой через `deleteLossPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/delete` и подставляет path-параметры.
@@ -229,7 +229,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->getDto(EntityType::Loss->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает списание через `getLossMetadataAttribute`.
+     * Получает дополнительное поле metadata для списание через `getLossMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes` и подставляет path-параметры.
@@ -243,7 +243,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->getDto(EntityType::Loss->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает списание через `getLossMetadataAttributeById`.
+     * Получает дополнительное поле metadata для списание через `getLossMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes/{id}` и подставляет path-параметры.
@@ -256,7 +256,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->getDto(EntityType::Loss->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает списание через `getLossMetadataStateById`.
+     * Получает статус metadata для списание через `getLossMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/states/{id}` и подставляет path-параметры.
@@ -285,7 +285,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->getDto(EntityType::Loss->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), LossPositionDto::class);
     }
     /**
-     * Получает списание через `getLossPositions`.
+     * Получает строки документа для списание через `getLossPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions` и подставляет path-параметры.
@@ -302,7 +302,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->getDto(EntityType::Loss->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), LossPositionListDto::class);
     }
     /**
-     * Обновляет или формирует списание через `getLossTemplate`.
+     * Получает шаблон для списание через `getLossTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/new` и подставляет path-параметры.
@@ -315,7 +315,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->putDto(EntityType::Loss->endpoint().'/new', null, [], LossDto::class);
     }
     /**
-     * Обновляет или формирует списание через `updateLoss`.
+     * Обновляет списание через `updateLoss`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}` и подставляет path-параметры.
@@ -331,7 +331,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->putDto(EntityType::Loss->endpoint()."/${id}", $loss, compact('expand', 'fields'), LossDto::class);
     }
     /**
-     * Обновляет или формирует списание через `updateLossMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для списание через `updateLossMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes/{id}` и подставляет path-параметры.
@@ -345,7 +345,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->putDto(EntityType::Loss->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует списание через `updateLossMetadataStateById`.
+     * Обновляет статус metadata для списание через `updateLossMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/states/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ final readonly class LossesApi extends AbstractDocumentsApi implements LossesApi
         return $this->putDto(EntityType::Loss->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует списание через `updateLossPosition`.
+     * Обновляет строки документа для списание через `updateLossPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/{positionId}` и подставляет path-параметры.

@@ -23,7 +23,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
 {
 
     /**
-     * Создает или выполняет исходящий платеж через `addPaymentOutFiles`.
+     * Добавляет файлы для исходящий платеж через `addPaymentOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/{id}/files` и подставляет path-параметры.
@@ -37,7 +37,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->postCollection(EntityType::PaymentOut->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOut`.
+     * Создает исходящий платеж через `createPaymentOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout` и подставляет path-параметры.
@@ -51,7 +51,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->postDto(EntityType::PaymentOut->endpoint(), $paymentOut, compact('expand'), PaymentOutDto::class);
     }
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutBatch`.
+     * Создает исходящий платеж пачкой через `createPaymentOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/batch` и подставляет path-параметры.
@@ -67,7 +67,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->postCollection(EntityType::PaymentOut->endpoint().'/batch', $paymentOuts, compact('expand'), PaymentOutDto::class);
     }
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для исходящий платеж через `createPaymentOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->postDto(EntityType::PaymentOut->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutMetadataState`.
+     * Создает статус metadata для исходящий платеж через `createPaymentOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states` и подставляет path-параметры.
@@ -93,7 +93,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->postDto(EntityType::PaymentOut->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutMetadataStatesBatch`.
+     * Создает статусы metadata для исходящий платеж пачкой через `createPaymentOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/batch` и подставляет path-параметры.
@@ -121,7 +121,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         $this->deleteVoid(EntityType::PaymentOut->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет исходящий платеж через `deletePaymentOutBatch`.
+     * Удаляет исходящий платеж пачкой через `deletePaymentOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/delete` и подставляет path-параметры.
@@ -150,7 +150,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         $this->deleteVoid(EntityType::PaymentOut->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет исходящий платеж через `deletePaymentOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для исходящий платеж через `deletePaymentOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -163,7 +163,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         $this->deleteVoid(EntityType::PaymentOut->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет исходящий платеж через `deletePaymentOutMetadataStateById`.
+     * Удаляет статус metadata для исходящий платеж через `deletePaymentOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/{id}` и подставляет path-параметры.
@@ -251,7 +251,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->getDto(EntityType::PaymentOut->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает исходящий платеж через `getPaymentOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для исходящий платеж через `getPaymentOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes` и подставляет path-параметры.
@@ -265,7 +265,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->getDto(EntityType::PaymentOut->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает исходящий платеж через `getPaymentOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для исходящий платеж через `getPaymentOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -278,7 +278,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->getDto(EntityType::PaymentOut->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает исходящий платеж через `getPaymentOutMetadataStateById`.
+     * Получает статус metadata для исходящий платеж через `getPaymentOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/{id}` и подставляет path-параметры.
@@ -291,7 +291,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->getDto(EntityType::PaymentOut->endpoint().'/metadata'.'/states'."/${id}", [], StateDto::class);
     }
     /**
-     * Обновляет или формирует исходящий платеж через `getPaymentOutTemplate`.
+     * Получает шаблон для исходящий платеж через `getPaymentOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/new` и подставляет path-параметры.
@@ -304,7 +304,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->putDto(EntityType::PaymentOut->endpoint().'/new', null, [], PaymentOutDto::class);
     }
     /**
-     * Обновляет или формирует исходящий платеж через `updatePaymentOut`.
+     * Обновляет исходящий платеж через `updatePaymentOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/{id}` и подставляет path-параметры.
@@ -319,7 +319,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->putDto(EntityType::PaymentOut->endpoint()."/${id}", $paymentOut, compact('expand'), PaymentOutDto::class);
     }
     /**
-     * Обновляет или формирует исходящий платеж через `updatePaymentOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для исходящий платеж через `updatePaymentOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -333,7 +333,7 @@ final readonly class PaymentOutsApi extends AbstractDocumentsApi implements Paym
         return $this->putDto(EntityType::PaymentOut->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует исходящий платеж через `updatePaymentOutMetadataStateById`.
+     * Обновляет статус metadata для исходящий платеж через `updatePaymentOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/{id}` и подставляет path-параметры.

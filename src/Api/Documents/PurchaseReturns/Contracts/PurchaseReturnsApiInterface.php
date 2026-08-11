@@ -24,7 +24,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет возврат поставщику через `addPurchaseReturnFiles`.
+     * Добавляет файлы для возврат поставщику через `addPurchaseReturnFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturn`.
+     * Создает возврат поставщику через `createPurchaseReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): PurchaseReturnDto;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnBatch`.
+     * Создает возврат поставщику пачкой через `createPurchaseReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для возврат поставщику через `createPurchaseReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataState`.
+     * Создает статус metadata для возврат поставщику через `createPurchaseReturnMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states` и подставляет path-параметры.
@@ -84,7 +84,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataStatesBatch`.
+     * Создает статусы metadata для возврат поставщику пачкой через `createPurchaseReturnMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnPosition`.
+     * Создает строки документа для возврат поставщику через `createPurchaseReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): PurchaseReturnPositionDto;
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnPositions`.
+     * Создает строки документа для возврат поставщику через `createPurchaseReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/batch` и подставляет path-параметры.
@@ -136,7 +136,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет возврат поставщику через `deletePurchaseReturnBatch`.
+     * Удаляет возврат поставщику пачкой через `deletePurchaseReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/delete` и подставляет path-параметры.
@@ -161,7 +161,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет возврат поставщику через `deletePurchaseReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для возврат поставщику через `deletePurchaseReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет возврат поставщику через `deletePurchaseReturnMetadataStateById`.
+     * Удаляет статус metadata для возврат поставщику через `deletePurchaseReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
@@ -183,7 +183,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет возврат поставщику через `deletePurchaseReturnPosition`.
+     * Удаляет строки документа для возврат поставщику через `deletePurchaseReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -196,7 +196,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет возврат поставщику через `deletePurchaseReturnPositions`.
+     * Удаляет строки документа для возврат поставщику через `deletePurchaseReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/delete` и подставляет path-параметры.
@@ -264,7 +264,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MetadataDto;
     /**
-     * Получает возврат поставщику через `getPurchaseReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для возврат поставщику через `getPurchaseReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes` и подставляет path-параметры.
@@ -276,7 +276,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает возврат поставщику через `getPurchaseReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для возврат поставщику через `getPurchaseReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -287,7 +287,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает возврат поставщику через `getPurchaseReturnMetadataStateById`.
+     * Получает статус metadata для возврат поставщику через `getPurchaseReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
@@ -312,7 +312,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): PurchaseReturnPositionDto;
     /**
-     * Получает возврат поставщику через `getPurchaseReturnPositions`.
+     * Получает строки документа для возврат поставщику через `getPurchaseReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions` и подставляет path-параметры.
@@ -327,7 +327,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): PurchaseReturnPositionListDto;
     /**
-     * Обновляет или формирует возврат поставщику через `getPurchaseReturnTemplate`.
+     * Получает шаблон для возврат поставщику через `getPurchaseReturnTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/new` и подставляет path-параметры.
@@ -338,7 +338,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         
     ): PurchaseReturnDto;
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturn`.
+     * Обновляет возврат поставщику через `updatePurchaseReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}` и подставляет path-параметры.
@@ -352,7 +352,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): PurchaseReturnDto;
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для возврат поставщику через `updatePurchaseReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -364,7 +364,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnMetadataStateById`.
+     * Обновляет статус metadata для возврат поставщику через `updatePurchaseReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
@@ -376,7 +376,7 @@ interface PurchaseReturnsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnPosition`.
+     * Обновляет строки документа для возврат поставщику через `updatePurchaseReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.

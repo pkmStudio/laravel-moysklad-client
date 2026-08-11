@@ -26,7 +26,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет техоперацию через `addProcessingFiles`.
+     * Добавляет файлы для техоперацию через `addProcessingFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/files` и подставляет path-параметры.
@@ -38,7 +38,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет техоперацию через `createProcessing`.
+     * Создает техоперацию через `createProcessing`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing` и подставляет path-параметры.
@@ -50,7 +50,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingDto;
     /**
-     * Создает или выполняет техоперацию через `createProcessingBatch`.
+     * Создает техоперацию пачкой через `createProcessingBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/batch` и подставляет path-параметры.
@@ -64,7 +64,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет техоперацию через `createProcessingMaterials`.
+     * Создает строки документа для техоперацию через `createProcessingMaterials`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials` и подставляет path-параметры.
@@ -77,7 +77,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingMaterialDto;
     /**
-     * Создает или выполняет техоперацию через `createProcessingMetadataAttribute`.
+     * Создает дополнительное поле metadata для техоперацию через `createProcessingMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes` и подставляет path-параметры.
@@ -88,7 +88,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет техоперацию через `createProcessingMetadataState`.
+     * Создает статус metadata для техоперацию через `createProcessingMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states` и подставляет path-параметры.
@@ -99,7 +99,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет техоперацию через `createProcessingMetadataStatesBatch`.
+     * Создает статусы metadata для техоперацию пачкой через `createProcessingMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/batch` и подставляет path-параметры.
@@ -112,7 +112,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет техоперацию через `createProcessingProducts`.
+     * Создает строки документа для техоперацию через `createProcessingProducts`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products` и подставляет path-параметры.
@@ -136,7 +136,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет техоперацию через `deleteProcessingBatch`.
+     * Удаляет техоперацию пачкой через `deleteProcessingBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/delete` и подставляет path-параметры.
@@ -161,7 +161,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет техоперацию через `deleteProcessingMaterial`.
+     * Удаляет строки документа для техоперацию через `deleteProcessingMaterial`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials/{positionId}` и подставляет path-параметры.
@@ -173,7 +173,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $positionId
     ): void;
     /**
-     * Создает или выполняет техоперацию через `deleteProcessingMaterialsBatch`.
+     * Удаляет строки документа для техоперацию пачкой через `deleteProcessingMaterialsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials/delete` и подставляет path-параметры.
@@ -187,7 +187,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $processingMaterials
     ): MoySkladDtoCollection;
     /**
-     * Удаляет техоперацию через `deleteProcessingMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для техоперацию через `deleteProcessingMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes/{id}` и подставляет path-параметры.
@@ -198,7 +198,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет техоперацию через `deleteProcessingMetadataStateById`.
+     * Удаляет статус metadata для техоперацию через `deleteProcessingMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/{id}` и подставляет path-параметры.
@@ -209,7 +209,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет техоперацию через `deleteProcessingProduct`.
+     * Удаляет строки документа для техоперацию через `deleteProcessingProduct`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products/{positionId}` и подставляет path-параметры.
@@ -221,7 +221,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $positionId
     ): void;
     /**
-     * Создает или выполняет техоперацию через `deleteProcessingProductsBatch`.
+     * Удаляет строки документа для техоперацию пачкой через `deleteProcessingProductsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products/delete` и подставляет path-параметры.
@@ -285,7 +285,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingMaterialDto;
     /**
-     * Получает техоперацию через `getProcessingMaterials`.
+     * Получает строки документа для техоперацию через `getProcessingMaterials`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials` и подставляет path-параметры.
@@ -310,7 +310,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает техоперацию через `getProcessingMetadataAttribute`.
+     * Получает дополнительное поле metadata для техоперацию через `getProcessingMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes` и подставляет path-параметры.
@@ -322,7 +322,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает техоперацию через `getProcessingMetadataAttributeById`.
+     * Получает дополнительное поле metadata для техоперацию через `getProcessingMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes/{id}` и подставляет path-параметры.
@@ -333,7 +333,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает техоперацию через `getProcessingMetadataStateById`.
+     * Получает статус metadata для техоперацию через `getProcessingMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/{id}` и подставляет path-параметры.
@@ -357,7 +357,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingProductDto;
     /**
-     * Получает техоперацию через `getProcessingProducts`.
+     * Получает строки документа для техоперацию через `getProcessingProducts`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products` и подставляет path-параметры.
@@ -371,7 +371,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingProductListDto;
     /**
-     * Обновляет или формирует техоперацию через `getProcessingTemplate`.
+     * Получает шаблон для техоперацию через `getProcessingTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/new` и подставляет path-параметры.
@@ -399,7 +399,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): ProcessingListDto;
     /**
-     * Обновляет или формирует техоперацию через `updateProcessing`.
+     * Обновляет техоперацию через `updateProcessing`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}` и подставляет path-параметры.
@@ -412,7 +412,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingDto;
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingMaterial`.
+     * Обновляет строки документа для техоперацию через `updateProcessingMaterial`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/materials/{positionId}` и подставляет path-параметры.
@@ -426,7 +426,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingMaterialDto;
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для техоперацию через `updateProcessingMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/attributes/{id}` и подставляет path-параметры.
@@ -438,7 +438,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingMetadataStateById`.
+     * Обновляет статус metadata для техоперацию через `updateProcessingMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/metadata/states/{id}` и подставляет path-параметры.
@@ -450,7 +450,7 @@ interface ProcessingsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует техоперацию через `updateProcessingProduct`.
+     * Обновляет строки документа для техоперацию через `updateProcessingProduct`.
      *
      * Шаги:
      * 1. Собирает path `entity/processing/{id}/products/{positionId}` и подставляет path-параметры.

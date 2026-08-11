@@ -25,7 +25,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
 {
 
     /**
-     * Создает или выполняет счет поставщика через `addInvoiceInFiles`.
+     * Добавляет файлы для счет поставщика через `addInvoiceInFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->postCollection(EntityType::InvoiceIn->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceIn`.
+     * Создает счет поставщика через `createInvoiceIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->postDto(EntityType::InvoiceIn->endpoint(), $invoiceIn, compact('expand'), InvoiceInDto::class);
     }
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInBatch`.
+     * Создает счет поставщика пачкой через `createInvoiceInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->postCollection(EntityType::InvoiceIn->endpoint().'/batch', $invoiceIns, compact('expand'), InvoiceInDto::class);
     }
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInMetadataAttribute`.
+     * Создает дополнительное поле metadata для счет поставщика через `createInvoiceInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->postDto(EntityType::InvoiceIn->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInPositions`.
+     * Создает строки документа для счет поставщика через `createInvoiceInPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions` и подставляет path-параметры.
@@ -97,7 +97,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->postDto(EntityType::InvoiceIn->endpoint()."/${id}".'/positions', $invoiceInPosition, compact('expand'), InvoiceInPositionDto::class);
     }
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInPositionsBatch`.
+     * Создает строки документа для счет поставщика пачкой через `createInvoiceInPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/batch` и подставляет path-параметры.
@@ -127,7 +127,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         $this->deleteVoid(EntityType::InvoiceIn->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет счет поставщика через `deleteInvoiceInBatch`.
+     * Удаляет счет поставщика пачкой через `deleteInvoiceInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/delete` и подставляет path-параметры.
@@ -156,7 +156,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         $this->deleteVoid(EntityType::InvoiceIn->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет счет поставщика через `deleteInvoiceInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для счет поставщика через `deleteInvoiceInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -169,7 +169,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         $this->deleteVoid(EntityType::InvoiceIn->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет счет поставщика через `deleteInvoiceInMetadataStateById`.
+     * Удаляет статус metadata для счет поставщика через `deleteInvoiceInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/states/{id}` и подставляет path-параметры.
@@ -182,7 +182,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         $this->deleteVoid(EntityType::InvoiceIn->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет счет поставщика через `deleteInvoiceInPosition`.
+     * Удаляет строки документа для счет поставщика через `deleteInvoiceInPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         $this->deleteVoid(EntityType::InvoiceIn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет счет поставщика через `deleteInvoiceInPositionsBatch`.
+     * Удаляет строки документа для счет поставщика пачкой через `deleteInvoiceInPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/delete` и подставляет path-параметры.
@@ -289,7 +289,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->getDto(EntityType::InvoiceIn->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает счет поставщика через `getInvoiceInMetadataAttribute`.
+     * Получает дополнительное поле metadata для счет поставщика через `getInvoiceInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes` и подставляет path-параметры.
@@ -303,7 +303,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->getDto(EntityType::InvoiceIn->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает счет поставщика через `getInvoiceInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для счет поставщика через `getInvoiceInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -316,7 +316,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->getDto(EntityType::InvoiceIn->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает счет поставщика через `getInvoiceInMetadataStateById`.
+     * Получает статус metadata для счет поставщика через `getInvoiceInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/states/{id}` и подставляет path-параметры.
@@ -345,7 +345,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->getDto(EntityType::InvoiceIn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), InvoiceInPositionDto::class);
     }
     /**
-     * Получает счет поставщика через `getInvoiceInPositions`.
+     * Получает строки документа для счет поставщика через `getInvoiceInPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions` и подставляет path-параметры.
@@ -362,7 +362,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->getDto(EntityType::InvoiceIn->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), InvoiceInPositionListDto::class);
     }
     /**
-     * Обновляет или формирует счет поставщика через `getInvoiceInTemplate`.
+     * Получает шаблон для счет поставщика через `getInvoiceInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/new` и подставляет path-параметры.
@@ -375,7 +375,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->putDto(EntityType::InvoiceIn->endpoint().'/new', null, [], InvoiceInDto::class);
     }
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceIn`.
+     * Обновляет счет поставщика через `updateInvoiceIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}` и подставляет path-параметры.
@@ -391,7 +391,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->putDto(EntityType::InvoiceIn->endpoint()."/${id}", $invoiceIn, compact('expand', 'fields'), InvoiceInDto::class);
     }
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для счет поставщика через `updateInvoiceInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -405,7 +405,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->putDto(EntityType::InvoiceIn->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceInMetadataStateById`.
+     * Обновляет статус metadata для счет поставщика через `updateInvoiceInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/states/{id}` и подставляет path-параметры.
@@ -419,7 +419,7 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
         return $this->putDto(EntityType::InvoiceIn->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceInPosition`.
+     * Обновляет строки документа для счет поставщика через `updateInvoiceInPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/{positionId}` и подставляет path-параметры.

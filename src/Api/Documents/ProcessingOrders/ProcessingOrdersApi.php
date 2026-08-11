@@ -25,7 +25,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
 {
 
     /**
-     * Создает или выполняет заказ на производство через `addProcessingOrderFiles`.
+     * Добавляет файлы для заказ на производство через `addProcessingOrderFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postCollection(EntityType::ProcessingOrder->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrder`.
+     * Создает заказ на производство через `createProcessingOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postDto(EntityType::ProcessingOrder->endpoint(), $processingOrder, compact('expand'), ProcessingOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderBatch`.
+     * Создает заказ на производство пачкой через `createProcessingOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postCollection(EntityType::ProcessingOrder->endpoint().'/batch', $processingOrders, compact('expand'), ProcessingOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для заказ на производство через `createProcessingOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postDto(EntityType::ProcessingOrder->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderMetadataState`.
+     * Создает статус metadata для заказ на производство через `createProcessingOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postDto(EntityType::ProcessingOrder->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderMetadataStatesBatch`.
+     * Создает статусы metadata для заказ на производство пачкой через `createProcessingOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postCollection(EntityType::ProcessingOrder->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderPosition`.
+     * Создает строки документа для заказ на производство через `createProcessingOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->postDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/positions', $processingOrderPosition, compact('expand'), ProcessingOrderPositionDto::class);
     }
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderPositions`.
+     * Создает строки документа для заказ на производство через `createProcessingOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/batch` и подставляет path-параметры.
@@ -155,7 +155,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         $this->deleteVoid(EntityType::ProcessingOrder->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет заказ на производство через `deleteProcessingOrderBatch`.
+     * Удаляет заказ на производство пачкой через `deleteProcessingOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/delete` и подставляет path-параметры.
@@ -184,7 +184,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         $this->deleteVoid(EntityType::ProcessingOrder->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет заказ на производство через `deleteProcessingOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для заказ на производство через `deleteProcessingOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         $this->deleteVoid(EntityType::ProcessingOrder->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет заказ на производство через `deleteProcessingOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ на производство через `deleteProcessingOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/{id}` и подставляет path-параметры.
@@ -210,7 +210,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         $this->deleteVoid(EntityType::ProcessingOrder->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет заказ на производство через `deleteProcessingOrderPosition`.
+     * Удаляет строки документа для заказ на производство через `deleteProcessingOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         $this->deleteVoid(EntityType::ProcessingOrder->endpoint()."/${id}".'/positions'."/${positionId}", []);
     }
     /**
-     * Создает или выполняет заказ на производство через `deleteProcessingOrderPositionsBatch`.
+     * Удаляет строки документа для заказ на производство пачкой через `deleteProcessingOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/delete` и подставляет path-параметры.
@@ -315,7 +315,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->getDto(EntityType::ProcessingOrder->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает заказ на производство через `getProcessingOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для заказ на производство через `getProcessingOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes` и подставляет path-параметры.
@@ -329,7 +329,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->getDto(EntityType::ProcessingOrder->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает заказ на производство через `getProcessingOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для заказ на производство через `getProcessingOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -342,7 +342,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->getDto(EntityType::ProcessingOrder->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает заказ на производство через `getProcessingOrderMetadataStateById`.
+     * Получает статус metadata для заказ на производство через `getProcessingOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/{id}` и подставляет path-параметры.
@@ -370,7 +370,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->getDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'), ProcessingOrderPositionDto::class);
     }
     /**
-     * Получает заказ на производство через `getProcessingOrderPositions`.
+     * Получает строки документа для заказ на производство через `getProcessingOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions` и подставляет path-параметры.
@@ -386,7 +386,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->getDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), ProcessingOrderPositionListDto::class);
     }
     /**
-     * Обновляет или формирует заказ на производство через `getProcessingOrderTemplate`.
+     * Получает шаблон для заказ на производство через `getProcessingOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/new` и подставляет path-параметры.
@@ -399,7 +399,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->putDto(EntityType::ProcessingOrder->endpoint().'/new', null, [], ProcessingOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrder`.
+     * Обновляет заказ на производство через `updateProcessingOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}` и подставляет path-параметры.
@@ -414,7 +414,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->putDto(EntityType::ProcessingOrder->endpoint()."/${id}", $processingOrder, compact('expand'), ProcessingOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для заказ на производство через `updateProcessingOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -428,7 +428,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->putDto(EntityType::ProcessingOrder->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ на производство через `updateProcessingOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/{id}` и подставляет path-параметры.
@@ -442,7 +442,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         return $this->putDto(EntityType::ProcessingOrder->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrderPosition`.
+     * Обновляет строки документа для заказ на производство через `updateProcessingOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/{positionId}` и подставляет path-параметры.

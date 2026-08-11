@@ -24,7 +24,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет счет поставщика через `addInvoiceInFiles`.
+     * Добавляет файлы для счет поставщика через `addInvoiceInFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceIn`.
+     * Создает счет поставщика через `createInvoiceIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InvoiceInDto;
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInBatch`.
+     * Создает счет поставщика пачкой через `createInvoiceInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInMetadataAttribute`.
+     * Создает дополнительное поле metadata для счет поставщика через `createInvoiceInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInPositions`.
+     * Создает строки документа для счет поставщика через `createInvoiceInPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions` и подставляет path-параметры.
@@ -86,7 +86,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InvoiceInPositionDto;
     /**
-     * Создает или выполняет счет поставщика через `createInvoiceInPositionsBatch`.
+     * Создает строки документа для счет поставщика пачкой через `createInvoiceInPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/batch` и подставляет path-параметры.
@@ -112,7 +112,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет счет поставщика через `deleteInvoiceInBatch`.
+     * Удаляет счет поставщика пачкой через `deleteInvoiceInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/delete` и подставляет path-параметры.
@@ -137,7 +137,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет счет поставщика через `deleteInvoiceInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для счет поставщика через `deleteInvoiceInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -148,7 +148,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет счет поставщика через `deleteInvoiceInMetadataStateById`.
+     * Удаляет статус metadata для счет поставщика через `deleteInvoiceInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/states/{id}` и подставляет path-параметры.
@@ -159,7 +159,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет счет поставщика через `deleteInvoiceInPosition`.
+     * Удаляет строки документа для счет поставщика через `deleteInvoiceInPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет счет поставщика через `deleteInvoiceInPositionsBatch`.
+     * Удаляет строки документа для счет поставщика пачкой через `deleteInvoiceInPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/delete` и подставляет path-параметры.
@@ -252,7 +252,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает счет поставщика через `getInvoiceInMetadataAttribute`.
+     * Получает дополнительное поле metadata для счет поставщика через `getInvoiceInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes` и подставляет path-параметры.
@@ -264,7 +264,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает счет поставщика через `getInvoiceInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для счет поставщика через `getInvoiceInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -275,7 +275,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает счет поставщика через `getInvoiceInMetadataStateById`.
+     * Получает статус metadata для счет поставщика через `getInvoiceInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/states/{id}` и подставляет path-параметры.
@@ -300,7 +300,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): InvoiceInPositionDto;
     /**
-     * Получает счет поставщика через `getInvoiceInPositions`.
+     * Получает строки документа для счет поставщика через `getInvoiceInPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions` и подставляет path-параметры.
@@ -315,7 +315,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): InvoiceInPositionListDto;
     /**
-     * Обновляет или формирует счет поставщика через `getInvoiceInTemplate`.
+     * Получает шаблон для счет поставщика через `getInvoiceInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/new` и подставляет path-параметры.
@@ -326,7 +326,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         
     ): InvoiceInDto;
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceIn`.
+     * Обновляет счет поставщика через `updateInvoiceIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}` и подставляет path-параметры.
@@ -340,7 +340,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): InvoiceInDto;
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для счет поставщика через `updateInvoiceInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/attributes/{id}` и подставляет path-параметры.
@@ -352,7 +352,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceInMetadataStateById`.
+     * Обновляет статус metadata для счет поставщика через `updateInvoiceInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/metadata/states/{id}` и подставляет path-параметры.
@@ -364,7 +364,7 @@ interface InvoiceInsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует счет поставщика через `updateInvoiceInPosition`.
+     * Обновляет строки документа для счет поставщика через `updateInvoiceInPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/positions/{positionId}` и подставляет path-параметры.

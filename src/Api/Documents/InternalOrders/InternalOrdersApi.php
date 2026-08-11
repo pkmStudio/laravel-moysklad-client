@@ -22,7 +22,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
 {
 
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrder`.
+     * Создает внутренний заказ через `createInternalOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder` и подставляет path-параметры.
@@ -36,7 +36,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postDto(EntityType::InternalOrder->endpoint(), $internalOrder, compact('expand'), InternalOrderDto::class);
     }
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderBatch`.
+     * Создает внутренний заказ пачкой через `createInternalOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/batch` и подставляет path-параметры.
@@ -52,7 +52,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postCollection(EntityType::InternalOrder->endpoint().'/batch', $internalOrders, compact('expand'), InternalOrderDto::class);
     }
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для внутренний заказ через `createInternalOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes` и подставляет path-параметры.
@@ -65,7 +65,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postDto(EntityType::InternalOrder->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderMetadataState`.
+     * Создает статус metadata для внутренний заказ через `createInternalOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states` и подставляет path-параметры.
@@ -78,7 +78,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postDto(EntityType::InternalOrder->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderMetadataStatesBatch`.
+     * Создает статусы metadata для внутренний заказ пачкой через `createInternalOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/batch` и подставляет path-параметры.
@@ -93,7 +93,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postCollection(EntityType::InternalOrder->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderPosition`.
+     * Создает строки документа для внутренний заказ через `createInternalOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions` и подставляет path-параметры.
@@ -108,7 +108,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postDto(EntityType::InternalOrder->endpoint()."/${id}".'/positions', $internalOrderPosition, compact('expand'), InternalOrderPositionDto::class);
     }
     /**
-     * Создает или выполняет внутренний заказ через `createInternalOrderPositions`.
+     * Создает строки документа для внутренний заказ через `createInternalOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/batch` и подставляет path-параметры.
@@ -138,7 +138,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         $this->deleteVoid(EntityType::InternalOrder->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет внутренний заказ через `deleteInternalOrderBatch`.
+     * Удаляет внутренний заказ пачкой через `deleteInternalOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/delete` и подставляет path-параметры.
@@ -153,7 +153,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->postCollection(EntityType::InternalOrder->endpoint().'/delete', $internalOrders, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет внутренний заказ через `deleteInternalOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для внутренний заказ через `deleteInternalOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         $this->deleteVoid(EntityType::InternalOrder->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет внутренний заказ через `deleteInternalOrderMetadataStateById`.
+     * Удаляет статус metadata для внутренний заказ через `deleteInternalOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/{id}` и подставляет path-параметры.
@@ -179,7 +179,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         $this->deleteVoid(EntityType::InternalOrder->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет внутренний заказ через `deleteInternalOrderPosition`.
+     * Удаляет строки документа для внутренний заказ через `deleteInternalOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -194,7 +194,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         $this->deleteVoid(EntityType::InternalOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет внутренний заказ через `deleteInternalOrderPositionsBatch`.
+     * Удаляет строки документа для внутренний заказ пачкой через `deleteInternalOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/delete` и подставляет path-параметры.
@@ -256,7 +256,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->getDto(EntityType::InternalOrder->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает внутренний заказ через `getInternalOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для внутренний заказ через `getInternalOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes` и подставляет path-параметры.
@@ -270,7 +270,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->getDto(EntityType::InternalOrder->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает внутренний заказ через `getInternalOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для внутренний заказ через `getInternalOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -283,7 +283,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->getDto(EntityType::InternalOrder->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает внутренний заказ через `getInternalOrderMetadataStateById`.
+     * Получает статус metadata для внутренний заказ через `getInternalOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/{id}` и подставляет path-параметры.
@@ -311,7 +311,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->getDto(EntityType::InternalOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'), InternalOrderPositionDto::class);
     }
     /**
-     * Получает внутренний заказ через `getInternalOrderPositions`.
+     * Получает строки документа для внутренний заказ через `getInternalOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions` и подставляет path-параметры.
@@ -327,7 +327,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->getDto(EntityType::InternalOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), InternalOrderPositionListDto::class);
     }
     /**
-     * Обновляет или формирует внутренний заказ через `getInternalOrderTemplate`.
+     * Получает шаблон для внутренний заказ через `getInternalOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/new` и подставляет path-параметры.
@@ -340,7 +340,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->putDto(EntityType::InternalOrder->endpoint().'/new', null, [], InternalOrderDto::class);
     }
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrder`.
+     * Обновляет внутренний заказ через `updateInternalOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}` и подставляет path-параметры.
@@ -355,7 +355,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->putDto(EntityType::InternalOrder->endpoint()."/${id}", $internalOrder, compact('expand'), InternalOrderDto::class);
     }
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для внутренний заказ через `updateInternalOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -369,7 +369,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->putDto(EntityType::InternalOrder->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrderMetadataStateById`.
+     * Обновляет статус metadata для внутренний заказ через `updateInternalOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/metadata/states/{id}` и подставляет path-параметры.
@@ -383,7 +383,7 @@ final readonly class InternalOrdersApi extends AbstractDocumentsApi implements I
         return $this->putDto(EntityType::InternalOrder->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует внутренний заказ через `updateInternalOrderPosition`.
+     * Обновляет строки документа для внутренний заказ через `updateInternalOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/internalorder/{id}/positions/{positionId}` и подставляет path-параметры.

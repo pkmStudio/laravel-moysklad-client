@@ -14,7 +14,7 @@ interface ProductionTasksApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет производственное задание через `createProductionTaskMetadataAttribute`.
+     * Создает дополнительное поле metadata для производственное задание через `createProductionTaskMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/productiontask/metadata/attributes` и подставляет path-параметры.
@@ -25,7 +25,7 @@ interface ProductionTasksApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Получает производственное задание через `getProductionTaskMetadataAttribute`.
+     * Получает дополнительное поле metadata для производственное задание через `getProductionTaskMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/productiontask/metadata/attributes` и подставляет path-параметры.

@@ -21,7 +21,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет розничный возврат через `createRetailSalesReturn`.
+     * Создает розничный возврат через `createRetailSalesReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn` и подставляет path-параметры.
@@ -33,7 +33,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailSalesReturnDto;
     /**
-     * Создает или выполняет розничный возврат через `createRetailSalesReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для розничный возврат через `createRetailSalesReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/attributes` и подставляет path-параметры.
@@ -44,7 +44,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет розничный возврат через `createRetailSalesReturnPosition`.
+     * Создает строки документа для розничный возврат через `createRetailSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}/positions` и подставляет path-параметры.
@@ -57,7 +57,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): RetailSalesReturnPositionDto;
     /**
-     * Создает или выполняет розничный возврат через `createRetailSalesReturnPositions`.
+     * Создает строки документа для розничный возврат через `createRetailSalesReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}/positions/batch` и подставляет path-параметры.
@@ -72,7 +72,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет розничный возврат через `createRetailSalesReturnsBatch`.
+     * Создает розничный возврат пачкой через `createRetailSalesReturnsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет розничный возврат через `deleteRetailSalesReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для розничный возврат через `deleteRetailSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -108,7 +108,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет розничный возврат через `deleteRetailSalesReturnMetadataStateById`.
+     * Удаляет статус metadata для розничный возврат через `deleteRetailSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -119,7 +119,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет розничный возврат через `deleteRetailSalesReturnPosition`.
+     * Удаляет строки документа для розничный возврат через `deleteRetailSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -132,7 +132,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет розничный возврат через `deleteRetailSalesReturnPositionsBatch`.
+     * Удаляет строки документа для розничный возврат пачкой через `deleteRetailSalesReturnPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}/positions/delete` и подставляет path-параметры.
@@ -170,7 +170,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает розничный возврат через `getRetailSalesReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для розничный возврат через `getRetailSalesReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/attributes` и подставляет path-параметры.
@@ -182,7 +182,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает розничный возврат через `getRetailSalesReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для розничный возврат через `getRetailSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -193,7 +193,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает розничный возврат через `getRetailSalesReturnMetadataStateById`.
+     * Получает статус metadata для розничный возврат через `getRetailSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -218,7 +218,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailSalesReturnPositionDto;
     /**
-     * Получает розничный возврат через `getRetailSalesReturnPositions`.
+     * Получает строки документа для розничный возврат через `getRetailSalesReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}/positions` и подставляет path-параметры.
@@ -233,7 +233,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailSalesReturnPositionListDto;
     /**
-     * Обновляет или формирует розничный возврат через `getRetailSalesReturnTemplate`.
+     * Получает шаблон для розничный возврат через `getRetailSalesReturnTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/new` и подставляет path-параметры.
@@ -261,7 +261,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailSalesReturnListDto;
     /**
-     * Обновляет или формирует розничный возврат через `updateRetailSalesReturn`.
+     * Обновляет розничный возврат через `updateRetailSalesReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}` и подставляет path-параметры.
@@ -275,7 +275,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): RetailSalesReturnDto;
     /**
-     * Обновляет или формирует розничный возврат через `updateRetailSalesReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для розничный возврат через `updateRetailSalesReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -287,7 +287,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует розничный возврат через `updateRetailSalesReturnMetadataStateById`.
+     * Обновляет статус metadata для розничный возврат через `updateRetailSalesReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -299,7 +299,7 @@ interface RetailSalesReturnsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует розничный возврат через `updateRetailSalesReturnPosition`.
+     * Обновляет строки документа для розничный возврат через `updateRetailSalesReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailsalesreturn/{id}/positions/{positionId}` и подставляет path-параметры.

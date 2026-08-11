@@ -24,7 +24,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет выданный отчет комиссионера через `addCommissionReportOutFiles`.
+     * Добавляет файлы для выданный отчет комиссионера через `addCommissionReportOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOut`.
+     * Создает выданный отчет комиссионера через `createCommissionReportOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CommissionReportOutDto;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutBatch`.
+     * Создает выданный отчет комиссионера пачкой через `createCommissionReportOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для выданный отчет комиссионера через `createCommissionReportOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutMetadataState`.
+     * Создает статус metadata для выданный отчет комиссионера через `createCommissionReportOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states` и подставляет path-параметры.
@@ -84,7 +84,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutMetadataStatesBatch`.
+     * Создает статусы metadata для выданный отчет комиссионера пачкой через `createCommissionReportOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutPosition`.
+     * Создает строки документа для выданный отчет комиссионера через `createCommissionReportOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CommissionReportOutPositionDto;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOutPositions`.
+     * Создает строки документа для выданный отчет комиссионера через `createCommissionReportOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/batch` и подставляет path-параметры.
@@ -136,7 +136,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `deleteCommissionReportOutBatch`.
+     * Удаляет выданный отчет комиссионера пачкой через `deleteCommissionReportOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/delete` и подставляет path-параметры.
@@ -161,7 +161,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет выданный отчет комиссионера через `deleteCommissionReportOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для выданный отчет комиссионера через `deleteCommissionReportOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет выданный отчет комиссионера через `deleteCommissionReportOutMetadataStateById`.
+     * Удаляет статус metadata для выданный отчет комиссионера через `deleteCommissionReportOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/{id}` и подставляет path-параметры.
@@ -183,7 +183,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет выданный отчет комиссионера через `deleteCommissionReportOutPosition`.
+     * Удаляет строки документа для выданный отчет комиссионера через `deleteCommissionReportOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -196,7 +196,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет выданный отчет комиссионера через `deleteCommissionReportOutPositionsBatch`.
+     * Удаляет строки документа для выданный отчет комиссионера пачкой через `deleteCommissionReportOutPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/delete` и подставляет path-параметры.
@@ -263,7 +263,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для выданный отчет комиссионера через `getCommissionReportOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes` и подставляет path-параметры.
@@ -275,7 +275,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для выданный отчет комиссионера через `getCommissionReportOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -286,7 +286,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutMetadataStateById`.
+     * Получает статус metadata для выданный отчет комиссионера через `getCommissionReportOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/{id}` и подставляет path-параметры.
@@ -310,7 +310,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CommissionReportOutPositionDto;
     /**
-     * Получает выданный отчет комиссионера через `getCommissionReportOutPositions`.
+     * Получает строки документа для выданный отчет комиссионера через `getCommissionReportOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions` и подставляет path-параметры.
@@ -324,7 +324,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CommissionReportOutPositionListDto;
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOut`.
+     * Обновляет выданный отчет комиссионера через `updateCommissionReportOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}` и подставляет path-параметры.
@@ -337,7 +337,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CommissionReportOutDto;
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для выданный отчет комиссионера через `updateCommissionReportOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -349,7 +349,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOutMetadataStateById`.
+     * Обновляет статус metadata для выданный отчет комиссионера через `updateCommissionReportOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/metadata/states/{id}` и подставляет path-параметры.
@@ -361,7 +361,7 @@ interface CommissionReportOutsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOutPosition`.
+     * Обновляет строки документа для выданный отчет комиссионера через `updateCommissionReportOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/{positionId}` и подставляет path-параметры.

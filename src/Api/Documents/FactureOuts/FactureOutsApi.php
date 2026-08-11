@@ -20,7 +20,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
 {
 
     /**
-     * Создает или выполняет выданный счет-фактуру через `createFactureOut`.
+     * Создает выданный счет-фактуру через `createFactureOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout` и подставляет path-параметры.
@@ -34,7 +34,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->postDto(EntityType::FactureOut->endpoint(), $factureOut, compact('expand'), FactureOutDto::class);
     }
     /**
-     * Создает или выполняет выданный счет-фактуру через `createFactureOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для выданный счет-фактуру через `createFactureOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/attributes` и подставляет path-параметры.
@@ -47,7 +47,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->postDto(EntityType::FactureOut->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет выданный счет-фактуру через `createFactureOutMetadataState`.
+     * Создает статус metadata для выданный счет-фактуру через `createFactureOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/states` и подставляет path-параметры.
@@ -60,7 +60,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->postDto(EntityType::FactureOut->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет выданный счет-фактуру через `createFactureOutMetadataStatesBatch`.
+     * Создает статусы metadata для выданный счет-фактуру пачкой через `createFactureOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/states/batch` и подставляет path-параметры.
@@ -75,7 +75,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->postCollection(EntityType::FactureOut->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет выданный счет-фактуру через `createFactureOutsBatch`.
+     * Создает выданный счет-фактуру пачкой через `createFactureOutsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/batch` и подставляет path-параметры.
@@ -104,7 +104,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         $this->deleteVoid(EntityType::FactureOut->endpoint()."/${id}", []);
     }
     /**
-     * Удаляет выданный счет-фактуру через `deleteFactureOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для выданный счет-фактуру через `deleteFactureOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -117,7 +117,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         $this->deleteVoid(EntityType::FactureOut->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет выданный счет-фактуру через `deleteFactureOutMetadataStateById`.
+     * Удаляет статус metadata для выданный счет-фактуру через `deleteFactureOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/states/{id}` и подставляет path-параметры.
@@ -130,7 +130,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         $this->deleteVoid(EntityType::FactureOut->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Создает или выполняет выданный счет-фактуру через `deleteFactureOutsBatch`.
+     * Удаляет выданный счет-фактуру пачкой через `deleteFactureOutsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/delete` и подставляет path-параметры.
@@ -172,7 +172,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->getDto(EntityType::FactureOut->endpoint().'/metadata', compact('expand'), MetadataDto::class);
     }
     /**
-     * Получает выданный счет-фактуру через `getFactureOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для выданный счет-фактуру через `getFactureOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -185,7 +185,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->getDto(EntityType::FactureOut->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает выданный счет-фактуру через `getFactureOutMetadataAttributes`.
+     * Получает список дополнительных полей metadata для выданный счет-фактуру через `getFactureOutMetadataAttributes`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/attributes` и подставляет path-параметры.
@@ -199,7 +199,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->getDto(EntityType::FactureOut->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает выданный счет-фактуру через `getFactureOutMetadataStateById`.
+     * Получает статус metadata для выданный счет-фактуру через `getFactureOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/states/{id}` и подставляет path-параметры.
@@ -212,7 +212,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->getDto(EntityType::FactureOut->endpoint().'/metadata'.'/states'."/${id}", [], StateDto::class);
     }
     /**
-     * Обновляет или формирует выданный счет-фактуру через `getFactureOutTemplate`.
+     * Получает шаблон для выданный счет-фактуру через `getFactureOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/new` и подставляет path-параметры.
@@ -244,7 +244,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->getDto(EntityType::FactureOut->endpoint(), compact('limit', 'offset', 'search', 'filter', 'expand', 'order', 'fields'), FactureOutListDto::class);
     }
     /**
-     * Обновляет или формирует выданный счет-фактуру через `updateFactureOut`.
+     * Обновляет выданный счет-фактуру через `updateFactureOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/{id}` и подставляет path-параметры.
@@ -259,7 +259,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->putDto(EntityType::FactureOut->endpoint()."/${id}", $factureOut, compact('expand'), FactureOutDto::class);
     }
     /**
-     * Обновляет или формирует выданный счет-фактуру через `updateFactureOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для выданный счет-фактуру через `updateFactureOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -273,7 +273,7 @@ final readonly class FactureOutsApi extends AbstractDocumentsApi implements Fact
         return $this->putDto(EntityType::FactureOut->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует выданный счет-фактуру через `updateFactureOutMetadataStateById`.
+     * Обновляет статус metadata для выданный счет-фактуру через `updateFactureOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/factureout/metadata/states/{id}` и подставляет path-параметры.

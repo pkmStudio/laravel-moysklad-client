@@ -24,7 +24,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет заказ на производство через `addProcessingOrderFiles`.
+     * Добавляет файлы для заказ на производство через `addProcessingOrderFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrder`.
+     * Создает заказ на производство через `createProcessingOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingOrderDto;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderBatch`.
+     * Создает заказ на производство пачкой через `createProcessingOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для заказ на производство через `createProcessingOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderMetadataState`.
+     * Создает статус metadata для заказ на производство через `createProcessingOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states` и подставляет path-параметры.
@@ -84,7 +84,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderMetadataStatesBatch`.
+     * Создает статусы metadata для заказ на производство пачкой через `createProcessingOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderPosition`.
+     * Создает строки документа для заказ на производство через `createProcessingOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingOrderPositionDto;
     /**
-     * Создает или выполняет заказ на производство через `createProcessingOrderPositions`.
+     * Создает строки документа для заказ на производство через `createProcessingOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/batch` и подставляет path-параметры.
@@ -136,7 +136,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет заказ на производство через `deleteProcessingOrderBatch`.
+     * Удаляет заказ на производство пачкой через `deleteProcessingOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/delete` и подставляет path-параметры.
@@ -161,7 +161,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет заказ на производство через `deleteProcessingOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для заказ на производство через `deleteProcessingOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет заказ на производство через `deleteProcessingOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ на производство через `deleteProcessingOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/{id}` и подставляет path-параметры.
@@ -183,7 +183,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет заказ на производство через `deleteProcessingOrderPosition`.
+     * Удаляет строки документа для заказ на производство через `deleteProcessingOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -195,7 +195,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         string $positionId
     ): void;
     /**
-     * Создает или выполняет заказ на производство через `deleteProcessingOrderPositionsBatch`.
+     * Удаляет строки документа для заказ на производство пачкой через `deleteProcessingOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/delete` и подставляет path-параметры.
@@ -274,7 +274,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает заказ на производство через `getProcessingOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для заказ на производство через `getProcessingOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes` и подставляет path-параметры.
@@ -286,7 +286,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает заказ на производство через `getProcessingOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для заказ на производство через `getProcessingOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -297,7 +297,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает заказ на производство через `getProcessingOrderMetadataStateById`.
+     * Получает статус metadata для заказ на производство через `getProcessingOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/{id}` и подставляет path-параметры.
@@ -321,7 +321,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingOrderPositionDto;
     /**
-     * Получает заказ на производство через `getProcessingOrderPositions`.
+     * Получает строки документа для заказ на производство через `getProcessingOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions` и подставляет path-параметры.
@@ -335,7 +335,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingOrderPositionListDto;
     /**
-     * Обновляет или формирует заказ на производство через `getProcessingOrderTemplate`.
+     * Получает шаблон для заказ на производство через `getProcessingOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/new` и подставляет path-параметры.
@@ -346,7 +346,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         
     ): ProcessingOrderDto;
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrder`.
+     * Обновляет заказ на производство через `updateProcessingOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): ProcessingOrderDto;
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для заказ на производство через `updateProcessingOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -371,7 +371,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ на производство через `updateProcessingOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/metadata/states/{id}` и подставляет path-параметры.
@@ -383,7 +383,7 @@ interface ProcessingOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует заказ на производство через `updateProcessingOrderPosition`.
+     * Обновляет строки документа для заказ на производство через `updateProcessingOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/{positionId}` и подставляет path-параметры.

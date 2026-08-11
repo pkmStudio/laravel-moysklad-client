@@ -24,7 +24,7 @@ interface EntersApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет оприходование через `addEnterFiles`.
+     * Добавляет файлы для оприходование через `addEnterFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет оприходование через `createEnter`.
+     * Создает оприходование через `createEnter`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EnterDto;
     /**
-     * Создает или выполняет оприходование через `createEnterBatch`.
+     * Создает оприходование пачкой через `createEnterBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет оприходование через `createEnterMetadataAttribute`.
+     * Создает дополнительное поле metadata для оприходование через `createEnterMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет оприходование через `createEnterMetadataState`.
+     * Создает статус metadata для оприходование через `createEnterMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/states` и подставляет path-параметры.
@@ -84,7 +84,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет оприходование через `createEnterMetadataStatesBatch`.
+     * Создает статусы metadata для оприходование пачкой через `createEnterMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/states/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет оприходование через `createEnterPosition`.
+     * Создает строки документа для оприходование через `createEnterPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/positions` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EnterPositionDto;
     /**
-     * Создает или выполняет оприходование через `createEnterPositions`.
+     * Создает строки документа для оприходование через `createEnterPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/positions/batch` и подставляет path-параметры.
@@ -136,7 +136,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет оприходование через `deleteEnterBatch`.
+     * Удаляет оприходование пачкой через `deleteEnterBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/delete` и подставляет path-параметры.
@@ -161,7 +161,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет оприходование через `deleteEnterMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для оприходование через `deleteEnterMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/attributes/{id}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет оприходование через `deleteEnterMetadataStateById`.
+     * Удаляет статус metadata для оприходование через `deleteEnterMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/states/{id}` и подставляет path-параметры.
@@ -183,7 +183,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет оприходование через `deleteEnterPosition`.
+     * Удаляет строки документа для оприходование через `deleteEnterPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -195,7 +195,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         string $positionId
     ): void;
     /**
-     * Создает или выполняет оприходование через `deleteEnterPositions`.
+     * Удаляет строки документа для оприходование через `deleteEnterPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/positions/delete` и подставляет path-параметры.
@@ -262,7 +262,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MetadataDto;
     /**
-     * Получает оприходование через `getEnterMetadataAttribute`.
+     * Получает дополнительное поле metadata для оприходование через `getEnterMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/attributes` и подставляет path-параметры.
@@ -274,7 +274,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает оприходование через `getEnterMetadataAttributeById`.
+     * Получает дополнительное поле metadata для оприходование через `getEnterMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/attributes/{id}` и подставляет path-параметры.
@@ -285,7 +285,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает оприходование через `getEnterMetadataStateById`.
+     * Получает статус metadata для оприходование через `getEnterMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/states/{id}` и подставляет path-параметры.
@@ -309,7 +309,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EnterPositionDto;
     /**
-     * Получает оприходование через `getEnterPositions`.
+     * Получает строки документа для оприходование через `getEnterPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/positions` и подставляет path-параметры.
@@ -323,7 +323,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EnterPositionListDto;
     /**
-     * Обновляет или формирует оприходование через `getEnterTemplate`.
+     * Получает шаблон для оприходование через `getEnterTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/new` и подставляет path-параметры.
@@ -334,7 +334,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         
     ): EnterDto;
     /**
-     * Обновляет или формирует оприходование через `updateEnter`.
+     * Обновляет оприходование через `updateEnter`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}` и подставляет path-параметры.
@@ -347,7 +347,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): EnterDto;
     /**
-     * Обновляет или формирует оприходование через `updateEnterMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для оприходование через `updateEnterMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/attributes/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует оприходование через `updateEnterMetadataStateById`.
+     * Обновляет статус metadata для оприходование через `updateEnterMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/metadata/states/{id}` и подставляет path-параметры.
@@ -371,7 +371,7 @@ interface EntersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует оприходование через `updateEnterPosition`.
+     * Обновляет строки документа для оприходование через `updateEnterPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/positions/{positionId}` и подставляет path-параметры.

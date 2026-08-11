@@ -24,7 +24,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
 {
 
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrder`.
+     * Создает заказ покупателя через `createCustomerOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder` и подставляет path-параметры.
@@ -38,7 +38,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postDto(EntityType::CustomerOrder->endpoint(), $customerOrder, compact('expand'), CustomerOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderBatch`.
+     * Создает заказ покупателя пачкой через `createCustomerOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/batch` и подставляет path-параметры.
@@ -54,7 +54,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postCollection(EntityType::CustomerOrder->endpoint().'/batch', $customerOrders, compact('expand'), CustomerOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для заказ покупателя через `createCustomerOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes` и подставляет path-параметры.
@@ -67,7 +67,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postDto(EntityType::CustomerOrder->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderMetadataState`.
+     * Создает статус metadata для заказ покупателя через `createCustomerOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postDto(EntityType::CustomerOrder->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderMetadataStatesBatch`.
+     * Создает статусы metadata для заказ покупателя пачкой через `createCustomerOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/batch` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postCollection(EntityType::CustomerOrder->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderNote`.
+     * Создает строки документа для заказ покупателя через `createCustomerOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes` и подставляет path-параметры.
@@ -109,7 +109,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postDto(EntityType::CustomerOrder->endpoint()."/${id}".'/notes', $note, [], EventNoteDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderPosition`.
+     * Создает строки документа для заказ покупателя через `createCustomerOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions` и подставляет path-параметры.
@@ -124,7 +124,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postDto(EntityType::CustomerOrder->endpoint()."/${id}".'/positions', $customerOrderPosition, compact('expand'), CustomerOrderPositionDto::class);
     }
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderPositions`.
+     * Создает строки документа для заказ покупателя через `createCustomerOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/batch` и подставляет path-параметры.
@@ -154,7 +154,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         $this->deleteVoid(EntityType::CustomerOrder->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет заказ покупателя через `deleteCustomerOrderBatch`.
+     * Удаляет заказ покупателя пачкой через `deleteCustomerOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/delete` и подставляет path-параметры.
@@ -169,7 +169,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->postCollection(EntityType::CustomerOrder->endpoint().'/delete', $customerOrders, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для заказ покупателя через `deleteCustomerOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -182,7 +182,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         $this->deleteVoid(EntityType::CustomerOrder->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ покупателя через `deleteCustomerOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/{id}` и подставляет path-параметры.
@@ -195,7 +195,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         $this->deleteVoid(EntityType::CustomerOrder->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderNote`.
+     * Удаляет строки документа для заказ покупателя через `deleteCustomerOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes/{noteId}` и подставляет path-параметры.
@@ -209,7 +209,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         $this->deleteVoid(EntityType::CustomerOrder->endpoint()."/${id}".'/notes'."/${noteId}", []);
     }
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderPosition`.
+     * Удаляет строки документа для заказ покупателя через `deleteCustomerOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         $this->deleteVoid(EntityType::CustomerOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет заказ покупателя через `deleteCustomerOrderPositionsBatch`.
+     * Удаляет строки документа для заказ покупателя пачкой через `deleteCustomerOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/delete` и подставляет path-параметры.
@@ -287,7 +287,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->getDto(EntityType::CustomerOrder->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает заказ покупателя через `getCustomerOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для заказ покупателя через `getCustomerOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes` и подставляет path-параметры.
@@ -301,7 +301,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->getDto(EntityType::CustomerOrder->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает заказ покупателя через `getCustomerOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для заказ покупателя через `getCustomerOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -314,7 +314,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->getDto(EntityType::CustomerOrder->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает заказ покупателя через `getCustomerOrderMetadataStateById`.
+     * Получает статус metadata для заказ покупателя через `getCustomerOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/{id}` и подставляет path-параметры.
@@ -341,7 +341,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->getDto(EntityType::CustomerOrder->endpoint()."/${id}".'/notes'."/${noteId}", [], EventNoteDto::class);
     }
     /**
-     * Получает заказ покупателя через `getCustomerOrderNotes`.
+     * Получает строки документа для заказ покупателя через `getCustomerOrderNotes`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes` и подставляет path-параметры.
@@ -373,7 +373,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->getDto(EntityType::CustomerOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), CustomerOrderPositionDto::class);
     }
     /**
-     * Получает заказ покупателя через `getCustomerOrderPositions`.
+     * Получает строки документа для заказ покупателя через `getCustomerOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions` и подставляет path-параметры.
@@ -390,7 +390,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->getDto(EntityType::CustomerOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), CustomerOrderPositionListDto::class);
     }
     /**
-     * Обновляет или формирует заказ покупателя через `getCustomerOrderTemplate`.
+     * Получает шаблон для заказ покупателя через `getCustomerOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/new` и подставляет path-параметры.
@@ -403,7 +403,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->putDto(EntityType::CustomerOrder->endpoint().'/new', null, [], CustomerOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrder`.
+     * Обновляет заказ покупателя через `updateCustomerOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}` и подставляет path-параметры.
@@ -419,7 +419,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->putDto(EntityType::CustomerOrder->endpoint()."/${id}", $customerOrder, compact('expand', 'fields'), CustomerOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для заказ покупателя через `updateCustomerOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -433,7 +433,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->putDto(EntityType::CustomerOrder->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ покупателя через `updateCustomerOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/{id}` и подставляет path-параметры.
@@ -447,7 +447,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->putDto(EntityType::CustomerOrder->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderNote`.
+     * Обновляет строки документа для заказ покупателя через `updateCustomerOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes/{noteId}` и подставляет path-параметры.
@@ -462,7 +462,7 @@ final readonly class CustomerOrdersApi extends AbstractDocumentsApi implements C
         return $this->putDto(EntityType::CustomerOrder->endpoint()."/${id}".'/notes'."/${noteId}", $note, [], EventNoteDto::class);
     }
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderPosition`.
+     * Обновляет строки документа для заказ покупателя через `updateCustomerOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/{positionId}` и подставляет path-параметры.

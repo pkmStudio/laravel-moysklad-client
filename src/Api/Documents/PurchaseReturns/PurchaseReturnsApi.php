@@ -25,7 +25,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
 {
 
     /**
-     * Создает или выполняет возврат поставщику через `addPurchaseReturnFiles`.
+     * Добавляет файлы для возврат поставщику через `addPurchaseReturnFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postCollection(EntityType::PurchaseReturn->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturn`.
+     * Создает возврат поставщику через `createPurchaseReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postDto(EntityType::PurchaseReturn->endpoint(), $purchaseReturn, compact('expand'), PurchaseReturnDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnBatch`.
+     * Создает возврат поставщику пачкой через `createPurchaseReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postCollection(EntityType::PurchaseReturn->endpoint().'/batch', $purchaseReturns, compact('expand'), PurchaseReturnDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для возврат поставщику через `createPurchaseReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postDto(EntityType::PurchaseReturn->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataState`.
+     * Создает статус metadata для возврат поставщику через `createPurchaseReturnMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postDto(EntityType::PurchaseReturn->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataStatesBatch`.
+     * Создает статусы metadata для возврат поставщику пачкой через `createPurchaseReturnMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postCollection(EntityType::PurchaseReturn->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnPosition`.
+     * Создает строки документа для возврат поставщику через `createPurchaseReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->postDto(EntityType::PurchaseReturn->endpoint()."/${id}".'/positions', $purchaseReturnPosition, compact('expand'), PurchaseReturnPositionDto::class);
     }
     /**
-     * Создает или выполняет возврат поставщику через `createPurchaseReturnPositions`.
+     * Создает строки документа для возврат поставщику через `createPurchaseReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/batch` и подставляет path-параметры.
@@ -155,7 +155,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         $this->deleteVoid(EntityType::PurchaseReturn->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет возврат поставщику через `deletePurchaseReturnBatch`.
+     * Удаляет возврат поставщику пачкой через `deletePurchaseReturnBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/delete` и подставляет path-параметры.
@@ -184,7 +184,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         $this->deleteVoid(EntityType::PurchaseReturn->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет возврат поставщику через `deletePurchaseReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для возврат поставщику через `deletePurchaseReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         $this->deleteVoid(EntityType::PurchaseReturn->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет возврат поставщику через `deletePurchaseReturnMetadataStateById`.
+     * Удаляет статус metadata для возврат поставщику через `deletePurchaseReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
@@ -210,7 +210,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         $this->deleteVoid(EntityType::PurchaseReturn->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет возврат поставщику через `deletePurchaseReturnPosition`.
+     * Удаляет строки документа для возврат поставщику через `deletePurchaseReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -225,7 +225,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         $this->deleteVoid(EntityType::PurchaseReturn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет возврат поставщику через `deletePurchaseReturnPositions`.
+     * Удаляет строки документа для возврат поставщику через `deletePurchaseReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/delete` и подставляет path-параметры.
@@ -303,7 +303,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->getDto(EntityType::PurchaseReturn->endpoint().'/metadata', compact('expand'), MetadataDto::class);
     }
     /**
-     * Получает возврат поставщику через `getPurchaseReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для возврат поставщику через `getPurchaseReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes` и подставляет path-параметры.
@@ -317,7 +317,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->getDto(EntityType::PurchaseReturn->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает возврат поставщику через `getPurchaseReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для возврат поставщику через `getPurchaseReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -330,7 +330,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->getDto(EntityType::PurchaseReturn->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает возврат поставщику через `getPurchaseReturnMetadataStateById`.
+     * Получает статус metadata для возврат поставщику через `getPurchaseReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->getDto(EntityType::PurchaseReturn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), PurchaseReturnPositionDto::class);
     }
     /**
-     * Получает возврат поставщику через `getPurchaseReturnPositions`.
+     * Получает строки документа для возврат поставщику через `getPurchaseReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions` и подставляет path-параметры.
@@ -376,7 +376,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->getDto(EntityType::PurchaseReturn->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), PurchaseReturnPositionListDto::class);
     }
     /**
-     * Обновляет или формирует возврат поставщику через `getPurchaseReturnTemplate`.
+     * Получает шаблон для возврат поставщику через `getPurchaseReturnTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/new` и подставляет path-параметры.
@@ -389,7 +389,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->putDto(EntityType::PurchaseReturn->endpoint().'/new', null, [], PurchaseReturnDto::class);
     }
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturn`.
+     * Обновляет возврат поставщику через `updatePurchaseReturn`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}` и подставляет path-параметры.
@@ -405,7 +405,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->putDto(EntityType::PurchaseReturn->endpoint()."/${id}", $purchaseReturn, compact('expand', 'fields'), PurchaseReturnDto::class);
     }
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для возврат поставщику через `updatePurchaseReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -419,7 +419,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->putDto(EntityType::PurchaseReturn->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnMetadataStateById`.
+     * Обновляет статус metadata для возврат поставщику через `updatePurchaseReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
@@ -433,7 +433,7 @@ final readonly class PurchaseReturnsApi extends AbstractDocumentsApi implements 
         return $this->putDto(EntityType::PurchaseReturn->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnPosition`.
+     * Обновляет строки документа для возврат поставщику через `updatePurchaseReturnPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.

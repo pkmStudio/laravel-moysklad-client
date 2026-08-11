@@ -19,7 +19,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет приходный ордер через `createCashIn`.
+     * Создает приходный ордер через `createCashIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin` и подставляет path-параметры.
@@ -31,7 +31,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CashInDto;
     /**
-     * Создает или выполняет приходный ордер через `createCashInBatch`.
+     * Создает приходный ордер пачкой через `createCashInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/batch` и подставляет path-параметры.
@@ -45,7 +45,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет приходный ордер через `createCashInMetadataAttribute`.
+     * Создает дополнительное поле metadata для приходный ордер через `createCashInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/attributes` и подставляет path-параметры.
@@ -56,7 +56,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет приходный ордер через `createCashInMetadataState`.
+     * Создает статус metadata для приходный ордер через `createCashInMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/states` и подставляет path-параметры.
@@ -67,7 +67,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет приходный ордер через `createCashInMetadataStatesBatch`.
+     * Создает статусы metadata для приходный ордер пачкой через `createCashInMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/states/batch` и подставляет path-параметры.
@@ -91,7 +91,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет приходный ордер через `deleteCashInBatch`.
+     * Удаляет приходный ордер пачкой через `deleteCashInBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/delete` и подставляет path-параметры.
@@ -104,7 +104,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $cashIns
     ): MoySkladDtoCollection;
     /**
-     * Удаляет приходный ордер через `deleteCashInMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для приходный ордер через `deleteCashInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -115,7 +115,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет приходный ордер через `deleteCashInMetadataStateById`.
+     * Удаляет статус metadata для приходный ордер через `deleteCashInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/states/{id}` и подставляет path-параметры.
@@ -166,7 +166,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает приходный ордер через `getCashInMetadataAttribute`.
+     * Получает дополнительное поле metadata для приходный ордер через `getCashInMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/attributes` и подставляет path-параметры.
@@ -178,7 +178,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает приходный ордер через `getCashInMetadataAttributeById`.
+     * Получает дополнительное поле metadata для приходный ордер через `getCashInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -189,7 +189,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает приходный ордер через `getCashInMetadataStateById`.
+     * Получает статус metadata для приходный ордер через `getCashInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/states/{id}` и подставляет path-параметры.
@@ -200,7 +200,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         string $id
     ): StateDto;
     /**
-     * Обновляет или формирует приходный ордер через `getCashInTemplate`.
+     * Получает шаблон для приходный ордер через `getCashInTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/new` и подставляет path-параметры.
@@ -211,7 +211,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         
     ): CashInDto;
     /**
-     * Обновляет или формирует приходный ордер через `updateCashIn`.
+     * Обновляет приходный ордер через `updateCashIn`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/{id}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CashInDto;
     /**
-     * Обновляет или формирует приходный ордер через `updateCashInMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для приходный ордер через `updateCashInMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/attributes/{id}` и подставляет path-параметры.
@@ -236,7 +236,7 @@ interface CashInsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует приходный ордер через `updateCashInMetadataStateById`.
+     * Обновляет статус metadata для приходный ордер через `updateCashInMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/cashin/metadata/states/{id}` и подставляет path-параметры.

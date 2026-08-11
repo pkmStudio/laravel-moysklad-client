@@ -24,7 +24,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет счет покупателю через `addInvoiceOutFiles`.
+     * Добавляет файлы для счет покупателю через `addInvoiceOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOut`.
+     * Создает счет покупателю через `createInvoiceOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InvoiceOutDto;
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutBatch`.
+     * Создает счет покупателю пачкой через `createInvoiceOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для счет покупателю через `createInvoiceOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutPositions`.
+     * Создает строки документа для счет покупателю через `createInvoiceOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions` и подставляет path-параметры.
@@ -86,7 +86,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): InvoiceOutPositionDto;
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutPositionsBatch`.
+     * Создает строки документа для счет покупателю пачкой через `createInvoiceOutPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/batch` и подставляет path-параметры.
@@ -112,7 +112,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет счет покупателю через `deleteInvoiceOutBatch`.
+     * Удаляет счет покупателю пачкой через `deleteInvoiceOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/delete` и подставляет path-параметры.
@@ -137,7 +137,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет счет покупателю через `deleteInvoiceOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для счет покупателю через `deleteInvoiceOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -148,7 +148,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет счет покупателю через `deleteInvoiceOutMetadataStateById`.
+     * Удаляет статус metadata для счет покупателю через `deleteInvoiceOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/states/{id}` и подставляет path-параметры.
@@ -159,7 +159,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет счет покупателю через `deleteInvoiceOutPosition`.
+     * Удаляет строки документа для счет покупателю через `deleteInvoiceOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет счет покупателю через `deleteInvoiceOutPositionsBatch`.
+     * Удаляет строки документа для счет покупателю пачкой через `deleteInvoiceOutPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/delete` и подставляет path-параметры.
@@ -252,7 +252,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает счет покупателю через `getInvoiceOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для счет покупателю через `getInvoiceOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes` и подставляет path-параметры.
@@ -264,7 +264,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает счет покупателю через `getInvoiceOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для счет покупателю через `getInvoiceOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -275,7 +275,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает счет покупателю через `getInvoiceOutMetadataStateById`.
+     * Получает статус metadata для счет покупателю через `getInvoiceOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/states/{id}` и подставляет path-параметры.
@@ -300,7 +300,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): InvoiceOutPositionDto;
     /**
-     * Получает счет покупателю через `getInvoiceOutPositions`.
+     * Получает строки документа для счет покупателю через `getInvoiceOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions` и подставляет path-параметры.
@@ -315,7 +315,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): InvoiceOutPositionListDto;
     /**
-     * Обновляет или формирует счет покупателю через `getInvoiceOutTemplate`.
+     * Получает шаблон для счет покупателю через `getInvoiceOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/new` и подставляет path-параметры.
@@ -326,7 +326,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         
     ): InvoiceOutDto;
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOut`.
+     * Обновляет счет покупателю через `updateInvoiceOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}` и подставляет path-параметры.
@@ -340,7 +340,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): InvoiceOutDto;
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для счет покупателю через `updateInvoiceOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -352,7 +352,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOutMetadataStateById`.
+     * Обновляет статус metadata для счет покупателю через `updateInvoiceOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/states/{id}` и подставляет path-параметры.
@@ -364,7 +364,7 @@ interface InvoiceOutsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOutPosition`.
+     * Обновляет строки документа для счет покупателю через `updateInvoiceOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/{positionId}` и подставляет path-параметры.

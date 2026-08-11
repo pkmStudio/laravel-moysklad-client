@@ -19,7 +19,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
 {
 
     /**
-     * Создает или выполняет розничную смену через `createRetailShift`.
+     * Создает розничную смену через `createRetailShift`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift` и подставляет path-параметры.
@@ -33,7 +33,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->postDto(EntityType::RetailShift->endpoint(), $retailShift, compact('expand'), RetailShiftDto::class);
     }
     /**
-     * Создает или выполняет розничную смену через `createRetailShiftBatch`.
+     * Создает розничную смену пачкой через `createRetailShiftBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/batch` и подставляет path-параметры.
@@ -49,7 +49,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->postCollection(EntityType::RetailShift->endpoint().'/batch', $retailShifts, compact('expand'), RetailShiftDto::class);
     }
     /**
-     * Создает или выполняет розничную смену через `createRetailShiftMetadataAttribute`.
+     * Создает дополнительное поле metadata для розничную смену через `createRetailShiftMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes` и подставляет path-параметры.
@@ -75,7 +75,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         $this->deleteVoid(EntityType::RetailShift->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет розничную смену через `deleteRetailShiftBatch`.
+     * Удаляет розничную смену пачкой через `deleteRetailShiftBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/delete` и подставляет path-параметры.
@@ -90,7 +90,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->postCollection(EntityType::RetailShift->endpoint().'/delete', $retailShifts, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет розничную смену через `deleteRetailShiftMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для розничную смену через `deleteRetailShiftMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes/{id}` и подставляет path-параметры.
@@ -130,7 +130,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->getDto(EntityType::RetailShift->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает розничную смену через `getRetailShiftMetadataAttribute`.
+     * Получает дополнительное поле metadata для розничную смену через `getRetailShiftMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes` и подставляет path-параметры.
@@ -144,7 +144,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->getDto(EntityType::RetailShift->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает розничную смену через `getRetailShiftMetadataAttributeById`.
+     * Получает дополнительное поле metadata для розничную смену через `getRetailShiftMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes/{id}` и подставляет path-параметры.
@@ -176,7 +176,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->getDto(EntityType::RetailShift->endpoint(), compact('limit', 'offset', 'search', 'filter', 'expand', 'order', 'fields'), RetailShiftListDto::class);
     }
     /**
-     * Обновляет или формирует розничную смену через `updateRetailShift`.
+     * Обновляет розничную смену через `updateRetailShift`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/{id}` и подставляет path-параметры.
@@ -191,7 +191,7 @@ final readonly class RetailShiftsApi extends AbstractDocumentsApi implements Ret
         return $this->putDto(EntityType::RetailShift->endpoint()."/${id}", $retailShift, compact('expand'), RetailShiftDto::class);
     }
     /**
-     * Обновляет или формирует розничную смену через `updateRetailShiftMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для розничную смену через `updateRetailShiftMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retailshift/metadata/attributes/{id}` и подставляет path-параметры.

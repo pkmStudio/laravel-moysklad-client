@@ -25,7 +25,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
 {
 
     /**
-     * Создает или выполняет приемку через `addSupplyFiles`.
+     * Добавляет файлы для приемку через `addSupplyFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postCollection(EntityType::Supply->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupply`.
+     * Создает приемку через `createSupply`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postDto(EntityType::Supply->endpoint(), $supply, compact('expand'), SupplyDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupplyBatch`.
+     * Создает приемку пачкой через `createSupplyBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postCollection(EntityType::Supply->endpoint().'/batch', $supplies, compact('expand'), SupplyDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupplyMetadataAttribute`.
+     * Создает дополнительное поле metadata для приемку через `createSupplyMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postDto(EntityType::Supply->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupplyMetadataState`.
+     * Создает статус metadata для приемку через `createSupplyMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postDto(EntityType::Supply->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupplyMetadataStatesBatch`.
+     * Создает статусы metadata для приемку пачкой через `createSupplyMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/batch` и подставляет path-параметры.
@@ -110,7 +110,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postCollection(EntityType::Supply->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupplyPosition`.
+     * Создает строки документа для приемку через `createSupplyPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions` и подставляет path-параметры.
@@ -125,7 +125,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->postDto(EntityType::Supply->endpoint()."/${id}".'/positions', $supplyPosition, compact('expand'), SupplyPositionDto::class);
     }
     /**
-     * Создает или выполняет приемку через `createSupplyPositions`.
+     * Создает строки документа для приемку через `createSupplyPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/batch` и подставляет path-параметры.
@@ -155,7 +155,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         $this->deleteVoid(EntityType::Supply->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет приемку через `deleteSupplyBatch`.
+     * Удаляет приемку пачкой через `deleteSupplyBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/delete` и подставляет path-параметры.
@@ -184,7 +184,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         $this->deleteVoid(EntityType::Supply->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет приемку через `deleteSupplyMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для приемку через `deleteSupplyMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes/{id}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         $this->deleteVoid(EntityType::Supply->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет приемку через `deleteSupplyMetadataStateById`.
+     * Удаляет статус metadata для приемку через `deleteSupplyMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/{id}` и подставляет path-параметры.
@@ -210,7 +210,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         $this->deleteVoid(EntityType::Supply->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет приемку через `deleteSupplyPosition`.
+     * Удаляет строки документа для приемку через `deleteSupplyPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -225,7 +225,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         $this->deleteVoid(EntityType::Supply->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет приемку через `deleteSupplyPositions`.
+     * Удаляет строки документа для приемку через `deleteSupplyPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/delete` и подставляет path-параметры.
@@ -303,7 +303,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->getDto(EntityType::Supply->endpoint().'/metadata', compact('expand'), MetadataDto::class);
     }
     /**
-     * Получает приемку через `getSupplyMetadataAttribute`.
+     * Получает дополнительное поле metadata для приемку через `getSupplyMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes` и подставляет path-параметры.
@@ -317,7 +317,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->getDto(EntityType::Supply->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает приемку через `getSupplyMetadataAttributeById`.
+     * Получает дополнительное поле metadata для приемку через `getSupplyMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes/{id}` и подставляет path-параметры.
@@ -330,7 +330,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->getDto(EntityType::Supply->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает приемку через `getSupplyMetadataStateById`.
+     * Получает статус metadata для приемку через `getSupplyMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/{id}` и подставляет path-параметры.
@@ -359,7 +359,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->getDto(EntityType::Supply->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), SupplyPositionDto::class);
     }
     /**
-     * Получает приемку через `getSupplyPositions`.
+     * Получает строки документа для приемку через `getSupplyPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions` и подставляет path-параметры.
@@ -376,7 +376,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->getDto(EntityType::Supply->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), SupplyPositionListDto::class);
     }
     /**
-     * Обновляет или формирует приемку через `getSupplyTemplate`.
+     * Получает шаблон для приемку через `getSupplyTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/new` и подставляет path-параметры.
@@ -389,7 +389,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->putDto(EntityType::Supply->endpoint().'/new', null, [], SupplyDto::class);
     }
     /**
-     * Обновляет или формирует приемку через `updateSupply`.
+     * Обновляет приемку через `updateSupply`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}` и подставляет path-параметры.
@@ -405,7 +405,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->putDto(EntityType::Supply->endpoint()."/${id}", $supply, compact('expand', 'fields'), SupplyDto::class);
     }
     /**
-     * Обновляет или формирует приемку через `updateSupplyMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для приемку через `updateSupplyMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes/{id}` и подставляет path-параметры.
@@ -419,7 +419,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->putDto(EntityType::Supply->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует приемку через `updateSupplyMetadataStateById`.
+     * Обновляет статус metadata для приемку через `updateSupplyMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/{id}` и подставляет path-параметры.
@@ -433,7 +433,7 @@ final readonly class SuppliesApi extends AbstractDocumentsApi implements Supplie
         return $this->putDto(EntityType::Supply->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует приемку через `updateSupplyPosition`.
+     * Обновляет строки документа для приемку через `updateSupplyPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/{positionId}` и подставляет path-параметры.

@@ -24,7 +24,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет приемку через `addSupplyFiles`.
+     * Добавляет файлы для приемку через `addSupplyFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/files` и подставляет path-параметры.
@@ -36,7 +36,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет приемку через `createSupply`.
+     * Создает приемку через `createSupply`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply` и подставляет path-параметры.
@@ -48,7 +48,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): SupplyDto;
     /**
-     * Создает или выполняет приемку через `createSupplyBatch`.
+     * Создает приемку пачкой через `createSupplyBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/batch` и подставляет path-параметры.
@@ -62,7 +62,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет приемку через `createSupplyMetadataAttribute`.
+     * Создает дополнительное поле metadata для приемку через `createSupplyMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes` и подставляет path-параметры.
@@ -73,7 +73,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет приемку через `createSupplyMetadataState`.
+     * Создает статус metadata для приемку через `createSupplyMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states` и подставляет path-параметры.
@@ -84,7 +84,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет приемку через `createSupplyMetadataStatesBatch`.
+     * Создает статусы metadata для приемку пачкой через `createSupplyMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет приемку через `createSupplyPosition`.
+     * Создает строки документа для приемку через `createSupplyPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): SupplyPositionDto;
     /**
-     * Создает или выполняет приемку через `createSupplyPositions`.
+     * Создает строки документа для приемку через `createSupplyPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/batch` и подставляет path-параметры.
@@ -136,7 +136,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет приемку через `deleteSupplyBatch`.
+     * Удаляет приемку пачкой через `deleteSupplyBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/delete` и подставляет path-параметры.
@@ -161,7 +161,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет приемку через `deleteSupplyMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для приемку через `deleteSupplyMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes/{id}` и подставляет path-параметры.
@@ -172,7 +172,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет приемку через `deleteSupplyMetadataStateById`.
+     * Удаляет статус metadata для приемку через `deleteSupplyMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/{id}` и подставляет path-параметры.
@@ -183,7 +183,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет приемку через `deleteSupplyPosition`.
+     * Удаляет строки документа для приемку через `deleteSupplyPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -196,7 +196,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет приемку через `deleteSupplyPositions`.
+     * Удаляет строки документа для приемку через `deleteSupplyPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/delete` и подставляет path-параметры.
@@ -264,7 +264,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MetadataDto;
     /**
-     * Получает приемку через `getSupplyMetadataAttribute`.
+     * Получает дополнительное поле metadata для приемку через `getSupplyMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes` и подставляет path-параметры.
@@ -276,7 +276,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает приемку через `getSupplyMetadataAttributeById`.
+     * Получает дополнительное поле metadata для приемку через `getSupplyMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes/{id}` и подставляет path-параметры.
@@ -287,7 +287,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает приемку через `getSupplyMetadataStateById`.
+     * Получает статус metadata для приемку через `getSupplyMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/{id}` и подставляет path-параметры.
@@ -312,7 +312,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): SupplyPositionDto;
     /**
-     * Получает приемку через `getSupplyPositions`.
+     * Получает строки документа для приемку через `getSupplyPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions` и подставляет path-параметры.
@@ -327,7 +327,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): SupplyPositionListDto;
     /**
-     * Обновляет или формирует приемку через `getSupplyTemplate`.
+     * Получает шаблон для приемку через `getSupplyTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/new` и подставляет path-параметры.
@@ -338,7 +338,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         
     ): SupplyDto;
     /**
-     * Обновляет или формирует приемку через `updateSupply`.
+     * Обновляет приемку через `updateSupply`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}` и подставляет path-параметры.
@@ -352,7 +352,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): SupplyDto;
     /**
-     * Обновляет или формирует приемку через `updateSupplyMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для приемку через `updateSupplyMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/attributes/{id}` и подставляет path-параметры.
@@ -364,7 +364,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует приемку через `updateSupplyMetadataStateById`.
+     * Обновляет статус metadata для приемку через `updateSupplyMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/metadata/states/{id}` и подставляет path-параметры.
@@ -376,7 +376,7 @@ interface SuppliesApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует приемку через `updateSupplyPosition`.
+     * Обновляет строки документа для приемку через `updateSupplyPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/supply/{id}/positions/{positionId}` и подставляет path-параметры.

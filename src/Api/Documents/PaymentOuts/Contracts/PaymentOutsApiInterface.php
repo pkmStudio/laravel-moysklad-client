@@ -22,7 +22,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет исходящий платеж через `addPaymentOutFiles`.
+     * Добавляет файлы для исходящий платеж через `addPaymentOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/{id}/files` и подставляет path-параметры.
@@ -34,7 +34,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $files
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOut`.
+     * Создает исходящий платеж через `createPaymentOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout` и подставляет path-параметры.
@@ -46,7 +46,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): PaymentOutDto;
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutBatch`.
+     * Создает исходящий платеж пачкой через `createPaymentOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/batch` и подставляет path-параметры.
@@ -60,7 +60,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для исходящий платеж через `createPaymentOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes` и подставляет path-параметры.
@@ -71,7 +71,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutMetadataState`.
+     * Создает статус metadata для исходящий платеж через `createPaymentOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states` и подставляет path-параметры.
@@ -82,7 +82,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет исходящий платеж через `createPaymentOutMetadataStatesBatch`.
+     * Создает статусы metadata для исходящий платеж пачкой через `createPaymentOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/batch` и подставляет path-параметры.
@@ -106,7 +106,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет исходящий платеж через `deletePaymentOutBatch`.
+     * Удаляет исходящий платеж пачкой через `deletePaymentOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/delete` и подставляет path-параметры.
@@ -131,7 +131,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         string $fileId
     ): void;
     /**
-     * Удаляет исходящий платеж через `deletePaymentOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для исходящий платеж через `deletePaymentOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -142,7 +142,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет исходящий платеж через `deletePaymentOutMetadataStateById`.
+     * Удаляет статус metadata для исходящий платеж через `deletePaymentOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/{id}` и подставляет path-параметры.
@@ -218,7 +218,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает исходящий платеж через `getPaymentOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для исходящий платеж через `getPaymentOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes` и подставляет path-параметры.
@@ -230,7 +230,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает исходящий платеж через `getPaymentOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для исходящий платеж через `getPaymentOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -241,7 +241,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает исходящий платеж через `getPaymentOutMetadataStateById`.
+     * Получает статус metadata для исходящий платеж через `getPaymentOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/{id}` и подставляет path-параметры.
@@ -252,7 +252,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         string $id
     ): StateDto;
     /**
-     * Обновляет или формирует исходящий платеж через `getPaymentOutTemplate`.
+     * Получает шаблон для исходящий платеж через `getPaymentOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/new` и подставляет path-параметры.
@@ -263,7 +263,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         
     ): PaymentOutDto;
     /**
-     * Обновляет или формирует исходящий платеж через `updatePaymentOut`.
+     * Обновляет исходящий платеж через `updatePaymentOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/{id}` и подставляет path-параметры.
@@ -276,7 +276,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): PaymentOutDto;
     /**
-     * Обновляет или формирует исходящий платеж через `updatePaymentOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для исходящий платеж через `updatePaymentOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -288,7 +288,7 @@ interface PaymentOutsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует исходящий платеж через `updatePaymentOutMetadataStateById`.
+     * Обновляет статус metadata для исходящий платеж через `updatePaymentOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/paymentout/metadata/states/{id}` и подставляет path-параметры.

@@ -24,7 +24,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
 {
 
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrder`.
+     * Создает заказ поставщику через `createPurchaseOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder` и подставляет path-параметры.
@@ -38,7 +38,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postDto(EntityType::PurchaseOrder->endpoint(), $purchaseOrder, compact('expand'), PurchaseOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderBatch`.
+     * Создает заказ поставщику пачкой через `createPurchaseOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/batch` и подставляет path-параметры.
@@ -54,7 +54,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postCollection(EntityType::PurchaseOrder->endpoint().'/batch', $purchaseOrders, compact('expand'), PurchaseOrderDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для заказ поставщику через `createPurchaseOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/attributes` и подставляет path-параметры.
@@ -67,7 +67,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postDto(EntityType::PurchaseOrder->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderMetadataState`.
+     * Создает статус metadata для заказ поставщику через `createPurchaseOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/states` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postDto(EntityType::PurchaseOrder->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderMetadataStatesBatch`.
+     * Создает статусы metadata для заказ поставщику пачкой через `createPurchaseOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/states/batch` и подставляет path-параметры.
@@ -95,7 +95,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postCollection(EntityType::PurchaseOrder->endpoint().'/metadata'.'/states'.'/batch', $states, [], StateDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderNote`.
+     * Создает строки документа для заказ поставщику через `createPurchaseOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/notes` и подставляет path-параметры.
@@ -109,7 +109,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postDto(EntityType::PurchaseOrder->endpoint()."/${id}".'/notes', $note, [], EventNoteDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderPosition`.
+     * Создает строки документа для заказ поставщику через `createPurchaseOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/positions` и подставляет path-параметры.
@@ -124,7 +124,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postDto(EntityType::PurchaseOrder->endpoint()."/${id}".'/positions', $purchaseOrderPosition, compact('expand'), PurchaseOrderPositionDto::class);
     }
     /**
-     * Создает или выполняет заказ поставщику через `createPurchaseOrderPositions`.
+     * Создает строки документа для заказ поставщику через `createPurchaseOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/positions/batch` и подставляет path-параметры.
@@ -154,7 +154,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         $this->deleteVoid(EntityType::PurchaseOrder->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет заказ поставщику через `deletePurchaseOrderBatch`.
+     * Удаляет заказ поставщику пачкой через `deletePurchaseOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/delete` и подставляет path-параметры.
@@ -169,7 +169,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->postCollection(EntityType::PurchaseOrder->endpoint().'/delete', $purchaseOrders, [], DeleteResultDto::class);
     }
     /**
-     * Удаляет заказ поставщику через `deletePurchaseOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для заказ поставщику через `deletePurchaseOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -182,7 +182,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         $this->deleteVoid(EntityType::PurchaseOrder->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет заказ поставщику через `deletePurchaseOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ поставщику через `deletePurchaseOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/states/{id}` и подставляет path-параметры.
@@ -195,7 +195,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         $this->deleteVoid(EntityType::PurchaseOrder->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет заказ поставщику через `deletePurchaseOrderNote`.
+     * Удаляет строки документа для заказ поставщику через `deletePurchaseOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/notes/{noteId}` и подставляет path-параметры.
@@ -209,7 +209,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         $this->deleteVoid(EntityType::PurchaseOrder->endpoint()."/${id}".'/notes'."/${noteId}", []);
     }
     /**
-     * Удаляет заказ поставщику через `deletePurchaseOrderPosition`.
+     * Удаляет строки документа для заказ поставщику через `deletePurchaseOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -224,7 +224,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         $this->deleteVoid(EntityType::PurchaseOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет заказ поставщику через `deletePurchaseOrderPositionsBatch`.
+     * Удаляет строки документа для заказ поставщику пачкой через `deletePurchaseOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/positions/delete` и подставляет path-параметры.
@@ -287,7 +287,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->getDto(EntityType::PurchaseOrder->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает заказ поставщику через `getPurchaseOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для заказ поставщику через `getPurchaseOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/attributes` и подставляет path-параметры.
@@ -301,7 +301,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->getDto(EntityType::PurchaseOrder->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает заказ поставщику через `getPurchaseOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для заказ поставщику через `getPurchaseOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -314,7 +314,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->getDto(EntityType::PurchaseOrder->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает заказ поставщику через `getPurchaseOrderMetadataStateById`.
+     * Получает статус metadata для заказ поставщику через `getPurchaseOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/states/{id}` и подставляет path-параметры.
@@ -341,7 +341,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->getDto(EntityType::PurchaseOrder->endpoint()."/${id}".'/notes'."/${noteId}", [], EventNoteDto::class);
     }
     /**
-     * Получает заказ поставщику через `getPurchaseOrderNotes`.
+     * Получает строки документа для заказ поставщику через `getPurchaseOrderNotes`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/notes` и подставляет path-параметры.
@@ -373,7 +373,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->getDto(EntityType::PurchaseOrder->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), PurchaseOrderPositionDto::class);
     }
     /**
-     * Получает заказ поставщику через `getPurchaseOrderPositions`.
+     * Получает строки документа для заказ поставщику через `getPurchaseOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/positions` и подставляет path-параметры.
@@ -390,7 +390,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->getDto(EntityType::PurchaseOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), PurchaseOrderPositionListDto::class);
     }
     /**
-     * Обновляет или формирует заказ поставщику через `getPurchaseOrderTemplate`.
+     * Получает шаблон для заказ поставщику через `getPurchaseOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/new` и подставляет path-параметры.
@@ -403,7 +403,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->putDto(EntityType::PurchaseOrder->endpoint().'/new', null, [], PurchaseOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ поставщику через `updatePurchaseOrder`.
+     * Обновляет заказ поставщику через `updatePurchaseOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}` и подставляет path-параметры.
@@ -419,7 +419,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->putDto(EntityType::PurchaseOrder->endpoint()."/${id}", $purchaseOrder, compact('expand', 'fields'), PurchaseOrderDto::class);
     }
     /**
-     * Обновляет или формирует заказ поставщику через `updatePurchaseOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для заказ поставщику через `updatePurchaseOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -433,7 +433,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->putDto(EntityType::PurchaseOrder->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует заказ поставщику через `updatePurchaseOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ поставщику через `updatePurchaseOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/metadata/states/{id}` и подставляет path-параметры.
@@ -447,7 +447,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->putDto(EntityType::PurchaseOrder->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует заказ поставщику через `updatePurchaseOrderNote`.
+     * Обновляет строки документа для заказ поставщику через `updatePurchaseOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/notes/{noteId}` и подставляет path-параметры.
@@ -462,7 +462,7 @@ final readonly class PurchaseOrdersApi extends AbstractDocumentsApi implements P
         return $this->putDto(EntityType::PurchaseOrder->endpoint()."/${id}".'/notes'."/${noteId}", $note, [], EventNoteDto::class);
     }
     /**
-     * Обновляет или формирует заказ поставщику через `updatePurchaseOrderPosition`.
+     * Обновляет строки документа для заказ поставщику через `updatePurchaseOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/purchaseorder/{id}/positions/{positionId}` и подставляет path-параметры.

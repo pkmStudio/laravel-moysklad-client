@@ -23,7 +23,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrder`.
+     * Создает заказ покупателя через `createCustomerOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder` и подставляет path-параметры.
@@ -35,7 +35,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CustomerOrderDto;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderBatch`.
+     * Создает заказ покупателя пачкой через `createCustomerOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/batch` и подставляет path-параметры.
@@ -49,7 +49,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderMetadataAttribute`.
+     * Создает дополнительное поле metadata для заказ покупателя через `createCustomerOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes` и подставляет path-параметры.
@@ -60,7 +60,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderMetadataState`.
+     * Создает статус metadata для заказ покупателя через `createCustomerOrderMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states` и подставляет path-параметры.
@@ -71,7 +71,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderMetadataStatesBatch`.
+     * Создает статусы metadata для заказ покупателя пачкой через `createCustomerOrderMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/batch` и подставляет path-параметры.
@@ -84,7 +84,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $states
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderNote`.
+     * Создает строки документа для заказ покупателя через `createCustomerOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes` и подставляет path-параметры.
@@ -96,7 +96,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         EventNoteDto $note
     ): EventNoteDto;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderPosition`.
+     * Создает строки документа для заказ покупателя через `createCustomerOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions` и подставляет path-параметры.
@@ -109,7 +109,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): CustomerOrderPositionDto;
     /**
-     * Создает или выполняет заказ покупателя через `createCustomerOrderPositions`.
+     * Создает строки документа для заказ покупателя через `createCustomerOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/batch` и подставляет path-параметры.
@@ -135,7 +135,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет заказ покупателя через `deleteCustomerOrderBatch`.
+     * Удаляет заказ покупателя пачкой через `deleteCustomerOrderBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/delete` и подставляет path-параметры.
@@ -148,7 +148,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $customerOrders
     ): MoySkladDtoCollection;
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для заказ покупателя через `deleteCustomerOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -159,7 +159,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderMetadataStateById`.
+     * Удаляет статус metadata для заказ покупателя через `deleteCustomerOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/{id}` и подставляет path-параметры.
@@ -170,7 +170,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderNote`.
+     * Удаляет строки документа для заказ покупателя через `deleteCustomerOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes/{noteId}` и подставляет path-параметры.
@@ -182,7 +182,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         string $noteId
     ): void;
     /**
-     * Удаляет заказ покупателя через `deleteCustomerOrderPosition`.
+     * Удаляет строки документа для заказ покупателя через `deleteCustomerOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -195,7 +195,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет заказ покупателя через `deleteCustomerOrderPositionsBatch`.
+     * Удаляет строки документа для заказ покупателя пачкой через `deleteCustomerOrderPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/delete` и подставляет path-параметры.
@@ -250,7 +250,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает заказ покупателя через `getCustomerOrderMetadataAttribute`.
+     * Получает дополнительное поле metadata для заказ покупателя через `getCustomerOrderMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes` и подставляет path-параметры.
@@ -262,7 +262,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает заказ покупателя через `getCustomerOrderMetadataAttributeById`.
+     * Получает дополнительное поле metadata для заказ покупателя через `getCustomerOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -273,7 +273,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает заказ покупателя через `getCustomerOrderMetadataStateById`.
+     * Получает статус metadata для заказ покупателя через `getCustomerOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/{id}` и подставляет path-параметры.
@@ -296,7 +296,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         string $noteId
     ): EventNoteDto;
     /**
-     * Получает заказ покупателя через `getCustomerOrderNotes`.
+     * Получает строки документа для заказ покупателя через `getCustomerOrderNotes`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes` и подставляет path-параметры.
@@ -324,7 +324,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): CustomerOrderPositionDto;
     /**
-     * Получает заказ покупателя через `getCustomerOrderPositions`.
+     * Получает строки документа для заказ покупателя через `getCustomerOrderPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions` и подставляет path-параметры.
@@ -339,7 +339,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): CustomerOrderPositionListDto;
     /**
-     * Обновляет или формирует заказ покупателя через `getCustomerOrderTemplate`.
+     * Получает шаблон для заказ покупателя через `getCustomerOrderTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/new` и подставляет path-параметры.
@@ -350,7 +350,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         
     ): CustomerOrderDto;
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrder`.
+     * Обновляет заказ покупателя через `updateCustomerOrder`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}` и подставляет path-параметры.
@@ -364,7 +364,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): CustomerOrderDto;
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для заказ покупателя через `updateCustomerOrderMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/attributes/{id}` и подставляет path-параметры.
@@ -376,7 +376,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderMetadataStateById`.
+     * Обновляет статус metadata для заказ покупателя через `updateCustomerOrderMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/metadata/states/{id}` и подставляет path-параметры.
@@ -388,7 +388,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderNote`.
+     * Обновляет строки документа для заказ покупателя через `updateCustomerOrderNote`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/notes/{noteId}` и подставляет path-параметры.
@@ -401,7 +401,7 @@ interface CustomerOrdersApiInterface extends MoySkladApiInterface
         EventNoteDto $note
     ): EventNoteDto;
     /**
-     * Обновляет или формирует заказ покупателя через `updateCustomerOrderPosition`.
+     * Обновляет строки документа для заказ покупателя через `updateCustomerOrderPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/customerorder/{id}/positions/{positionId}` и подставляет path-параметры.

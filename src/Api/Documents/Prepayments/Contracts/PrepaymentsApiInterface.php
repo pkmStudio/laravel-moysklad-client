@@ -13,7 +13,7 @@ interface PrepaymentsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет предоплату через `createPrepaymentMetadataAttribute`.
+     * Создает дополнительное поле metadata для предоплату через `createPrepaymentMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepayment/metadata/attributes` и подставляет path-параметры.

@@ -21,7 +21,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
 {
 
     /**
-     * Создает или выполняет возврат предоплаты через `createPrepaymentReturnMetadataAttribute`.
+     * Создает дополнительное поле metadata для возврат предоплаты через `createPrepaymentReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes` и подставляет path-параметры.
@@ -34,7 +34,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->postDto(EntityType::PrepaymentReturn->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет возврат предоплаты через `createPrepaymentReturnMetadataState`.
+     * Создает статус metadata для возврат предоплаты через `createPrepaymentReturnMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states` и подставляет path-параметры.
@@ -47,7 +47,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->postDto(EntityType::PrepaymentReturn->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет возврат предоплаты через `createPrepaymentReturnMetadataStatesBatch`.
+     * Создает статусы metadata для возврат предоплаты пачкой через `createPrepaymentReturnMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/batch` и подставляет path-параметры.
@@ -75,7 +75,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         $this->deleteVoid(EntityType::PrepaymentReturn->endpoint()."/${id}", []);
     }
     /**
-     * Удаляет возврат предоплаты через `deletePrepaymentReturnMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для возврат предоплаты через `deletePrepaymentReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -88,7 +88,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         $this->deleteVoid(EntityType::PrepaymentReturn->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет возврат предоплаты через `deletePrepaymentReturnMetadataStateById`.
+     * Удаляет статус metadata для возврат предоплаты через `deletePrepaymentReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -148,7 +148,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->getDto(EntityType::PrepaymentReturn->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnMetadataAttribute`.
+     * Получает дополнительное поле metadata для возврат предоплаты через `getPrepaymentReturnMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes` и подставляет path-параметры.
@@ -162,7 +162,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->getDto(EntityType::PrepaymentReturn->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnMetadataAttributeById`.
+     * Получает дополнительное поле metadata для возврат предоплаты через `getPrepaymentReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -175,7 +175,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->getDto(EntityType::PrepaymentReturn->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnMetadataStateById`.
+     * Получает статус metadata для возврат предоплаты через `getPrepaymentReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/{id}` и подставляет path-параметры.
@@ -204,7 +204,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->getDto(EntityType::PrepaymentReturn->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), PrepaymentReturnPositionDto::class);
     }
     /**
-     * Получает возврат предоплаты через `getPrepaymentReturnPositions`.
+     * Получает строки документа для возврат предоплаты через `getPrepaymentReturnPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/{id}/positions` и подставляет path-параметры.
@@ -221,7 +221,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->getDto(EntityType::PrepaymentReturn->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), PrepaymentReturnPositionListDto::class);
     }
     /**
-     * Обновляет или формирует возврат предоплаты через `updatePrepaymentReturnMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для возврат предоплаты через `updatePrepaymentReturnMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/attributes/{id}` и подставляет path-параметры.
@@ -235,7 +235,7 @@ final readonly class PrepaymentReturnsApi extends AbstractDocumentsApi implement
         return $this->putDto(EntityType::PrepaymentReturn->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует возврат предоплаты через `updatePrepaymentReturnMetadataStateById`.
+     * Обновляет статус metadata для возврат предоплаты через `updatePrepaymentReturnMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/prepaymentreturn/metadata/states/{id}` и подставляет path-параметры.

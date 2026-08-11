@@ -21,7 +21,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет отгрузку через `createDemand`.
+     * Создает отгрузку через `createDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand` и подставляет path-параметры.
@@ -33,7 +33,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): DemandDto;
     /**
-     * Создает или выполняет отгрузку через `createDemandBatch`.
+     * Создает отгрузку пачкой через `createDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/batch` и подставляет path-параметры.
@@ -47,7 +47,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет отгрузку через `createDemandMetadataAttribute`.
+     * Создает дополнительное поле metadata для отгрузку через `createDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes` и подставляет path-параметры.
@@ -58,7 +58,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет отгрузку через `createDemandPosition`.
+     * Создает строки документа для отгрузку через `createDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions` и подставляет path-параметры.
@@ -71,7 +71,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): DemandPositionDto;
     /**
-     * Создает или выполняет отгрузку через `createDemandPositions`.
+     * Создает строки документа для отгрузку через `createDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет отгрузку через `deleteDemandBatch`.
+     * Удаляет отгрузку пачкой через `deleteDemandBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/delete` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $demands
     ): MoySkladDtoCollection;
     /**
-     * Удаляет отгрузку через `deleteDemandMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для отгрузку через `deleteDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -121,7 +121,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет отгрузку через `deleteDemandMetadataStateById`.
+     * Удаляет статус metadata для отгрузку через `deleteDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/states/{id}` и подставляет path-параметры.
@@ -132,7 +132,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет отгрузку через `deleteDemandPosition`.
+     * Удаляет строки документа для отгрузку через `deleteDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -145,7 +145,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет отгрузку через `deleteDemandPositionsBatch`.
+     * Удаляет строки документа для отгрузку пачкой через `deleteDemandPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/delete` и подставляет path-параметры.
@@ -200,7 +200,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает отгрузку через `getDemandMetadataAttribute`.
+     * Получает дополнительное поле metadata для отгрузку через `getDemandMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes` и подставляет path-параметры.
@@ -212,7 +212,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает отгрузку через `getDemandMetadataAttributeById`.
+     * Получает дополнительное поле metadata для отгрузку через `getDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -223,7 +223,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает отгрузку через `getDemandMetadataStateById`.
+     * Получает статус metadata для отгрузку через `getDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/states/{id}` и подставляет path-параметры.
@@ -248,7 +248,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): DemandPositionDto;
     /**
-     * Получает отгрузку через `getDemandPositions`.
+     * Получает строки документа для отгрузку через `getDemandPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions` и подставляет path-параметры.
@@ -263,7 +263,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): DemandPositionListDto;
     /**
-     * Обновляет или формирует отгрузку через `getDemandTemplate`.
+     * Получает шаблон для отгрузку через `getDemandTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/new` и подставляет path-параметры.
@@ -274,7 +274,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         
     ): DemandDto;
     /**
-     * Обновляет или формирует отгрузку через `updateDemand`.
+     * Обновляет отгрузку через `updateDemand`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}` и подставляет path-параметры.
@@ -288,7 +288,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): DemandDto;
     /**
-     * Обновляет или формирует отгрузку через `updateDemandMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для отгрузку через `updateDemandMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/attributes/{id}` и подставляет path-параметры.
@@ -300,7 +300,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует отгрузку через `updateDemandMetadataStateById`.
+     * Обновляет статус metadata для отгрузку через `updateDemandMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/metadata/states/{id}` и подставляет path-параметры.
@@ -312,7 +312,7 @@ interface DemandsApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует отгрузку через `updateDemandPosition`.
+     * Обновляет строки документа для отгрузку через `updateDemandPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/demand/{id}/positions/{positionId}` и подставляет path-параметры.

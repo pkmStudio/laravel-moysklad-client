@@ -21,7 +21,7 @@ interface LossesApiInterface extends MoySkladApiInterface
 {
 
     /**
-     * Создает или выполняет списание через `createLoss`.
+     * Создает списание через `createLoss`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss` и подставляет path-параметры.
@@ -33,7 +33,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): LossDto;
     /**
-     * Создает или выполняет списание через `createLossBatch`.
+     * Создает списание пачкой через `createLossBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/batch` и подставляет path-параметры.
@@ -47,7 +47,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): MoySkladDtoCollection;
     /**
-     * Создает или выполняет списание через `createLossMetadataAttribute`.
+     * Создает дополнительное поле metadata для списание через `createLossMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes` и подставляет path-параметры.
@@ -58,7 +58,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Создает или выполняет списание через `createLossPosition`.
+     * Создает строки документа для списание через `createLossPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions` и подставляет path-параметры.
@@ -71,7 +71,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): LossPositionDto;
     /**
-     * Создает или выполняет списание через `createLossPositions`.
+     * Создает строки документа для списание через `createLossPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/batch` и подставляет path-параметры.
@@ -97,7 +97,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Создает или выполняет списание через `deleteLossBatch`.
+     * Удаляет списание пачкой через `deleteLossBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/delete` и подставляет path-параметры.
@@ -110,7 +110,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         MoySkladDtoCollection $losses
     ): MoySkladDtoCollection;
     /**
-     * Удаляет списание через `deleteLossMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для списание через `deleteLossMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes/{id}` и подставляет path-параметры.
@@ -121,7 +121,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет списание через `deleteLossMetadataStateById`.
+     * Удаляет статус metadata для списание через `deleteLossMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/states/{id}` и подставляет path-параметры.
@@ -132,7 +132,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         string $id
     ): void;
     /**
-     * Удаляет списание через `deleteLossPosition`.
+     * Удаляет строки документа для списание через `deleteLossPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -145,7 +145,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $expand = null
     ): void;
     /**
-     * Создает или выполняет списание через `deleteLossPositionsBatch`.
+     * Удаляет строки документа для списание пачкой через `deleteLossPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/delete` и подставляет path-параметры.
@@ -200,7 +200,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         
     ): MetadataDto;
     /**
-     * Получает списание через `getLossMetadataAttribute`.
+     * Получает дополнительное поле metadata для списание через `getLossMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes` и подставляет path-параметры.
@@ -212,7 +212,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         int $offset = 0
     ): AttributeMetaInfoListDto;
     /**
-     * Получает списание через `getLossMetadataAttributeById`.
+     * Получает дополнительное поле metadata для списание через `getLossMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes/{id}` и подставляет path-параметры.
@@ -223,7 +223,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         string $id
     ): AttributeMetaInfoDto;
     /**
-     * Получает списание через `getLossMetadataStateById`.
+     * Получает статус metadata для списание через `getLossMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/states/{id}` и подставляет path-параметры.
@@ -248,7 +248,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): LossPositionDto;
     /**
-     * Получает списание через `getLossPositions`.
+     * Получает строки документа для списание через `getLossPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions` и подставляет path-параметры.
@@ -263,7 +263,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): LossPositionListDto;
     /**
-     * Обновляет или формирует списание через `getLossTemplate`.
+     * Получает шаблон для списание через `getLossTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/new` и подставляет path-параметры.
@@ -274,7 +274,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         
     ): LossDto;
     /**
-     * Обновляет или формирует списание через `updateLoss`.
+     * Обновляет списание через `updateLoss`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}` и подставляет path-параметры.
@@ -288,7 +288,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         ?string $fields = null
     ): LossDto;
     /**
-     * Обновляет или формирует списание через `updateLossMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для списание через `updateLossMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/attributes/{id}` и подставляет path-параметры.
@@ -300,7 +300,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         AttributeMetaInfoDto $attribute
     ): AttributeMetaInfoDto;
     /**
-     * Обновляет или формирует списание через `updateLossMetadataStateById`.
+     * Обновляет статус metadata для списание через `updateLossMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/metadata/states/{id}` и подставляет path-параметры.
@@ -312,7 +312,7 @@ interface LossesApiInterface extends MoySkladApiInterface
         StateDto $state
     ): StateDto;
     /**
-     * Обновляет или формирует списание через `updateLossPosition`.
+     * Обновляет строки документа для списание через `updateLossPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/loss/{id}/positions/{positionId}` и подставляет path-параметры.

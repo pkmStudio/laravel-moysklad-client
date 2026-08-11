@@ -25,7 +25,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
 {
 
     /**
-     * Создает или выполняет счет покупателю через `addInvoiceOutFiles`.
+     * Добавляет файлы для счет покупателю через `addInvoiceOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/files` и подставляет path-параметры.
@@ -39,7 +39,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->postCollection(EntityType::InvoiceOut->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOut`.
+     * Создает счет покупателю через `createInvoiceOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout` и подставляет path-параметры.
@@ -53,7 +53,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->postDto(EntityType::InvoiceOut->endpoint(), $invoiceOut, compact('expand'), InvoiceOutDto::class);
     }
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutBatch`.
+     * Создает счет покупателю пачкой через `createInvoiceOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/batch` и подставляет path-параметры.
@@ -69,7 +69,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->postCollection(EntityType::InvoiceOut->endpoint().'/batch', $invoiceOuts, compact('expand'), InvoiceOutDto::class);
     }
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для счет покупателю через `createInvoiceOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes` и подставляет path-параметры.
@@ -82,7 +82,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->postDto(EntityType::InvoiceOut->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutPositions`.
+     * Создает строки документа для счет покупателю через `createInvoiceOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions` и подставляет path-параметры.
@@ -97,7 +97,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->postDto(EntityType::InvoiceOut->endpoint()."/${id}".'/positions', $invoiceOutPosition, compact('expand'), InvoiceOutPositionDto::class);
     }
     /**
-     * Создает или выполняет счет покупателю через `createInvoiceOutPositionsBatch`.
+     * Создает строки документа для счет покупателю пачкой через `createInvoiceOutPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/batch` и подставляет path-параметры.
@@ -127,7 +127,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         $this->deleteVoid(EntityType::InvoiceOut->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет счет покупателю через `deleteInvoiceOutBatch`.
+     * Удаляет счет покупателю пачкой через `deleteInvoiceOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/delete` и подставляет path-параметры.
@@ -156,7 +156,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         $this->deleteVoid(EntityType::InvoiceOut->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет счет покупателю через `deleteInvoiceOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для счет покупателю через `deleteInvoiceOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -169,7 +169,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         $this->deleteVoid(EntityType::InvoiceOut->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет счет покупателю через `deleteInvoiceOutMetadataStateById`.
+     * Удаляет статус metadata для счет покупателю через `deleteInvoiceOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/states/{id}` и подставляет path-параметры.
@@ -182,7 +182,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         $this->deleteVoid(EntityType::InvoiceOut->endpoint().'/metadata'.'/states'."/${id}", []);
     }
     /**
-     * Удаляет счет покупателю через `deleteInvoiceOutPosition`.
+     * Удаляет строки документа для счет покупателю через `deleteInvoiceOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/{positionId}` и подставляет path-параметры.
@@ -197,7 +197,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         $this->deleteVoid(EntityType::InvoiceOut->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand'));
     }
     /**
-     * Создает или выполняет счет покупателю через `deleteInvoiceOutPositionsBatch`.
+     * Удаляет строки документа для счет покупателю пачкой через `deleteInvoiceOutPositionsBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/delete` и подставляет path-параметры.
@@ -289,7 +289,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->getDto(EntityType::InvoiceOut->endpoint().'/metadata', [], MetadataDto::class);
     }
     /**
-     * Получает счет покупателю через `getInvoiceOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для счет покупателю через `getInvoiceOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes` и подставляет path-параметры.
@@ -303,7 +303,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->getDto(EntityType::InvoiceOut->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает счет покупателю через `getInvoiceOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для счет покупателю через `getInvoiceOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -316,7 +316,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->getDto(EntityType::InvoiceOut->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает счет покупателю через `getInvoiceOutMetadataStateById`.
+     * Получает статус metadata для счет покупателю через `getInvoiceOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/states/{id}` и подставляет path-параметры.
@@ -345,7 +345,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->getDto(EntityType::InvoiceOut->endpoint()."/${id}".'/positions'."/${positionId}", compact('expand', 'fields'), InvoiceOutPositionDto::class);
     }
     /**
-     * Получает счет покупателю через `getInvoiceOutPositions`.
+     * Получает строки документа для счет покупателю через `getInvoiceOutPositions`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions` и подставляет path-параметры.
@@ -362,7 +362,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->getDto(EntityType::InvoiceOut->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand', 'fields'), InvoiceOutPositionListDto::class);
     }
     /**
-     * Обновляет или формирует счет покупателю через `getInvoiceOutTemplate`.
+     * Получает шаблон для счет покупателю через `getInvoiceOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/new` и подставляет path-параметры.
@@ -375,7 +375,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->putDto(EntityType::InvoiceOut->endpoint().'/new', null, [], InvoiceOutDto::class);
     }
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOut`.
+     * Обновляет счет покупателю через `updateInvoiceOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}` и подставляет path-параметры.
@@ -391,7 +391,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->putDto(EntityType::InvoiceOut->endpoint()."/${id}", $invoiceOut, compact('expand', 'fields'), InvoiceOutDto::class);
     }
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для счет покупателю через `updateInvoiceOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -405,7 +405,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->putDto(EntityType::InvoiceOut->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOutMetadataStateById`.
+     * Обновляет статус metadata для счет покупателю через `updateInvoiceOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/metadata/states/{id}` и подставляет path-параметры.
@@ -419,7 +419,7 @@ final readonly class InvoiceOutsApi extends AbstractDocumentsApi implements Invo
         return $this->putDto(EntityType::InvoiceOut->endpoint().'/metadata'.'/states'."/${id}", $state, [], StateDto::class);
     }
     /**
-     * Обновляет или формирует счет покупателю через `updateInvoiceOutPosition`.
+     * Обновляет строки документа для счет покупателю через `updateInvoiceOutPosition`.
      *
      * Шаги:
      * 1. Собирает path `entity/invoiceout/{id}/positions/{positionId}` и подставляет path-параметры.

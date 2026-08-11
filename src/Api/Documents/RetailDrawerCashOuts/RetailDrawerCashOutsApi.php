@@ -23,7 +23,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
 {
 
     /**
-     * Создает или выполняет выплату денег из кассы через `addRetailDrawerCashOutFiles`.
+     * Добавляет файлы для выплату денег из кассы через `addRetailDrawerCashOutFiles`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/{id}/files` и подставляет path-параметры.
@@ -37,7 +37,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->postCollection(EntityType::RetailDrawerCashOut->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
-     * Создает или выполняет выплату денег из кассы через `createRetailDrawerCashOut`.
+     * Создает выплату денег из кассы через `createRetailDrawerCashOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout` и подставляет path-параметры.
@@ -51,7 +51,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::RetailDrawerCashOut->endpoint(), $retailDrawerCashOut, compact('expand'), RetailDrawerCashOutDto::class);
     }
     /**
-     * Создает или выполняет выплату денег из кассы через `createRetailDrawerCashOutBatch`.
+     * Создает выплату денег из кассы пачкой через `createRetailDrawerCashOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/batch` и подставляет path-параметры.
@@ -67,7 +67,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->postCollection(EntityType::RetailDrawerCashOut->endpoint().'/batch', $retailDrawerCashOuts, compact('expand'), RetailDrawerCashOutDto::class);
     }
     /**
-     * Создает или выполняет выплату денег из кассы через `createRetailDrawerCashOutMetadataAttribute`.
+     * Создает дополнительное поле metadata для выплату денег из кассы через `createRetailDrawerCashOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/attributes` и подставляет path-параметры.
@@ -80,7 +80,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/attributes', $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Создает или выполняет выплату денег из кассы через `createRetailDrawerCashOutMetadataState`.
+     * Создает статус metadata для выплату денег из кассы через `createRetailDrawerCashOutMetadataState`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/states` и подставляет path-параметры.
@@ -93,7 +93,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->postDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/states', $state, [], StateDto::class);
     }
     /**
-     * Создает или выполняет выплату денег из кассы через `createRetailDrawerCashOutMetadataStatesBatch`.
+     * Создает статусы metadata для выплату денег из кассы пачкой через `createRetailDrawerCashOutMetadataStatesBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/states/batch` и подставляет path-параметры.
@@ -121,7 +121,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::RetailDrawerCashOut->endpoint()."/${id}", []);
     }
     /**
-     * Создает или выполняет выплату денег из кассы через `deleteRetailDrawerCashOutBatch`.
+     * Удаляет выплату денег из кассы пачкой через `deleteRetailDrawerCashOutBatch`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/delete` и подставляет path-параметры.
@@ -150,7 +150,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::RetailDrawerCashOut->endpoint()."/${id}".'/files'."/${fileId}", []);
     }
     /**
-     * Удаляет выплату денег из кассы через `deleteRetailDrawerCashOutMetadataAttributeById`.
+     * Удаляет дополнительное поле metadata для выплату денег из кассы через `deleteRetailDrawerCashOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -163,7 +163,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         $this->deleteVoid(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/attributes'."/${id}", []);
     }
     /**
-     * Удаляет выплату денег из кассы через `deleteRetailDrawerCashOutMetadataStateById`.
+     * Удаляет статус metadata для выплату денег из кассы через `deleteRetailDrawerCashOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/states/{id}` и подставляет path-параметры.
@@ -251,7 +251,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata', compact('expand'), MetadataDto::class);
     }
     /**
-     * Получает выплату денег из кассы через `getRetailDrawerCashOutMetadataAttribute`.
+     * Получает дополнительное поле metadata для выплату денег из кассы через `getRetailDrawerCashOutMetadataAttribute`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/attributes` и подставляет path-параметры.
@@ -265,7 +265,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/attributes', compact('limit', 'offset'), AttributeMetaInfoListDto::class);
     }
     /**
-     * Получает выплату денег из кассы через `getRetailDrawerCashOutMetadataAttributeById`.
+     * Получает дополнительное поле metadata для выплату денег из кассы через `getRetailDrawerCashOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -278,7 +278,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/attributes'."/${id}", [], AttributeMetaInfoDto::class);
     }
     /**
-     * Получает выплату денег из кассы через `getRetailDrawerCashOutMetadataStateById`.
+     * Получает статус metadata для выплату денег из кассы через `getRetailDrawerCashOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/states/{id}` и подставляет path-параметры.
@@ -291,7 +291,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->getDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/states'."/${id}", [], StateDto::class);
     }
     /**
-     * Обновляет или формирует выплату денег из кассы через `getRetailDrawerCashOutTemplate`.
+     * Получает шаблон для выплату денег из кассы через `getRetailDrawerCashOutTemplate`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/new` и подставляет path-параметры.
@@ -304,7 +304,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->putDto(EntityType::RetailDrawerCashOut->endpoint().'/new', null, [], RetailDrawerCashOutDto::class);
     }
     /**
-     * Обновляет или формирует выплату денег из кассы через `updateRetailDrawerCashOut`.
+     * Обновляет выплату денег из кассы через `updateRetailDrawerCashOut`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/{id}` и подставляет path-параметры.
@@ -319,7 +319,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->putDto(EntityType::RetailDrawerCashOut->endpoint()."/${id}", $retailDrawerCashOut, compact('expand'), RetailDrawerCashOutDto::class);
     }
     /**
-     * Обновляет или формирует выплату денег из кассы через `updateRetailDrawerCashOutMetadataAttributeById`.
+     * Обновляет дополнительное поле metadata для выплату денег из кассы через `updateRetailDrawerCashOutMetadataAttributeById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/attributes/{id}` и подставляет path-параметры.
@@ -333,7 +333,7 @@ final readonly class RetailDrawerCashOutsApi extends AbstractDocumentsApi implem
         return $this->putDto(EntityType::RetailDrawerCashOut->endpoint().'/metadata'.'/attributes'."/${id}", $attribute, [], AttributeMetaInfoDto::class);
     }
     /**
-     * Обновляет или формирует выплату денег из кассы через `updateRetailDrawerCashOutMetadataStateById`.
+     * Обновляет статус metadata для выплату денег из кассы через `updateRetailDrawerCashOutMetadataStateById`.
      *
      * Шаги:
      * 1. Собирает path `entity/retaildrawercashout/metadata/states/{id}` и подставляет path-параметры.
