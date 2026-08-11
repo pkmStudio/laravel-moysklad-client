@@ -215,8 +215,10 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `./vendor/bin/pest` -> актуальный полный прогон нужно выполнять перед релизом после каждого нового изменения.
-- `REMAP_OPENAPI_SPEC_PATH=/path/to/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api/OpenApiCoverageTest.php` должен подтверждать `1141/1141` operationId при наличии локального клона спеки.
+- `composer validate --strict` -> passed.
+- `find src tests -name '*.php' -print0 | xargs -0 -n1 php -l` -> passed.
+- `./vendor/bin/pest` -> 442 passed, 2 skipped, 1948 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api/OpenApiCoverageTest.php` -> passed, покрытие `1141/1141` operationId.
 
 ## Release Hardening После Полного Coverage
 
