@@ -1,0 +1,391 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\Contracts;
+
+use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\DTOs\PurchaseReturnDto;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\DTOs\PurchaseReturnListDto;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\DTOs\PurchaseReturnPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\PurchaseReturns\DTOs\PurchaseReturnPositionListDto;
+
+interface PurchaseReturnsApiInterface
+{
+
+    /**
+     * Создает или выполняет возврат поставщику через `addPurchaseReturnFiles`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/files` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `FileDto`.
+     */
+    public function addPurchaseReturnFiles(
+        string $id,
+        FileUploadDto $file
+    ): FileDto;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturn`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnDto`.
+     */
+    public function createPurchaseReturn(
+        PurchaseReturnDto $purchaseReturn,
+        ?string $expand = null
+    ): PurchaseReturnDto;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturnBatch`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/batch` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MoySkladDtoCollection`.
+     *
+     * @return MoySkladDtoCollection<PurchaseReturnDto>
+     */
+    public function createPurchaseReturnBatch(
+        MoySkladDtoCollection $purchaseReturns,
+        ?string $expand = null
+    ): MoySkladDtoCollection;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataAttribute`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/attributes` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `AttributeMetaInfoDto`.
+     */
+    public function createPurchaseReturnMetadataAttribute(
+        AttributeMetaInfoDto $attribute
+    ): AttributeMetaInfoDto;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataState`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/states` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `StateDto`.
+     */
+    public function createPurchaseReturnMetadataState(
+        StateDto $state
+    ): StateDto;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturnMetadataStatesBatch`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/states/batch` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MoySkladDtoCollection`.
+     *
+     * @return MoySkladDtoCollection<StateDto>
+     */
+    public function createPurchaseReturnMetadataStatesBatch(
+        MoySkladDtoCollection $states
+    ): MoySkladDtoCollection;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturnPosition`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnPositionDto`.
+     */
+    public function createPurchaseReturnPosition(
+        string $id,
+        PurchaseReturnPositionDto $purchaseReturnPosition,
+        ?string $expand = null
+    ): PurchaseReturnPositionDto;
+    /**
+     * Создает или выполняет возврат поставщику через `createPurchaseReturnPositions`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions/batch` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MoySkladDtoCollection`.
+     *
+     * @return MoySkladDtoCollection<PurchaseReturnPositionDto>
+     */
+    public function createPurchaseReturnPositions(
+        string $id,
+        MoySkladDtoCollection $purchaseReturnPositions,
+        ?string $expand = null
+    ): MoySkladDtoCollection;
+    /**
+     * Удаляет возврат поставщику через `deletePurchaseReturn`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Выполняет запрос и не ожидает тело ответа.
+     */
+    public function deletePurchaseReturn(
+        string $id
+    ): void;
+    /**
+     * Создает или выполняет возврат поставщику через `deletePurchaseReturnBatch`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/delete` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MoySkladDtoCollection`.
+     *
+     * @return MoySkladDtoCollection<DeleteResultDto>
+     */
+    public function deletePurchaseReturnBatch(
+        MoySkladDtoCollection $purchaseReturns
+    ): MoySkladDtoCollection;
+    /**
+     * Удаляет возврат поставщику через `deletePurchaseReturnFile`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/files/{fileId}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Выполняет запрос и не ожидает тело ответа.
+     */
+    public function deletePurchaseReturnFile(
+        string $id,
+        string $fileId
+    ): void;
+    /**
+     * Удаляет возврат поставщику через `deletePurchaseReturnMetadataAttributeById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Выполняет запрос и не ожидает тело ответа.
+     */
+    public function deletePurchaseReturnMetadataAttributeById(
+        string $id
+    ): void;
+    /**
+     * Удаляет возврат поставщику через `deletePurchaseReturnMetadataStateById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Выполняет запрос и не ожидает тело ответа.
+     */
+    public function deletePurchaseReturnMetadataStateById(
+        string $id
+    ): void;
+    /**
+     * Удаляет возврат поставщику через `deletePurchaseReturnPosition`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Выполняет запрос и не ожидает тело ответа.
+     */
+    public function deletePurchaseReturnPosition(
+        string $id,
+        string $positionId,
+        ?string $expand = null
+    ): void;
+    /**
+     * Создает или выполняет возврат поставщику через `deletePurchaseReturnPositions`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions/delete` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MoySkladDtoCollection`.
+     *
+     * @return MoySkladDtoCollection<DeleteResultDto>
+     */
+    public function deletePurchaseReturnPositions(
+        string $id,
+        MoySkladDtoCollection $purchaseReturnPositions
+    ): MoySkladDtoCollection;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnDto`.
+     */
+    public function getPurchaseReturnById(
+        string $id,
+        ?string $expand = null,
+        ?string $fields = null
+    ): PurchaseReturnDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnFiles`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/files` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MetaListDto`.
+     */
+    public function getPurchaseReturnFiles(
+        string $id,
+        int $limit = 1000,
+        int $offset = 0
+    ): MetaListDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnList`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnListDto`.
+     */
+    public function getPurchaseReturnList(
+        int $limit = 1000,
+        int $offset = 0,
+        ?string $search = null,
+        string|\Stringable|null $filter = null,
+        ?string $expand = null,
+        ?string $order = null,
+        ?string $fields = null
+    ): PurchaseReturnListDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnMetadata`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `MetadataDto`.
+     */
+    public function getPurchaseReturnMetadata(
+        ?string $expand = null
+    ): MetadataDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnMetadataAttribute`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/attributes` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `AttributeMetaInfoListDto`.
+     */
+    public function getPurchaseReturnMetadataAttribute(
+        int $limit = 1000,
+        int $offset = 0
+    ): AttributeMetaInfoListDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnMetadataAttributeById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `AttributeMetaInfoDto`.
+     */
+    public function getPurchaseReturnMetadataAttributeById(
+        string $id
+    ): AttributeMetaInfoDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnMetadataStateById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `StateDto`.
+     */
+    public function getPurchaseReturnMetadataStateById(
+        string $id
+    ): StateDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnPositionById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnPositionDto`.
+     */
+    public function getPurchaseReturnPositionById(
+        string $id,
+        string $positionId,
+        ?string $expand = null,
+        ?string $fields = null
+    ): PurchaseReturnPositionDto;
+    /**
+     * Получает возврат поставщику через `getPurchaseReturnPositions`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnPositionListDto`.
+     */
+    public function getPurchaseReturnPositions(
+        string $id,
+        int $limit = 1000,
+        int $offset = 0,
+        ?string $expand = null,
+        ?string $fields = null
+    ): PurchaseReturnPositionListDto;
+    /**
+     * Обновляет или формирует возврат поставщику через `getPurchaseReturnTemplate`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/new` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnDto`.
+     */
+    public function getPurchaseReturnTemplate(
+        
+    ): PurchaseReturnDto;
+    /**
+     * Обновляет или формирует возврат поставщику через `updatePurchaseReturn`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnDto`.
+     */
+    public function updatePurchaseReturn(
+        string $id,
+        PurchaseReturnDto $purchaseReturn,
+        ?string $expand = null,
+        ?string $fields = null
+    ): PurchaseReturnDto;
+    /**
+     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnMetadataAttributeById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/attributes/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `AttributeMetaInfoDto`.
+     */
+    public function updatePurchaseReturnMetadataAttributeById(
+        string $id,
+        AttributeMetaInfoDto $attribute
+    ): AttributeMetaInfoDto;
+    /**
+     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnMetadataStateById`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/metadata/states/{id}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `StateDto`.
+     */
+    public function updatePurchaseReturnMetadataStateById(
+        string $id,
+        StateDto $state
+    ): StateDto;
+    /**
+     * Обновляет или формирует возврат поставщику через `updatePurchaseReturnPosition`.
+     *
+     * Шаги:
+     * 1. Собирает path `entity/purchasereturn/{id}/positions/{positionId}` и подставляет path-параметры.
+     * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
+     * 3. Возвращает ответ как `PurchaseReturnPositionDto`.
+     */
+    public function updatePurchaseReturnPosition(
+        string $id,
+        string $positionId,
+        PurchaseReturnPositionDto $purchaseReturnPosition,
+        ?string $expand = null,
+        ?string $fields = null
+    ): PurchaseReturnPositionDto;
+}
