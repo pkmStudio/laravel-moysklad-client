@@ -5,7 +5,9 @@ declare(strict_types=1);
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\Support\MoySkladQuery;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\ProductDto;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\Filters\ProductFilter;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Api\Documents\CustomerOrders\Filters\CustomerOrderFilter;
 use PkmStudio\MoySkladClient\Exceptions\MoySkladException;
 use PkmStudio\MoySkladClient\Tests\Fixtures\FakeMoySkladClient;
 
@@ -62,4 +64,15 @@ it('validates batch size explicitly for helpers', function () {
         new ProductDto(name: 'Один'),
         new ProductDto(name: 'Два'),
     ])))->toThrow(MoySkladException::class, 'batch payload содержит 2 элементов');
+});
+
+it('keeps typed filter builders from producing ambiguous Remap conditions', function () {
+    expect((string) ProductFilter::make()->article('ABC-123')->archived(false))
+        ->toBe('article=ABC-123;archived=false');
+
+    expect(fn () => ProductFilter::make()->article('ABC;archived=false'))
+        ->toThrow(MoySkladException::class, 'Значение filter содержит разделитель Remap');
+
+    expect(fn () => CustomerOrderFilter::make()->stateName("Новый\nПроведен"))
+        ->toThrow(MoySkladException::class, 'Значение filter содержит разделитель Remap');
 });

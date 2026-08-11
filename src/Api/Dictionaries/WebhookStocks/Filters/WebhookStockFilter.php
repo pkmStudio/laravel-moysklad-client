@@ -90,9 +90,6 @@ final class WebhookStockFilter implements MoySkladFilterInterface
 
     private function format(string|int|float|bool $value): string
     {
-        return match (true) {
-            is_bool($value) => $value ? 'true' : 'false',
-            default => (string) $value,
-        };
+        return \PkmStudio\MoySkladClient\Api\Common\Support\MoySkladFilterValue::format($value);
     }
 }
