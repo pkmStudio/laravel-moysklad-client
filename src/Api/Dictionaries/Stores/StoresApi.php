@@ -171,12 +171,25 @@ final readonly class StoresApi
      * 2. Выполняет `GET entity/store/metadata/attributes`.
      * 3. Возвращает `AttributeMetaInfoListDto`.
      */
-    public function getStoreMetadataAttributes(int $limit = 1000, int $offset = 0): AttributeMetaInfoListDto
+    public function getStoreMetadataAttribute(int $limit = 1000, int $offset = 0): AttributeMetaInfoListDto
     {
         return AttributeMetaInfoListDto::fromArray($this->client->send(MoySkladRequest::get(
             EntityType::Store->endpoint().'/metadata/attributes',
             $this->query(['limit' => $limit, 'offset' => $offset]),
         ))->array());
+    }
+
+    /**
+     * Получает metadata доп. полей складов.
+     *
+     * Шаги:
+     * 1. Оставляет прежнее plural-имя для совместимости.
+     * 2. Делегирует вызов методу `getStoreMetadataAttribute`.
+     * 3. Возвращает `AttributeMetaInfoListDto`.
+     */
+    public function getStoreMetadataAttributes(int $limit = 1000, int $offset = 0): AttributeMetaInfoListDto
+    {
+        return $this->getStoreMetadataAttribute($limit, $offset);
     }
 
     /**
