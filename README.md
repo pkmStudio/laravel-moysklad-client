@@ -184,6 +184,7 @@ final readonly class NomenclatureSyncService
 | `processingPlansApi()` | `processingplan` | техкарты, metadata attributes, материалы, продукты, этапы, CRUD, batch create/delete |
 | `processingProcessesApi()` | `processingprocess` | техпроцессы, позиции техпроцесса, CRUD, batch create/delete |
 | `processingStagesApi()` | `processingstage` | этапы производства, исполнители, CRUD, batch create/delete |
+| `projectsApi()` | `project` | проекты, metadata attributes, CRUD, batch create/delete |
 | `customEntitiesApi()` | `customentity` | пользовательские справочники, metadata и элементы справочника |
 | `currenciesApi()` | `currency` | валюты, CRUD, batch операции |
 | `uomsApi()` | `uom` | единицы измерения, CRUD, batch операции |

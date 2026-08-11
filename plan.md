@@ -46,11 +46,11 @@
 
 Текущие числа:
 
-- `src/Api/Dictionaries`: 39 API-классов.
-- Публичных методов нового API-слоя: 367.
-- Покрытых операций OpenAPI: 363.
-- Ручных DTO: 130.
-- Filter builders: 32.
+- `src/Api/Dictionaries`: 40 API-классов.
+- Публичных методов нового API-слоя: 380.
+- Покрытых операций OpenAPI: 376.
+- Ручных DTO: 132.
+- Filter builders: 33.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -81,6 +81,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `dictionaries/processingplans`
 - `dictionaries/processingprocesses`
 - `dictionaries/processingstages`
+- `dictionaries/projects`
 - `dictionaries/customentities`
 - `dictionaries/currencies`
 - `dictionaries/uoms`
@@ -125,6 +126,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `processingPlansApi()`
 - `processingProcessesApi()`
 - `processingStagesApi()`
+- `projectsApi()`
 - `customEntitiesApi()`
 - `currenciesApi()`
 - `uomsApi()`
@@ -180,7 +182,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 | `dictionaries/processingstages` | 7 | 7 | закрыто |
 | `dictionaries/productFolders` | 7 | 7 | закрыто |
 | `dictionaries/products` | 20 | 20 | закрыто |
-| `dictionaries/projects` | 13 | 0 | не начато |
+| `dictionaries/projects` | 13 | 13 | закрыто |
 | `dictionaries/regions` | 2 | 2 | закрыто |
 | `dictionaries/retailstores` | 9 | 9 | закрыто |
 | `dictionaries/saleplatforms` | 2 | 2 | закрыто |

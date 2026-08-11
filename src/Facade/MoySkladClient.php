@@ -31,6 +31,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingProcesses\ProcessingProc
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingStages\ProcessingStagesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Projects\ProjectsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\SalePlatforms\SalePlatformsApi;
@@ -83,6 +84,7 @@ use PkmStudio\MoySkladClient\MoySkladClientSdk;
  * @method static ProcessingPlansApi processingPlansApi()
  * @method static ProcessingProcessesApi processingProcessesApi()
  * @method static ProcessingStagesApi processingStagesApi()
+ * @method static ProjectsApi projectsApi()
  * @method static CustomEntitiesApi customEntitiesApi()
  * @method static UomsApi uomsApi()
  * @method static CountriesApi countriesApi()

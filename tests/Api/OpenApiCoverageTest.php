@@ -28,6 +28,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingProcesses\ProcessingProc
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingStages\ProcessingStagesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\Projects\ProjectsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\RetailStores\RetailStoresApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\SalePlatforms\SalePlatformsApi;
@@ -71,6 +72,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/processingplans' => ProcessingPlansApi::class,
         'dictionaries/processingprocesses' => ProcessingProcessesApi::class,
         'dictionaries/processingstages' => ProcessingStagesApi::class,
+        'dictionaries/projects' => ProjectsApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,
