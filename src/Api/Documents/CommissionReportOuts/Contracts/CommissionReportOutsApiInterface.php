@@ -9,13 +9,14 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutListDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutPositionListDto;
 
 interface CommissionReportOutsApiInterface
 {
@@ -30,8 +31,8 @@ interface CommissionReportOutsApiInterface
      */
     public function addCommissionReportOutFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto;
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection;
     /**
      * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOut`.
      *
@@ -224,13 +225,13 @@ interface CommissionReportOutsApiInterface
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getCommissionReportOutFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto;
+    ): FileListDto;
     /**
      * Получает выданный отчет комиссионера через `getCommissionReportOutList`.
      *
@@ -312,14 +313,14 @@ interface CommissionReportOutsApiInterface
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `CommissionReportOutPositionDto`.
+     * 3. Возвращает ответ как `CommissionReportOutPositionListDto`.
      */
     public function getCommissionReportOutPositions(
         string $id,
         int $limit = 1000,
         int $offset = 0,
         ?string $expand = null
-    ): CommissionReportOutPositionDto;
+    ): CommissionReportOutPositionListDto;
     /**
      * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOut`.
      *

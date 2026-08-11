@@ -9,7 +9,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -32,9 +32,9 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
      */
     public function addPaymentInFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto {
-        return $this->postDto(EntityType::PaymentIn->endpoint()."/${id}".'/files', $file, [], FileDto::class);
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection {
+        return $this->postCollection(EntityType::PaymentIn->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
      * Создает или выполняет входящий платеж через `createPaymentIn`.
@@ -209,14 +209,14 @@ final readonly class PaymentInsApi extends AbstractDocumentsApi implements Payme
      * Шаги:
      * 1. Собирает path `entity/paymentin/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getPaymentInFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto {
-        return $this->getDto(EntityType::PaymentIn->endpoint()."/${id}".'/files', compact('limit', 'offset'), MetaListDto::class);
+    ): FileListDto {
+        return $this->getDto(EntityType::PaymentIn->endpoint()."/${id}".'/files', compact('limit', 'offset'), FileListDto::class);
     }
     /**
      * Получает входящий платеж через `getPaymentInList`.

@@ -9,7 +9,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -17,6 +17,7 @@ use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\Contracts\Commis
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutListDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportOuts\DTOs\CommissionReportOutPositionListDto;
 use PkmStudio\MoySkladClient\Api\Documents\Common\AbstractDocumentsApi;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 
@@ -33,9 +34,9 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
      */
     public function addCommissionReportOutFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto {
-        return $this->postDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/files', $file, [], FileDto::class);
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection {
+        return $this->postCollection(EntityType::CommissionReportOut->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
      * Создает или выполняет выданный отчет комиссионера через `createCommissionReportOut`.
@@ -259,14 +260,14 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getCommissionReportOutFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto {
-        return $this->getDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/files', compact('limit', 'offset'), MetaListDto::class);
+    ): FileListDto {
+        return $this->getDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/files', compact('limit', 'offset'), FileListDto::class);
     }
     /**
      * Получает выданный отчет комиссионера через `getCommissionReportOutList`.
@@ -346,7 +347,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/{positionId}` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `CommissionReportOutPositionDto`.
+     * 3. Возвращает ответ как `CommissionReportOutPositionListDto`.
      */
     public function getCommissionReportOutPositionById(
         string $id,
@@ -368,8 +369,8 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
         int $limit = 1000,
         int $offset = 0,
         ?string $expand = null
-    ): CommissionReportOutPositionDto {
-        return $this->getDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), CommissionReportOutPositionDto::class);
+    ): CommissionReportOutPositionListDto {
+        return $this->getDto(EntityType::CommissionReportOut->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), CommissionReportOutPositionListDto::class);
     }
     /**
      * Обновляет или формирует выданный отчет комиссионера через `updateCommissionReportOut`.

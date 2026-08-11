@@ -9,7 +9,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -34,9 +34,9 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
      */
     public function addInvoiceInFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto {
-        return $this->postDto(EntityType::InvoiceIn->endpoint()."/${id}".'/files', $file, [], FileDto::class);
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection {
+        return $this->postCollection(EntityType::InvoiceIn->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
      * Создает или выполняет счет поставщика через `createInvoiceIn`.
@@ -247,14 +247,14 @@ final readonly class InvoiceInsApi extends AbstractDocumentsApi implements Invoi
      * Шаги:
      * 1. Собирает path `entity/invoicein/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getInvoiceInFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto {
-        return $this->getDto(EntityType::InvoiceIn->endpoint()."/${id}".'/files', compact('limit', 'offset'), MetaListDto::class);
+    ): FileListDto {
+        return $this->getDto(EntityType::InvoiceIn->endpoint()."/${id}".'/files', compact('limit', 'offset'), FileListDto::class);
     }
     /**
      * Получает счет поставщика через `getInvoiceInList`.

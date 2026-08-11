@@ -9,7 +9,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -31,8 +31,8 @@ interface EntersApiInterface
      */
     public function addEnterFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto;
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection;
     /**
      * Создает или выполняет оприходование через `createEnter`.
      *
@@ -224,13 +224,13 @@ interface EntersApiInterface
      * Шаги:
      * 1. Собирает path `entity/enter/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getEnterFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto;
+    ): FileListDto;
     /**
      * Получает оприходование через `getEnterList`.
      *

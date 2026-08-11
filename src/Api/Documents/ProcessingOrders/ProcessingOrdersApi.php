@@ -9,7 +9,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -18,6 +18,7 @@ use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\Contracts\Processing
 use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderDto;
 use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderListDto;
 use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderPositionListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 
 final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements ProcessingOrdersApiInterface
@@ -33,9 +34,9 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
      */
     public function addProcessingOrderFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto {
-        return $this->postDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/files', $file, [], FileDto::class);
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection {
+        return $this->postCollection(EntityType::ProcessingOrder->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
      * Создает или выполняет заказ на производство через `createProcessingOrder`.
@@ -272,14 +273,14 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getProcessingOrderFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto {
-        return $this->getDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/files', compact('limit', 'offset'), MetaListDto::class);
+    ): FileListDto {
+        return $this->getDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/files', compact('limit', 'offset'), FileListDto::class);
     }
     /**
      * Получает заказ на производство через `getProcessingOrderList`.
@@ -359,7 +360,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/{positionId}` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `ProcessingOrderPositionDto`.
+     * 3. Возвращает ответ как `ProcessingOrderPositionListDto`.
      */
     public function getProcessingOrderPositionById(
         string $id,
@@ -381,8 +382,8 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
         int $limit = 1000,
         int $offset = 0,
         ?string $expand = null
-    ): ProcessingOrderPositionDto {
-        return $this->getDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), ProcessingOrderPositionDto::class);
+    ): ProcessingOrderPositionListDto {
+        return $this->getDto(EntityType::ProcessingOrder->endpoint()."/${id}".'/positions', compact('limit', 'offset', 'expand'), ProcessingOrderPositionListDto::class);
     }
     /**
      * Обновляет или формирует заказ на производство через `getProcessingOrderTemplate`.

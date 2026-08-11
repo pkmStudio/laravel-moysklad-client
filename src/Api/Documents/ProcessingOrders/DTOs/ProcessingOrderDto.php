@@ -43,7 +43,7 @@ final readonly class ProcessingOrderDto extends AbstractDocumentDto
         'group' => 'array',
         'attributes' => 'array',
         'files' => 'object',
-        'positions' => 'array',
+        'positions' => 'object',
         'quantity' => 'float',
         'processings' => 'array',
     ];
@@ -51,6 +51,7 @@ final readonly class ProcessingOrderDto extends AbstractDocumentDto
     protected const array FIELD_CASTS = [
         'meta' => MetaDto::class,
         'files' => FileListDto::class,
+        'positions' => ProcessingOrderPositionListDto::class,
     ];
 
     /**
@@ -62,7 +63,6 @@ final readonly class ProcessingOrderDto extends AbstractDocumentDto
      * @param array<string, mixed> $owner
      * @param array<string, mixed> $group
      * @param array<string, mixed> $attributes
-     * @param array<string, mixed> $positions
      * @param array<string, mixed> $processings
      * @param array<string, mixed> $additionalProperties
      */
@@ -93,7 +93,7 @@ final readonly class ProcessingOrderDto extends AbstractDocumentDto
         public array $group = [],
         public array $attributes = [],
         public ?FileListDto $files = null,
-        public array $positions = [],
+        public ?ProcessingOrderPositionListDto $positions = null,
         public ?float $quantity = null,
         public array $processings = [],
         private array $additionalProperties = [],

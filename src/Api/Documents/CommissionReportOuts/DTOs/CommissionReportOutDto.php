@@ -41,7 +41,7 @@ final readonly class CommissionReportOutDto extends AbstractDocumentDto
         'organizationAccount' => 'array',
         'owner' => 'array',
         'payedSum' => 'float',
-        'positions' => 'array',
+        'positions' => 'object',
         'printed' => 'bool',
         'project' => 'array',
         'published' => 'bool',
@@ -63,6 +63,7 @@ final readonly class CommissionReportOutDto extends AbstractDocumentDto
     protected const array FIELD_CASTS = [
         'meta' => MetaDto::class,
         'files' => FileListDto::class,
+        'positions' => CommissionReportOutPositionListDto::class,
     ];
 
     /**
@@ -74,7 +75,6 @@ final readonly class CommissionReportOutDto extends AbstractDocumentDto
      * @param array<string, mixed> $organization
      * @param array<string, mixed> $organizationAccount
      * @param array<string, mixed> $owner
-     * @param array<string, mixed> $positions
      * @param array<string, mixed> $project
      * @param array<string, mixed> $rate
      * @param array<string, mixed> $salesChannel
@@ -107,7 +107,7 @@ final readonly class CommissionReportOutDto extends AbstractDocumentDto
         public array $organizationAccount = [],
         public array $owner = [],
         public ?float $payedSum = null,
-        public array $positions = [],
+        public ?CommissionReportOutPositionListDto $positions = null,
         public ?bool $printed = null,
         public array $project = [],
         public ?bool $published = null,

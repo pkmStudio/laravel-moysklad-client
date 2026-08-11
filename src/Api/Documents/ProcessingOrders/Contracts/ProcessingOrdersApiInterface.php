@@ -9,13 +9,14 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
 use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderDto;
 use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderListDto;
 use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\ProcessingOrders\DTOs\ProcessingOrderPositionListDto;
 
 interface ProcessingOrdersApiInterface
 {
@@ -30,8 +31,8 @@ interface ProcessingOrdersApiInterface
      */
     public function addProcessingOrderFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto;
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection;
     /**
      * Создает или выполняет заказ на производство через `createProcessingOrder`.
      *
@@ -235,13 +236,13 @@ interface ProcessingOrdersApiInterface
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getProcessingOrderFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto;
+    ): FileListDto;
     /**
      * Получает заказ на производство через `getProcessingOrderList`.
      *
@@ -323,14 +324,14 @@ interface ProcessingOrdersApiInterface
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `ProcessingOrderPositionDto`.
+     * 3. Возвращает ответ как `ProcessingOrderPositionListDto`.
      */
     public function getProcessingOrderPositions(
         string $id,
         int $limit = 1000,
         int $offset = 0,
         ?string $expand = null
-    ): ProcessingOrderPositionDto;
+    ): ProcessingOrderPositionListDto;
     /**
      * Обновляет или формирует заказ на производство через `getProcessingOrderTemplate`.
      *

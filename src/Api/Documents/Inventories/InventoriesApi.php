@@ -9,7 +9,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileUploadDto;
-use PkmStudio\MoySkladClient\Api\Common\DTOs\MetaListDto;
+use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MetadataDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\StateDto;
@@ -34,9 +34,9 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
      */
     public function addInventoryFiles(
         string $id,
-        FileUploadDto $file
-    ): FileDto {
-        return $this->postDto(EntityType::Inventory->endpoint()."/${id}".'/files', $file, [], FileDto::class);
+        MoySkladDtoCollection $files
+    ): MoySkladDtoCollection {
+        return $this->postCollection(EntityType::Inventory->endpoint()."/${id}".'/files', $files, [], FileDto::class);
     }
     /**
      * Создает или выполняет инвентаризацию через `createInventoriesBatch`.
@@ -259,14 +259,14 @@ final readonly class InventoriesApi extends AbstractDocumentsApi implements Inve
      * Шаги:
      * 1. Собирает path `entity/inventory/{id}/files` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `MetaListDto`.
+     * 3. Возвращает список файлов как `FileListDto`.
      */
     public function getInventoryFiles(
         string $id,
         int $limit = 1000,
         int $offset = 0
-    ): MetaListDto {
-        return $this->getDto(EntityType::Inventory->endpoint()."/${id}".'/files', compact('limit', 'offset'), MetaListDto::class);
+    ): FileListDto {
+        return $this->getDto(EntityType::Inventory->endpoint()."/${id}".'/files', compact('limit', 'offset'), FileListDto::class);
     }
     /**
      * Получает инвентаризацию через `getInventoryList`.

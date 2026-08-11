@@ -15,6 +15,7 @@ use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionRe
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInPositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInPositionListDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInReturnedPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInReturnedPositionListDto;
 
 interface CommissionReportInsApiInterface
 {
@@ -341,14 +342,14 @@ interface CommissionReportInsApiInterface
      * Шаги:
      * 1. Собирает path `entity/commissionreportin/{id}/returntocommissionerpositions` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `CommissionReportInReturnedPositionDto`.
+     * 3. Возвращает ответ как `CommissionReportInReturnedPositionListDto`.
      */
     public function getCommissionReportInReturnedPositions(
         string $id,
         int $limit = 1000,
         int $offset = 0,
         ?string $expand = null
-    ): CommissionReportInReturnedPositionDto;
+    ): CommissionReportInReturnedPositionListDto;
     /**
      * Обновляет или формирует полученный отчет комиссионера через `updateCommissionReportIn`.
      *

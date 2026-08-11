@@ -16,6 +16,7 @@ use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionRe
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInPositionDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInPositionListDto;
 use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInReturnedPositionDto;
+use PkmStudio\MoySkladClient\Api\Documents\CommissionReportIns\DTOs\CommissionReportInReturnedPositionListDto;
 use PkmStudio\MoySkladClient\Api\Documents\Common\AbstractDocumentsApi;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 
@@ -379,7 +380,7 @@ final readonly class CommissionReportInsApi extends AbstractDocumentsApi impleme
      * Шаги:
      * 1. Собирает path `entity/commissionreportin/{id}/returntocommissionerpositions/{positionId}` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `CommissionReportInReturnedPositionDto`.
+     * 3. Возвращает ответ как `CommissionReportInReturnedPositionListDto`.
      */
     public function getCommissionReportInReturnedPositionById(
         string $id,
@@ -401,8 +402,8 @@ final readonly class CommissionReportInsApi extends AbstractDocumentsApi impleme
         int $limit = 1000,
         int $offset = 0,
         ?string $expand = null
-    ): CommissionReportInReturnedPositionDto {
-        return $this->getDto(EntityType::CommissionReportIn->endpoint()."/${id}".'/returntocommissionerpositions', compact('limit', 'offset', 'expand'), CommissionReportInReturnedPositionDto::class);
+    ): CommissionReportInReturnedPositionListDto {
+        return $this->getDto(EntityType::CommissionReportIn->endpoint()."/${id}".'/returntocommissionerpositions', compact('limit', 'offset', 'expand'), CommissionReportInReturnedPositionListDto::class);
     }
     /**
      * Обновляет или формирует полученный отчет комиссионера через `updateCommissionReportIn`.
