@@ -101,6 +101,7 @@ it('covers every OpenAPI operationId for implemented groups', function () {
 
     foreach (implementedOpenApiGroups() as $groupPath => $apiClass) {
         $operationIds = operationIdsFromOpenApiGroup($pathsPath.'/'.$groupPath);
+        $operationIds = operationIdsCoveredByAliases($groupPath, $operationIds);
         $publicMethods = publicApiMethods($apiClass);
 
         $missing = array_values(array_diff($operationIds, $publicMethods));
@@ -131,6 +132,31 @@ function operationIdsFromOpenApiGroup(string $groupPath): array
             if (preg_match('/^\s*operationId:\s*([A-Za-z0-9_]+)/', $line, $matches) === 1) {
                 $operationIds[] = $matches[1];
             }
+        }
+    }
+
+    sort($operationIds);
+
+    return array_values(array_unique($operationIds));
+}
+
+/**
+ * @param array<int, string> $operationIds
+ * @return array<int, string>
+ */
+function operationIdsCoveredByAliases(string $groupPath, array $operationIds): array
+{
+    $aliases = [
+        'dictionaries/stores' => [
+            'getStoreMetadataAttribute' => 'getStoreMetadataAttributes',
+        ],
+    ];
+
+    foreach ($aliases[$groupPath] ?? [] as $operationId => $sdkMethod) {
+        $index = array_search($operationId, $operationIds, true);
+
+        if ($index !== false) {
+            $operationIds[$index] = $sdkMethod;
         }
     }
 

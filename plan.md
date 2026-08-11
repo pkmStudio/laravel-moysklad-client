@@ -47,8 +47,8 @@
 Текущие числа:
 
 - `src/Api/Dictionaries`: 37 API-классов.
-- Публичных методов нового API-слоя: 347.
-- Совпадений с `operationId` OpenAPI: 342.
+- Публичных методов нового API-слоя: 346.
+- Покрытых операций OpenAPI: 342.
 - Ручных DTO: 124.
 - Filter builders: 30.
 
@@ -96,7 +96,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `dictionaries/services`
 - `dictionaries/variants`
 
-Дополнительно оставлены compatibility aliases там, где уже было временное имя до сверки с OpenAPI. Например `StoresApi::getStoreMetadataAttributes()` делегирует в `getStoreMetadataAttribute()`.
+Для отдельных мест допускается явный alias имени SDK-метода к `operationId` OpenAPI, если имя SDK лучше отражает форму ответа. Сейчас `StoresApi::getStoreMetadataAttributes()` покрывает OpenAPI-операцию `getStoreMetadataAttribute`.
 
 Текущие API accessors:
 
@@ -377,9 +377,8 @@ DTO должны быть настоящими, а не пустыми загл�
 
 Выполнено:
 
-- `StoresApi::getStoreMetadataAttribute()` добавлен как точное имя из OpenAPI.
-- `StoresApi::getStoreMetadataAttributes()` оставлен как compatibility alias.
-- Тест полноты для уже закрытых групп добавлен: OpenAPI `operationId` группы должен совпадать с методами API-класса.
+- `StoresApi::getStoreMetadataAttributes()` покрывает OpenAPI-операцию `getStoreMetadataAttribute` через явный alias в тесте покрытия.
+- Тест полноты для уже закрытых групп добавлен: OpenAPI `operationId` группы должен совпадать с методами API-класса или явным alias в тесте.
 - README обновлен под DTO-first слой и структуру по разделам OpenAPI.
 
 Осталось проверить отдельно:

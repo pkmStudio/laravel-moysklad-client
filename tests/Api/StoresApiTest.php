@@ -98,7 +98,7 @@ it('supports store metadata attribute routes', function () {
     ]);
 
     $metadata = $this->api->getStoreMetadata();
-    $attributes = $this->api->getStoreMetadataAttribute();
+    $attributes = $this->api->getStoreMetadataAttributes();
     $created = $this->api->createStoreMetadataAttribute(new AttributeMetaInfoDto(name: 'Класс', type: 'string'));
     $found = $this->api->getStoreMetadataAttributeById('attr-1');
 
@@ -109,7 +109,7 @@ it('supports store metadata attribute routes', function () {
     expect($found->rows->all()[0])->toBeInstanceOf(AttributeMetaInfoDto::class);
 });
 
-it('keeps the plural store metadata attributes method as a compatibility alias', function () {
+it('gets store metadata attributes with the plural sdk method', function () {
     $this->client->willRespond('GET', 'entity/store/metadata/attributes', [
         'rows' => [['id' => 'attr-1', 'name' => 'Класс']],
     ]);
