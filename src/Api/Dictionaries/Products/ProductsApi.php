@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Products;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Products\Contracts\ProductsApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
@@ -20,7 +21,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Products\DTOs\StoreBalanceListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class ProductsApi
+final readonly class ProductsApi implements ProductsApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

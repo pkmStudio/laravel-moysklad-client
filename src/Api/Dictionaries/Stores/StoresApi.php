@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Stores;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\Contracts\StoresApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AttributeMetaInfoListDto;
@@ -19,7 +20,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Stores\DTOs\StoreZoneListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class StoresApi
+final readonly class StoresApi implements StoresApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

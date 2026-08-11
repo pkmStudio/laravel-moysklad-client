@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Uoms;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\Contracts\UomsApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
@@ -12,7 +13,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Uoms\DTOs\UomListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class UomsApi
+final readonly class UomsApi implements UomsApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

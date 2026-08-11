@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\Contracts\ProductFoldersApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
@@ -12,7 +13,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\DTOs\ProductFolderL
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class ProductFoldersApi
+final readonly class ProductFoldersApi implements ProductFoldersApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

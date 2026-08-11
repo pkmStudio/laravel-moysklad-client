@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Currencies;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\Contracts\CurrenciesApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\DTOs\CurrencyDto;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Currencies\DTOs\CurrencyListDto;
@@ -12,7 +13,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class CurrenciesApi
+final readonly class CurrenciesApi implements CurrenciesApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

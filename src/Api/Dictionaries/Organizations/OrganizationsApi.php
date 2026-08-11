@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Organizations;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\Contracts\OrganizationsApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AccountDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AccountListDto;
@@ -17,7 +18,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\DTOs\OrganizationLis
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class OrganizationsApi
+final readonly class OrganizationsApi implements OrganizationsApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

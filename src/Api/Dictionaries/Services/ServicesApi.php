@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Services;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Services\Contracts\ServicesApiInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\DeleteResultDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\FileListDto;
@@ -15,7 +16,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Services\DTOs\ServiceListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class ServicesApi
+final readonly class ServicesApi implements ServicesApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

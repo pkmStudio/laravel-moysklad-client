@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Regions;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\Contracts\RegionsApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\DTOs\RegionDto;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\DTOs\RegionListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class RegionsApi
+final readonly class RegionsApi implements RegionsApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

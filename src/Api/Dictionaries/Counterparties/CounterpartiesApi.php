@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\Contracts\CounterpartiesApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AccountDto;
 use PkmStudio\MoySkladClient\Api\Common\DTOs\AccountListDto;
@@ -21,7 +22,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Counterparties\DTOs\NoteListDto;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class CounterpartiesApi
+final readonly class CounterpartiesApi implements CounterpartiesApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

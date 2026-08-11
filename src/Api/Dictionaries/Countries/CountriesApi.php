@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Countries;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\Contracts\CountriesApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\DTOs\CountryDto;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Countries\DTOs\CountryListDto;
@@ -12,7 +13,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class CountriesApi
+final readonly class CountriesApi implements CountriesApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,

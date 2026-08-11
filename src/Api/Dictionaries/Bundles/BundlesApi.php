@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PkmStudio\MoySkladClient\Api\Dictionaries\Bundles;
 
+use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\Contracts\BundlesApiInterface;
 use PkmStudio\MoySkladClient\Contracts\MoySkladClientInterface;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\DTOs\BundleComponentDto;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Bundles\DTOs\BundleComponentListDto;
@@ -14,7 +15,7 @@ use PkmStudio\MoySkladClient\Api\Common\DTOs\MoySkladDtoCollection;
 use PkmStudio\MoySkladClient\Enums\EntityType;
 use PkmStudio\MoySkladClient\Http\MoySkladRequest;
 
-final readonly class BundlesApi
+final readonly class BundlesApi implements BundlesApiInterface
 {
     public function __construct(
         private MoySkladClientInterface $client,
