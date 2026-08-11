@@ -30,6 +30,7 @@ it('gets variants using a typed filter', function () {
     ]);
 
     $result = $this->api->getVariants(
+        limit: 100,
         filter: VariantFilter::make()->name('Красный')->archived(false),
         fields: 'minimumStock',
     );
@@ -41,7 +42,7 @@ it('gets variants using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/variant',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'name=Красный;archived=false',
             'fields' => 'minimumStock',

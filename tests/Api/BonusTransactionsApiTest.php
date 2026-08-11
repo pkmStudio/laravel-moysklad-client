@@ -30,6 +30,7 @@ it('gets bonus transactions using a typed filter', function () {
     ]);
 
     $result = $this->api->getBonusTransactions(
+        limit: 100,
         filter: BonusTransactionFilter::make()
             ->agent('https://example.test/counterparty-1')
             ->bonusProgram('https://example.test/bonus-1')
@@ -46,7 +47,7 @@ it('gets bonus transactions using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/bonustransaction',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'agent=https://example.test/counterparty-1;bonusProgram=https://example.test/bonus-1;applicable=true;bonusValue>10',
             'expand' => 'agent,bonusProgram',

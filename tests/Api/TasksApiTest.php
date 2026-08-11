@@ -30,6 +30,7 @@ it('gets tasks using a typed filter', function () {
     ]);
 
     $result = $this->api->getTasks(
+        limit: 100,
         filter: TaskFilter::make()->assignee('https://example.test/employee')->done(false)->stateName('Звонок'),
         expand: 'assignee,state',
     );
@@ -41,7 +42,7 @@ it('gets tasks using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/task',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'assignee=https://example.test/employee;done=false;state.name=Звонок',
             'expand' => 'assignee,state',

@@ -28,6 +28,7 @@ it('gets projects using a typed filter and search', function () {
     ]);
 
     $result = $this->api->getProjects(
+        limit: 100,
         search: 'система',
         filter: ProjectFilter::make()->name('Новая система')->archived(false),
         expand: 'owner',
@@ -40,7 +41,7 @@ it('gets projects using a typed filter and search', function () {
         'method' => 'GET',
         'uri' => 'entity/project',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'search' => 'система',
             'filter' => 'name=Новая система;archived=false',

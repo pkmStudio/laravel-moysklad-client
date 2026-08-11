@@ -27,6 +27,7 @@ it('gets processing processes using a typed filter', function () {
     ]);
 
     $result = $this->api->getProcessingProcesses(
+        limit: 100,
         filter: ProcessingProcessFilter::make()->name('Основной техпроцесс')->archived(false),
         expand: 'positions',
     );
@@ -38,7 +39,7 @@ it('gets processing processes using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/processingprocess',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'name=Основной техпроцесс;archived=false',
             'expand' => 'positions',
@@ -119,7 +120,7 @@ it('supports processing process position routes', function () {
         ['meta' => ['href' => 'https://example.test/position-1', 'type' => 'processingprocessposition']],
     ]);
 
-    $list = $this->api->getProcessingProcessPositions('process-1', expand: 'processingstage');
+    $list = $this->api->getProcessingProcessPositions('process-1', limit: 100, expand: 'processingstage');
     $created = $this->api->createProcessingProcessPosition('process-1', new ProcessingProcessPositionDto(
         processingstage: ['meta' => ['href' => 'https://example.test/stage']],
     ));

@@ -25,6 +25,7 @@ it('gets retail stores using a typed filter', function () {
     ]);
 
     $result = $this->api->getRetailStores(
+        limit: 100,
         search: 'Касса',
         filter: RetailStoreFilter::make()
             ->name('Касса 1')
@@ -41,7 +42,7 @@ it('gets retail stores using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/retailstore',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'search' => 'Касса',
             'filter' => 'name=Касса 1;active=true;store=https://example.test/store-1',
@@ -125,6 +126,7 @@ it('supports master retail store routes', function () {
 
     $list = $this->api->getMasterRetailStores(
         'retail-1',
+        limit: 100,
         filter: RetailStoreFilter::make()->shared(true),
         expand: 'store',
     );
@@ -135,7 +137,7 @@ it('supports master retail store routes', function () {
     expect($added)->toBeInstanceOf(RetailStoreDto::class);
     expect($this->client->calls)->toBe([
         ['method' => 'GET', 'uri' => 'entity/retailstore/retail-1/masterRetailStores', 'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'shared=true',
             'expand' => 'store',

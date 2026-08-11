@@ -76,9 +76,6 @@ final readonly class RegionsApi implements RegionsApiInterface
      */
     private function query(array $query): array
     {
-        return array_filter(array_map(
-            static fn (mixed $value): mixed => $value instanceof \Stringable ? (string) $value : $value,
-            $query,
-        ), static fn (mixed $value): bool => $value !== null && $value !== '');
+        return \PkmStudio\MoySkladClient\Api\Common\Support\MoySkladQuery::normalize($query);
     }
 }

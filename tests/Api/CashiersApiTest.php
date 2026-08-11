@@ -28,6 +28,7 @@ it('gets cashiers using a typed filter', function () {
 
     $result = $this->api->getCashiers(
         'retail-store-1',
+        limit: 100,
         filter: CashierFilter::make()->employee('https://example.test/employee-1'),
         expand: 'employee',
         order: 'id,asc',
@@ -40,7 +41,7 @@ it('gets cashiers using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/retailstore/retail-store-1/cashiers',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'employee=https://example.test/employee-1',
             'expand' => 'employee',

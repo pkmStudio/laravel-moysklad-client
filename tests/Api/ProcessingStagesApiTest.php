@@ -25,6 +25,7 @@ it('gets processing stages using a typed filter', function () {
     ]);
 
     $result = $this->api->getProcessingStages(
+        limit: 100,
         filter: ProcessingStageFilter::make()->name('Подготовка')->archived(false),
         expand: 'performers',
     );
@@ -36,7 +37,7 @@ it('gets processing stages using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/processingstage',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'name=Подготовка;archived=false',
             'expand' => 'performers',

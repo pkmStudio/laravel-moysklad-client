@@ -36,6 +36,7 @@ it('gets assortment using a typed filter and assortment modes', function () {
     ]);
 
     $result = $this->api->getAssortment(
+        limit: 100,
         filter: AssortmentFilter::make()->nameContains('див')->archived(false)->type('product'),
         expand: 'images',
         groupBy: 'variant',
@@ -50,7 +51,7 @@ it('gets assortment using a typed filter and assortment modes', function () {
         'method' => 'GET',
         'uri' => 'entity/assortment',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'name~див;archived=false;type=product',
             'expand' => 'images',

@@ -34,6 +34,7 @@ it('gets processing plans using a typed filter', function () {
     ]);
 
     $result = $this->api->getProcessingPlans(
+        limit: 100,
         filter: ProcessingPlanFilter::make()->name('Техкарта')->archived(false),
         expand: 'materials,products',
     );
@@ -45,7 +46,7 @@ it('gets processing plans using a typed filter', function () {
         'method' => 'GET',
         'uri' => 'entity/processingplan',
         'payload' => [
-            'limit' => 1000,
+            'limit' => 100,
             'offset' => 0,
             'filter' => 'name=Техкарта;archived=false',
             'expand' => 'materials,products',
@@ -170,7 +171,7 @@ it('supports processing plan material routes', function () {
         ['meta' => ['href' => 'https://example.test/material-1', 'type' => 'processingplanmaterial']],
     ]);
 
-    $list = $this->api->getProcessingPlanMaterials('plan-1', expand: 'assortment');
+    $list = $this->api->getProcessingPlanMaterials('plan-1', limit: 100, expand: 'assortment');
     $created = $this->api->createProcessingPlanMaterials('plan-1', new ProcessingPlanMaterialDto(quantity: 2));
     $found = $this->api->getProcessingPlanMaterialById('plan-1', 'material-1');
     $updated = $this->api->updateProcessingPlanMaterial('plan-1', 'material-1', new ProcessingPlanMaterialDto(quantity: 3));
@@ -206,7 +207,7 @@ it('supports processing plan product routes', function () {
         ['meta' => ['href' => 'https://example.test/product-1', 'type' => 'processingplanresult']],
     ]);
 
-    $list = $this->api->getProcessingPlanProducts('plan-1', expand: 'assortment');
+    $list = $this->api->getProcessingPlanProducts('plan-1', limit: 100, expand: 'assortment');
     $created = $this->api->createProcessingPlanProducts('plan-1', new ProcessingPlanProductDto(quantity: 1));
     $found = $this->api->getProcessingPlanProductById('plan-1', 'product-1');
     $updated = $this->api->updateProcessingPlanProduct('plan-1', 'product-1', new ProcessingPlanProductDto(quantity: 4));
@@ -235,7 +236,7 @@ it('supports processing plan stage routes', function () {
         'standardHour' => 3,
     ]);
 
-    $list = $this->api->getProcessingPlanStages('plan-1', expand: 'processingProcessPosition');
+    $list = $this->api->getProcessingPlanStages('plan-1', limit: 100, expand: 'processingProcessPosition');
     $found = $this->api->getProcessingPlanStageById('plan-1', 'stage-1');
     $updated = $this->api->updateProcessingPlanStage('plan-1', 'stage-1', new ProcessingPlanStageDto(standardHour: 3));
 
