@@ -46,11 +46,11 @@
 
 Текущие числа:
 
-- `src/Api/Dictionaries`: 36 API-классов.
-- Публичных методов нового API-слоя: 319.
-- Совпадений с `operationId` OpenAPI: 313.
-- Ручных DTO: 118.
-- Filter builders: 29.
+- `src/Api/Dictionaries`: 37 API-классов.
+- Публичных методов нового API-слоя: 347.
+- Совпадений с `operationId` OpenAPI: 342.
+- Ручных DTO: 124.
+- Filter builders: 30.
 
 Legacy слой `src/Legacy/Endpoints` временно оставлен для обратной совместимости и не считается полным SDK-покрытием.
 
@@ -78,6 +78,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `dictionaries/contracts`
 - `dictionaries/employees`
 - `dictionaries/processingPlanFolders`
+- `dictionaries/processingplans`
 - `dictionaries/customentities`
 - `dictionaries/currencies`
 - `dictionaries/uoms`
@@ -119,6 +120,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 - `contractsApi()`
 - `employeesApi()`
 - `processingPlanFoldersApi()`
+- `processingPlansApi()`
 - `customEntitiesApi()`
 - `currenciesApi()`
 - `uomsApi()`
@@ -138,8 +140,8 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 
 Текущая проверка после последнего кода:
 
-- `./vendor/bin/pest tests/Api` -> 203 теста, 772 assertions.
-- `./vendor/bin/pest` -> 267 тестов, 4325 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest tests/Api` -> 212 тестов, 813 assertions.
+- `REMAP_OPENAPI_SPEC_PATH=/home/user/projects/api-remap-1.2-openapi-specification ./vendor/bin/pest` -> 276 тестов, 4366 assertions.
 
 ## Матрица покрытия OpenAPI
 
@@ -169,7 +171,7 @@ Legacy слой `src/Legacy/Endpoints` временно оставлен для 
 | `dictionaries/organizations` | 19 | 19 | закрыто |
 | `dictionaries/pricetypes` | 4 | 4 | закрыто |
 | `dictionaries/processingPlanFolders` | 8 | 8 | закрыто |
-| `dictionaries/processingplans` | 28 | 0 | не начато |
+| `dictionaries/processingplans` | 28 | 28 | закрыто |
 | `dictionaries/processingprocesses` | 14 | 0 | не начато |
 | `dictionaries/processingstages` | 7 | 0 | не начато |
 | `dictionaries/productFolders` | 7 | 7 | закрыто |

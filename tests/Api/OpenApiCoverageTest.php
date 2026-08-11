@@ -23,6 +23,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Notifications\NotificationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlanFolders\ProcessingPlanFoldersApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlans\ProcessingPlansApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
@@ -65,6 +66,7 @@ function implementedOpenApiGroups(): array
         'dictionaries/contracts' => ContractsApi::class,
         'dictionaries/employees' => EmployeesApi::class,
         'dictionaries/processingPlanFolders' => ProcessingPlanFoldersApi::class,
+        'dictionaries/processingplans' => ProcessingPlansApi::class,
         'dictionaries/customentities' => CustomEntitiesApi::class,
         'dictionaries/currencies' => CurrenciesApi::class,
         'dictionaries/uoms' => UomsApi::class,

@@ -25,6 +25,7 @@ use PkmStudio\MoySkladClient\Api\Dictionaries\Notifications\NotificationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Organizations\OrganizationsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\PriceTypes\PriceTypesApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlanFolders\ProcessingPlanFoldersApi;
+use PkmStudio\MoySkladClient\Api\Dictionaries\ProcessingPlans\ProcessingPlansApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\ProductFolders\ProductFoldersApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Products\ProductsApi;
 use PkmStudio\MoySkladClient\Api\Dictionaries\Regions\RegionsApi;
@@ -246,6 +247,14 @@ class MoySkladClientSdk
     public function processingPlanFoldersApi(): ProcessingPlanFoldersApi
     {
         return new ProcessingPlanFoldersApi($this->client);
+    }
+
+    /**
+     * Возвращает SDK-style API для работы с техкартами.
+     */
+    public function processingPlansApi(): ProcessingPlansApi
+    {
+        return new ProcessingPlansApi($this->client);
     }
 
     /**
