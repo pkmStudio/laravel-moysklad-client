@@ -347,7 +347,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions/{positionId}` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `CommissionReportOutPositionListDto`.
+     * 3. Возвращает ответ как `CommissionReportOutPositionDto`.
      */
     public function getCommissionReportOutPositionById(
         string $id,
@@ -362,7 +362,7 @@ final readonly class CommissionReportOutsApi extends AbstractDocumentsApi implem
      * Шаги:
      * 1. Собирает path `entity/commissionreportout/{id}/positions` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `CommissionReportOutPositionDto`.
+     * 3. Возвращает ответ как `CommissionReportOutPositionListDto`.
      */
     public function getCommissionReportOutPositions(
         string $id,

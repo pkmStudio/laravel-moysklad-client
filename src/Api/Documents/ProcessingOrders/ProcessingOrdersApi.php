@@ -360,7 +360,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions/{positionId}` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `ProcessingOrderPositionListDto`.
+     * 3. Возвращает ответ как `ProcessingOrderPositionDto`.
      */
     public function getProcessingOrderPositionById(
         string $id,
@@ -375,7 +375,7 @@ final readonly class ProcessingOrdersApi extends AbstractDocumentsApi implements
      * Шаги:
      * 1. Собирает path `entity/processingorder/{id}/positions` и подставляет path-параметры.
      * 2. Передает query-параметры и DTO payload, если они предусмотрены OpenAPI.
-     * 3. Возвращает ответ как `ProcessingOrderPositionDto`.
+     * 3. Возвращает ответ как `ProcessingOrderPositionListDto`.
      */
     public function getProcessingOrderPositions(
         string $id,
